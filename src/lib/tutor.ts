@@ -130,33 +130,31 @@ function geminiTool() {
 
 type RawDrawing = Record<string, unknown>;
 function decodeScenes(raw: RawDrawing): { pages: BoardPage[]; totalSeconds: number } | null {
-  if (!Array.isArray(raw.scenes) || raw.scenes.length < 3) return null;
+  if (!Array.isArray(raw.scenes) || raw.scenes.length === 0) return null;
   const pages: BoardPage[] = [];
   for (const value of raw.scenes.slice(0, 3)) {
     if (!value || typeof value !== "object") continue;
     const item = value as Record<string, unknown>;
-    const suggestedSeconds = Math.round(finite(item.seconds, 40, 15, 45));
+    const suggestedSeconds = Math.round(finite(item.seconds, 40, 15, 60));
     const narration = typeof item.narration === "string" ? item.narration.trim().slice(0, 2400) : "";
-    const title = typeof item.title === "string" ? item.title.trim().slice(0, 72) : `Scene ${pages.length + 1}`;
     const marks = Array.isArray(item.elements) ? item.elements.slice(0, 80).map(sanitizeMark).filter((m): m is BoardMark => m !== null) : [];
-    if (!narration || !marks.length || suggestedSeconds < 15 || suggestedSeconds > 45) continue;
+    const title = typeof item.title === "string" && item.title.trim() ? item.title.trim().slice(0, 72) : `Part ${pages.length + 1}`;
+    if (!narration || !marks.length) continue;
     const last = [...marks].reverse().find(m => typeof m.x === "number" && m.type !== "path");
     pages.push({ id: crypto.randomUUID(), title, marks, narration, seconds: suggestedSeconds, ink: [], cursor: { x: Math.min(920, (last?.x || 760) + 40), y: Math.min(275, (last?.y || 220) + 7) } });
   }
-  if (pages.length !== 3) return null;
-  const wordCounts = pages.map(page => (page.narration || "").trim().split(/\s+/).filter(Boolean).length);
+  if (pages.length < 2) return null;
+  const wordCounts = pages.map(page => Math.max(10, (page.narration || "").trim().split(/\s+/).filter(Boolean).length));
   const totalWords = wordCounts.reduce((sum, count) => sum + count, 0);
-  if (totalWords < 225 || totalWords > 345 || wordCounts.some(words => words < 55)) return null;
   let assigned = 0;
-  for (const [i, page] of pages.entries()) {
-    const remaining = MAX_LECTURE_SECONDS - assigned, afterThis = pages.length - i - 1;
-    const proposed = Math.round(wordCounts[i] / totalWords * MAX_LECTURE_SECONDS);
-    const seconds = Math.max(remaining - afterThis * 50, Math.min(remaining - afterThis * 30, Math.min(50, Math.max(30, proposed))));
-    if (wordCounts[i] * 60 / seconds > 190) return null;
+  for (let i = 0; i < pages.length; i++) {
+    const page = pages[i];
+    const seconds = i === pages.length - 1
+      ? Math.max(20, MAX_LECTURE_SECONDS - assigned)
+      : Math.max(25, Math.min(55, Math.round((wordCounts[i] / totalWords) * MAX_LECTURE_SECONDS)));
     page.seconds = seconds;
     assigned += seconds;
   }
-  if (assigned !== MAX_LECTURE_SECONDS || pages.some(page => !page.seconds)) return null;
   return { pages, totalSeconds: assigned };
 }
 
@@ -299,20 +297,21 @@ async function geminiTurn(prompt: string, session: SessionData | null, config: C
     contents: geminiContents(session?.messages || [], options.lecture ? `${prompt}\n\nBuild this as a 2-minute narrated lecture using the scenes array.` : prompt),
     tools: [geminiTool()],
     toolConfig: { functionCallingConfig: { mode: "ANY", allowedFunctionNames: ["draw_on_whiteboard"] } },
-    generationConfig: { temperature: 0.75, maxOutputTokens: 4096, ...(/2\.5/.test(config.model) && !/pro/.test(config.model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+    generationConfig: { temperature: 0.75, maxOutputTokens: options.lecture ? 8192 : 4096, ...(/2\.5/.test(config.model) && !/pro/.test(config.model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
   });
 
+  const timeoutMs = options.lecture ? 45000 : 25000;
   let response: Response;
   if (useVertexDirectly) {
     const { url, headers } = getVertexEndpoint(config.model, config.key);
     response = await fetch(url, {
-      method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(15000),
+      method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(timeoutMs),
       body: requestBody,
     });
     if (!response.ok && (response.status === 404 || response.status === 403)) {
       const cleanModel = /live|realtime/i.test(config.model) ? "gemini-2.5-flash" : config.model;
       const aiStudioRes = await fetch(`${config.base}/models/${encodeURIComponent(cleanModel)}:generateContent`, {
-        method: "POST", headers: { "x-goog-api-key": config.key, "Content-Type": "application/json" }, cache: "no-store", signal: AbortSignal.timeout(15000),
+        method: "POST", headers: { "x-goog-api-key": config.key, "Content-Type": "application/json" }, cache: "no-store", signal: AbortSignal.timeout(timeoutMs),
         body: requestBody,
       }).catch(() => null);
       if (aiStudioRes && aiStudioRes.ok) {
@@ -322,13 +321,13 @@ async function geminiTurn(prompt: string, session: SessionData | null, config: C
   } else {
     const cleanModel = /live|realtime/i.test(config.model) ? "gemini-2.5-flash" : config.model;
     response = await fetch(`${config.base}/models/${encodeURIComponent(cleanModel)}:generateContent`, {
-      method: "POST", headers: { "x-goog-api-key": config.key, "Content-Type": "application/json" }, cache: "no-store", signal: AbortSignal.timeout(15000),
+      method: "POST", headers: { "x-goog-api-key": config.key, "Content-Type": "application/json" }, cache: "no-store", signal: AbortSignal.timeout(timeoutMs),
       body: requestBody,
     });
     if (!response.ok && (response.status === 402 || response.status === 403 || response.status === 404)) {
       const { url, headers } = getVertexEndpoint(config.model, config.key);
       const vertexRes = await fetch(url, {
-        method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(15000),
+        method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(timeoutMs),
         body: requestBody,
       }).catch(() => null);
       if (vertexRes && vertexRes.ok) {
@@ -348,7 +347,21 @@ async function geminiTurn(prompt: string, session: SessionData | null, config: C
 export async function modelTurn(prompt: string, session: SessionData | null, tab: TabKeys = {}, options: TurnOptions = {}): Promise<TutorTurn> {
   const config = providerConfig(tab);
   if (!config.key) throw new TutorError("Connect your Gemini API key in Settings to explore a custom topic.", 422);
-  return config.provider === "gemini" ? geminiTurn(prompt, session, config, options) : openaiTurn(prompt, session, config, options);
+  try {
+    return await (config.provider === "gemini" ? geminiTurn(prompt, session, config, options) : openaiTurn(prompt, session, config, options));
+  } catch (err) {
+    // If Gemini fails and an OpenAI key is also available (and user didn't force a tab Gemini key), try OpenAI cleanly.
+    const openaiKey = tab.openai?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
+    if (config.provider === "gemini" && !tab.gemini?.trim() && openaiKey) {
+      return openaiTurn(prompt, session, {
+        provider: "openai",
+        key: openaiKey,
+        model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+        base: (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, ""),
+      }, options);
+    }
+    throw err;
+  }
 }
 
 export async function validateProviderKey(provider: Provider, key: string) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUp, AudioLines, BookOpen, Captions, Check, ChevronRight, ChevronsUpDown, CircleCheck, CircleHelp, Clock3, CornerDownLeft, Keyboard, Mic, MicOff, PanelLeft, Phone, PhoneOff, Play, Plus, Settings, Sparkles, SquarePen, Volume2, VolumeX, WandSparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUp, AudioLines, BookOpen, Captions, Check, ChevronDown, ChevronRight, ChevronsUpDown, CircleCheck, CircleHelp, Clock3, CornerDownLeft, Keyboard, Mic, MicOff, PanelLeft, Phone, PhoneOff, Play, Plus, Settings, Sparkles, SquarePen, Volume2, VolumeX, WandSparkles, X } from "lucide-react";
 import { previewSessions, isCatalogKey, getStaticClassPage, createLesson } from "@/lib/lessons";
 import { isDiagramKey } from "@/lib/diagrams";
 import { GeminiMark } from "./Brand";
@@ -9,10 +9,11 @@ import { defaultPreferences, localizedSuggestions, MAX_LECTURE_SECONDS, type Boa
 import { Brand, TutorAvatar } from "./Brand";
 import Whiteboard from "./Whiteboard";
 import { HelpDialog, NewSessionDialog, SettingsDialog, TranscriptDialog } from "./Dialogs";
+import { CurriculumSidebar } from "./CurriculumSidebar";
 import Library from "./Library";
 import ClassNotes from "./ClassNotes";
 import { useClassPlayback } from "./useClassPlayback";
-import { drawingAtCue, isRecordedClassKey, recordedClass } from "@/lib/recorded-classes";
+import { drawingAtCue, recordedClass, resolveRecordedClassKey } from "@/lib/recorded-classes";
 import GoogleMeetBar from "./GoogleMeetBar";
 import { LiveCaptionsOverlay } from "./LiveCaptionsOverlay";
 import { findNextSentenceBoundary } from "@/lib/spatial";
@@ -55,6 +56,8 @@ export default function Studio() {
   const [model, setModel] = useState("gemini-2.5-flash");
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [collapsed, setCollapsed] = useState(false); const [mobileNav, setMobileNav] = useState(false);
+  const [sectionsOpen, setSectionsOpen] = useState(true);
+  const [demoLecturesOpen, setDemoLecturesOpen] = useState(false);
   const [busy, setBusy] = useState(false); const [pendingQuestion, setPendingQuestion] = useState("");
   const [tutorError, setTutorError] = useState(""); const [animation, setAnimation] = useState(0); const [animationDuration, setAnimationDuration] = useState(0); const [speaking, setSpeaking] = useState(false);
   const [doubtMarks, setDoubtMarks] = useState<BoardMark[]>([]);
@@ -100,7 +103,10 @@ export default function Studio() {
   const connectionTitle = busy ? "Professor is formulating an explanation and whiteboard visualization…" : "Professor is ready to teach and answer questions.";
   const connectionAria = `Professor: ${connectionLabel}`;
   const latestReply = useMemo(() => [...active.data.messages].reverse().find(m => m.role === "assistant")?.content || "What would you like to explore?", [active.data.messages]);
-  const recording = useMemo(() => isRecordedClassKey(active.data.lessonKey) ? recordedClass(active.data.lessonKey, preferences.language) : undefined, [active.data.lessonKey, preferences.language]);
+  const recording = useMemo(() => {
+    const resolved = resolveRecordedClassKey(active.data.lessonKey);
+    return resolved ? recordedClass(resolved, preferences.language) : undefined;
+  }, [active.data.lessonKey, preferences.language]);
   const lecture = active.data.lecture ?? null;
   const lectureScenes = useMemo(() => recording
     ? recording.scenes.map(page => ({
@@ -144,7 +150,7 @@ export default function Studio() {
   const lectureCaption = cue?.caption || captionForProgress(currentScene?.narration || "", sceneProgress);
   const lectureActive = lectureOpen && Boolean(currentScene) && view === "studio";
   const sceneTitle = recording?.title ?? lecture?.title ?? "Whiteboard lecture";
-  const canStartClass = ready && !busy && !lectureLoading && (lectureScenes.length > 0 || connected);
+  const canStartClass = ready && !busy && !lectureLoading;
   const sortedSessions = useMemo(() => [...sessions].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [sessions]);
   const notify = useCallback((message: string) => { setToast(message); if (toastTimer.current) clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setToast(""), message.length > 150 ? 5000 : 3600); }, []);
   const handleSpeedChange = useCallback((newSpeed: number) => {
@@ -767,15 +773,16 @@ export default function Studio() {
       setVoiceSupported(true);
     }
   }, []);
-  const prevLessonKeyRef = useRef<string | undefined>(active.data.lessonKey);
+  const prevSessionRef = useRef<string>(`${active.id}:${active.data.lessonKey}`);
   useEffect(() => {
-    if (prevLessonKeyRef.current !== active.data.lessonKey) {
-      prevLessonKeyRef.current = active.data.lessonKey;
+    const nextSig = `${active.id}:${active.data.lessonKey}`;
+    if (prevSessionRef.current !== nextSig) {
+      prevSessionRef.current = nextSig;
       closeClass();
       setDoubtMode(false);
       setPausedTimestamp(null);
     }
-  }, [active.data.lessonKey, closeClass]);
+  }, [active.id, active.data.lessonKey, closeClass]);
   useEffect(() => {
     if (!lectureActive || !shouldBringPlayerIntoView.current) return;
     shouldBringPlayerIntoView.current = false;
@@ -1173,8 +1180,96 @@ export default function Studio() {
     {mobileNav && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileNav(false)}/>}
     <aside className="sidebar"><div className="brand-row"><Brand/><button className="mobile-nav-close icon-button" aria-label="Close sidebar" onClick={() => setMobileNav(false)}><X size={17}/></button></div>
       <div className="sidebar-content">
-        <div className="recent-heading"><div className="sidebar-label">Demo Lectures</div><button className="sr-only" aria-label="Create a session" onClick={() => { setDialog("new"); setMobileNav(false); }}>Create a session</button></div>
-        <nav className="recent-sessions" aria-label="Recent sessions">{(() => {
+        <div className="recent-heading">
+          <button
+            type="button"
+            className="demo-lectures-toggle"
+            aria-expanded={sectionsOpen}
+            onClick={() => setSectionsOpen(prev => !prev)}
+            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "4px 13px", background: "none", border: "none", cursor: "pointer" }}
+          >
+            <span className="sidebar-label" style={{ margin: 0 }}>Sections · Class 11</span>
+            {sectionsOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          </button>
+          <button className="sr-only" aria-label="Create a session" onClick={() => { setDialog("new"); setMobileNav(false); }}>Create a session</button>
+        </div>
+        {sectionsOpen && (
+          <CurriculumSidebar
+            activeTopicId={active?.data?.classroomContext?.topicId}
+            activeTitle={active?.data?.title}
+            disabled={busy || lectureLoading}
+            onSelectTopic={selection => {
+              const existing = sortedSessions.find(
+                s =>
+                  s.data.classroomContext?.topicId === selection.topicId ||
+                  s.data.title.toLowerCase() === selection.topic.toLowerCase()
+              );
+              if (existing) {
+                openSession(existing.id);
+              } else {
+                void createSession(selection).catch(err => {
+                  const msg = err instanceof Error ? err.message : "Could not prepare classroom session.";
+                  setTutorError(msg);
+                  notify(msg);
+                });
+              }
+            }}
+          />
+        )}
+        {lectureScenes.length > 0 && (
+          <div className="milestone-tracker" aria-label="Lecture milestones">
+            <div className="milestone-tracker-header">
+              <span className="sidebar-label" style={{ margin: 0 }}>Lecture Milestones</span>
+              <span className="milestone-time-readout">
+                {`${Math.floor(lectureTime / 60)}:${String(Math.floor(lectureTime % 60)).padStart(2, "0")} / ${Math.floor(totalSeconds / 60)}:${String(Math.floor(totalSeconds % 60)).padStart(2, "0")}`}
+              </span>
+            </div>
+            <div className="milestone-progress-track" role="progressbar" aria-valuenow={Math.round(lectureTime)} aria-valuemin={0} aria-valuemax={Math.max(1, totalSeconds)}>
+              <div
+                className="milestone-progress-fill"
+                style={{ width: `${Math.min(100, Math.max(0, (lectureTime / Math.max(1, totalSeconds)) * 100))}%` }}
+              />
+            </div>
+            <nav className="milestone-list" aria-label="Jump to milestone">
+              {lectureScenes.map((scene, idx) => {
+                const startSec = sceneStarts[idx] || 0;
+                const isCurrent = lectureActive && idx === safeScene;
+                const isDone = lectureActive && idx < safeScene;
+                const mm = Math.floor(startSec / 60);
+                const ss = String(Math.floor(startSec % 60)).padStart(2, "0");
+                return (
+                  <button
+                    key={scene.id || idx}
+                    type="button"
+                    className={`milestone-item ${isCurrent ? "active" : ""} ${isDone ? "done" : ""}`}
+                    onClick={() => {
+                      if (!lectureActive) playClass();
+                      playback.seek(startSec);
+                    }}
+                    title={`Jump to ${scene.title || `Part ${idx + 1}`} (${mm}:${ss})`}
+                  >
+                    <span className="milestone-dot" aria-hidden="true" />
+                    <span className="milestone-timestamp">{mm}:{ss}</span>
+                    <span className="milestone-title">{scene.title || `Part ${idx + 1}`}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        )}
+        <div className="recent-heading">
+          <button
+            type="button"
+            className="demo-lectures-toggle"
+            aria-expanded={demoLecturesOpen}
+            onClick={() => setDemoLecturesOpen(prev => !prev)}
+            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "4px 13px", background: "none", border: "none", cursor: "pointer" }}
+          >
+            <span className="sidebar-label" style={{ margin: 0 }}>Demo Lectures</span>
+            {demoLecturesOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          </button>
+        </div>
+        {demoLecturesOpen && <nav className="recent-sessions" aria-label="Demo Lectures">{(() => {
           const seen = new Set<string>();
           const blockedKeys = new Set(["cell", "animal-cell"]);
           const uniqueSessions = sortedSessions.filter(s => {
@@ -1188,7 +1283,7 @@ export default function Studio() {
           return uniqueSessions.slice(0, 16).map(s => {
             return <button key={s.id} disabled={busy || lectureLoading} onClick={() => openSession(s.id)} className={s.id === active.id && view === "studio" ? "current" : ""} title={s.data.title}><span className={`session-dot dot-${s.data.lessonKey}`}/><span>{s.data.title.replace(/^The /, "").replace(/^Pythagorean/, "Pythagorean").replace(/^water/, "Water")}</span></button>;
           });
-        })()}</nav>
+        })()}</nav>}
       </div>
       <div className="sidebar-bottom"><button className="settings-link" onClick={() => showSettings()}><Settings size={17}/>Settings</button><button className="profile-button" onClick={() => showSettings()} aria-label="Open profile settings"><span className="user-avatar">{initials(preferences.name)}</span><span className="profile-details"><strong>{preferences.name}</strong><small>Personal workspace</small></span><ChevronsUpDown size={14}/></button></div>
     </aside>
@@ -1205,7 +1300,7 @@ export default function Studio() {
           playbackPlaying={lectureActive && lecturePlaying} readPlayback={readClass} playbackSceneStart={sceneStart} playbackSceneSeconds={sceneSeconds}
           playbackCues={currentScene?.cues} playbackMarkPosition={lectureActive ? (cue?.markProgress ?? sceneProgress * (currentScene?.marks.length || 0)) : undefined}
           playbackRevision={playbackRevision}
-          onClass={recording && !lectureActive ? startLecture : undefined} classDisabled={!canStartClass} classComplete={lectureTime >= totalSeconds}
+          onClass={!lectureActive ? startLecture : undefined} classDisabled={!canStartClass} classComplete={lectureTime >= totalSeconds}
           classLoading={lectureLoading} classTitle={recording?.title} classTotalSeconds={totalSeconds} classSceneCount={lectureScenes.length}
           listening={listening}
           speaking={speaking}
@@ -1272,7 +1367,7 @@ export default function Studio() {
               resumeLectureFromDoubt();
             } else if (lectureActive) {
               playback.toggle();
-            } else if (recording) {
+            } else if (canStartClass) {
               startLecture();
             }
           }}

@@ -67,11 +67,16 @@ export function useClassPlayback(duration: number, source?: string, boundaries?:
     const now = performance.now();
     if (state.media && audioRef.current) {
       if (pending.current || audioRef.current.seeking) {
-        // While audio seek/play is pending or in-flight, return smooth monotonic time anchored to seek target
-        return Math.max(0, Math.min(duration, state.seconds + (now - state.at) / 1000 * speedRef.current));
+        // Hold at the seek/start target until audio actually begins playing so visuals never jump ahead and snap back.
+        return Math.max(0, Math.min(duration, state.seconds));
       }
       const mediaTime = audioRef.current.currentTime;
       const tracker = smoothMedia.current;
+      if (audioRef.current.paused || audioRef.current.readyState < 3) {
+        tracker.mediaTime = mediaTime;
+        tracker.perfAt = now;
+        return Math.max(0, Math.min(duration, mediaTime));
+      }
       if (Math.abs(mediaTime - tracker.mediaTime) > 0.001) {
         tracker.mediaTime = mediaTime;
         tracker.perfAt = now;
@@ -175,10 +180,17 @@ export function useClassPlayback(duration: number, source?: string, boundaries?:
       if (media.readyState >= 1) {
         applyPlay();
       } else {
-        media.addEventListener("loadedmetadata", applyPlay, { once: true });
+        let fallbackTimer = 0;
+        const onLoaded = () => {
+          window.clearTimeout(fallbackTimer);
+          applyPlay();
+        };
+        media.addEventListener("loadedmetadata", onLoaded, { once: true });
         // Safety timeout: if audio takes longer than 1200ms, proceed visually without hanging
-        setTimeout(() => {
+        fallbackTimer = window.setTimeout(() => {
           if (request.current === version && pending.current) {
+            request.current++;
+            media.removeEventListener("loadedmetadata", onLoaded);
             pending.current = false;
             setBuffering(false);
             anchor.current = { seconds: at, at: performance.now(), running: true, media: false };

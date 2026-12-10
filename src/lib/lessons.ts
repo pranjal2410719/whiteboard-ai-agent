@@ -1,5 +1,5 @@
 import { starterSuggestions, type BoardMark, type BoardPage, type DiagramRegion, type SessionData, type StudySession, type SupportedLanguage, type TutorTurn } from "./types";
-import { isRecordedClassKey, recordedClass } from "./recorded-classes";
+import { isRecordedClassKey, recordedClass, resolveRecordedClassKey } from "./recorded-classes";
 import { diagramPage, diagrams, isDiagramKey, mitochondriaRegions } from "./diagrams";
 import { getClassInitialBoard, mitochondriaBoardRegions, trigBoardRegions } from "@/classes";
 import { guidedAnnotation } from "./annotate";
@@ -196,7 +196,8 @@ export function examplePage(key: string): BoardPage {
 }
 
 export function guidedLecture(key: string) {
-  return recordedClass(isRecordedClassKey(key) ? key : "human-cell");
+  const resolved = resolveRecordedClassKey(key) || "human-cell";
+  return recordedClass(resolved);
 }
 
 export function guidedLectureTurn(data: SessionData): TutorTurn {
@@ -307,11 +308,13 @@ export function customTopicBoard(topic: string, lang: SupportedLanguage = "en"):
   ], { x: 775, y: 175 });
 }
 
-export function findLesson(topic: string) {
+export function findLesson(topic: string): string {
   if (/microcondri|mitochondri|cell.*powerhouse|powerhouse.*cell|cristae|cellular.*respiration|atp.*synthesis|atp.*generation/i.test(topic)) return "mitochondria";
+  if (/human\s*cell|cell.*organelle|eukaryotic.*cell/i.test(topic)) return "human-cell";
+  if (/trigonometr|soh.?cah.?toa/i.test(topic)) return "trigonometry";
   if (/linked.*list|node.*pointer|singly.*list|doubly.*list/i.test(topic)) return "linked-list";
-  if (/search|binary.*search|khoj|खोज|linear.*search/i.test(topic)) return "search-algo";
-  return "human-cell";
+  if (/binary.*search|linear.*search|search.*algo|khoj|खोज/i.test(topic)) return "search-algo";
+  return "";
 }
 
 export function createCustomLesson(topic: string, lessonKey?: string | null, lang: SupportedLanguage = "en"): SessionData {
@@ -371,7 +374,7 @@ export function createCustomLesson(topic: string, lessonKey?: string | null, lan
     };
   }
 
-  if (key === "search-algo" || /search|खोज|khoj/i.test(topic)) {
+  if (key === "search-algo" || /\b(binary|linear)\s+search\b|search\s+algorithm|खोज/i.test(topic)) {
     const page = searchBoard(false, lang);
     const explanation = isHi
       ? "नमस्ते! चलिए बाइनरी सर्च (Binary Search) खोज एल्गोरिदम को समझते हैं। जब डेटा पहले से क्रमबद्ध (Sorted) हो, तो हम हर चरण में सूची को आधा (mid) कर देते हैं, जिससे खोज O(log n) समय में पूरी हो जाती है!"

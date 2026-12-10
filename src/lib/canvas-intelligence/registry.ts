@@ -62,6 +62,7 @@ export class CanvasAssetRegistry {
     this.aliases.set("circuit", "electric-circuit");
     this.aliases.set("circuit-diagram", "electric-circuit");
     this.aliases.set("inclined", "inclined-plane");
+    this.aliases.set("inclined-diagram", "inclined-plane");
     this.aliases.set("plane", "inclined-plane");
 
     // Mitochondria aliases

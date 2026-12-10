@@ -46,6 +46,7 @@ export class TeachingOrchestrator {
     }
 
     let explanation = "";
+    let llmMarks: BoardMark[] = [];
     let actionsToDispatch: TeachingAction[] = [...evaluation.recommendedActions];
     let suggestions: string[] = [];
 
@@ -66,6 +67,9 @@ export class TeachingOrchestrator {
           explanation = parsed.narrationText;
           if (parsed.actions.length > 0) {
             actionsToDispatch.push(...parsed.actions);
+          }
+          if (turn.page?.marks?.length) {
+            llmMarks = turn.page.marks;
           }
           suggestions = turn.suggestions || [];
         }
@@ -130,11 +134,10 @@ export class TeachingOrchestrator {
       }
     }
 
-    // 7. Update current BoardPage with new marks and attach updated pedagogy state
-    const updatedPage: BoardPage = {
-      ...currentPage,
-      marks: [...currentPage.marks, ...newMarks]
-    };
+    // 7. Update current BoardPage with LLM/CIE marks and attach updated pedagogy state
+    const updatedPage: BoardPage = llmMarks.length > 0 && !context?.assetKey
+      ? { ...currentPage, marks: [...llmMarks, ...newMarks] }
+      : { ...currentPage, marks: [...currentPage.marks, ...newMarks] };
     (updatedPage as any).pedagogyState = nextState;
 
     return {
@@ -161,38 +164,49 @@ export class TeachingOrchestrator {
     let suggestions: string[] = [];
 
     const isHi = lang === "hi";
-    const isHinglish = lang === "hinglish";
     const topic = context?.topic || "this concept";
+    const isHeartTopic = Boolean(context?.topicId?.includes("heart") || /heart|cardiac/i.test(topic));
+    const formulaHint = context?.formulas?.[0] ? ` Key relation: ${context.formulas[0]}.` : "";
+    const conceptHint = context?.mandatoryConcepts?.[0] || topic;
 
     if (nextStage === "VISUAL_DEMO") {
-      const targetLandmark = state.uncoveredLandmarks[0] || context?.keyLandmarks[0] || "right-atrium";
-      actions.push({ type: "highlight", elementId: targetLandmark });
+      const targetLandmark = state.uncoveredLandmarks[0] || context?.keyLandmarks[0] || "";
+      if (targetLandmark) {
+        actions.push({ type: "highlight", elementId: targetLandmark });
+      }
+      const focusLabel = targetLandmark ? targetLandmark.replace(/-/g, " ") : conceptHint;
 
       if (state.persona === "socratic") {
-        explanation = `Look closely at the highlighted region on the diagram (**${targetLandmark.replace(/-/g, " ")}**).\n\nNotice where it is situated in the pathway. What role do you think this structure plays in directing flow through the system?`;
-        suggestions = ["How does blood move here?", "What connects to it?", "Show next part"];
+        explanation = `Look closely at **${focusLabel}** in our study of **${topic}**.${formulaHint}\n\nHow do you think this component or relationship governs what happens next?`;
+        suggestions = context?.suggestedPrompts?.slice(0, 3) || ["Show next step", "Explain the formula", "Quiz me"];
       } else if (state.persona === "professor") {
-        explanation = `Observe the highlighted structure: **${targetLandmark.replace(/-/g, " ")}**.\n\nFrom a physiological and hemodynamic standpoint, this region establishes the initial pressure gradient required for systemic transmission. Note the wall morphology and directional valve orientation.`;
-        suggestions = ["Explain pressure gradient", "Trace flow to next valve", "Test my knowledge"];
+        explanation = `Let's examine **${focusLabel}** in **${topic}**.${formulaHint}\n\n${context?.learningObjectives?.[0] || `Notice how ${focusLabel} establishes the core behavior of the system.`}`;
+        suggestions = context?.suggestedPrompts?.slice(0, 3) || ["Work through an example", "Show key formula", "Test my understanding"];
       } else {
-        explanation = `Here is the **${targetLandmark.replace(/-/g, " ")}** highlighted on our whiteboard!\n\nThis is where the journey begins. Think of it like the reception area welcoming incoming flow before pumping it forward. Let's see what connects to it next!`;
-        suggestions = ["Where does it pump next?", "Show me the valve", "Quiz me on this"];
+        explanation = `Here is **${focusLabel}** for **${topic}**!${formulaHint}\n\n${context?.learningObjectives?.[0] || `Let's break down how ${focusLabel} works step by step.`}`;
+        suggestions = context?.suggestedPrompts?.slice(0, 3) || ["Show me an example", "Explain simply", "Quiz me"];
       }
     } else if (nextStage === "CHECKPOINT") {
-      const landmark = state.coveredLandmarks[state.coveredLandmarks.length - 1] || "the highlighted structure";
-      explanation = `Quick checkpoint! We've examined **${landmark.replace(/-/g, " ")}**.\n\nWhy is it essential that this chamber maintains a separate, one-way directional gate rather than open diffusion? Give it your best shot!`;
-      suggestions = ["Prevents backflow", "Maintains pressure", "Give me a hint"];
+      const landmark = state.coveredLandmarks[state.coveredLandmarks.length - 1] || conceptHint;
+      const checkpointQ = context?.suggestedPrompts?.[0] || (isHeartTopic
+        ? "Why is it essential that this chamber maintains a separate, one-way directional gate?"
+        : `How would you apply **${landmark.replace(/-/g, " ")}** in **${topic}**?`);
+      explanation = `Quick checkpoint on **${landmark.replace(/-/g, " ")}**!\n\n${checkpointQ}`;
+      suggestions = ["Give me a hint", "Show an example", "Explain the formula"];
     } else if (nextStage === "EVALUATE_AND_REMEDIATE") {
-      const remediateLandmark = state.lastRemediatedElement || "septum";
-      actions.push({ type: "circle", elementId: remediateLandmark });
-      explanation = `That's a very common intuition, but let's look at the anatomical reality!\n\nNotice the circled partition (**${remediateLandmark.replace(/-/g, " ")}**). It physically divides the left and right halves to guarantee that high-pressure oxygenated flow never mixes with deoxygenated venous return. See how clean the separation is?`;
-      suggestions = ["I see it now", "Trace the full loop", "Ask me another question"];
+      const remediateLandmark = state.lastRemediatedElement || context?.keyLandmarks?.[0] || "";
+      if (remediateLandmark) {
+        actions.push({ type: "circle", elementId: remediateLandmark });
+      }
+      const misc = context?.misconceptions?.[0] || `${topic} relies on checking the governing principle step by step.${formulaHint}`;
+      explanation = `Good thinking! Let's double-check that detail on **${topic}**.\n\n${misc}`;
+      suggestions = ["I see it now", "Show worked example", "Ask another question"];
     } else if (nextStage === "SYNTHESIS") {
-      explanation = `Excellent work! You've navigated through all core structures of **${topic}**.\n\nEvery component—from inflow, directional valve gating, ventricular pressurization, to systemic distribution—operates in precise coordination. Would you like to review the formulas or tackle a final practice challenge?`;
-      suggestions = ["Review key formulas", "Start practice challenge", "Explore related topic"];
+      explanation = `Excellent work! You've covered the core concepts of **${topic}**.${formulaHint}\n\nWould you like to review the formulas, watch the full class walkthrough, or tackle a practice problem?`;
+      suggestions = ["Review key formulas", "Start practice challenge", "Explain simply"];
     } else {
-      explanation = `Welcome! Today we are studying **${topic}**.\n\nI have pre-rendered the high-resolution interactive diagram on the board. Let's inspect each structure one by one. Where would you like to start?`;
-      suggestions = context?.suggestedPrompts?.slice(0, 3) || ["Start at the beginning", "Show blood flow", "Explain simply"];
+      explanation = `Welcome! Today we are studying **${topic}**.${formulaHint}\n\nI've prepared the board with our learning objectives and key concepts. Where would you like to start?`;
+      suggestions = context?.suggestedPrompts?.slice(0, 3) || ["Start at the beginning", "Show key formula", "Explain simply"];
     }
 
     const cleanMsg = message.trim();

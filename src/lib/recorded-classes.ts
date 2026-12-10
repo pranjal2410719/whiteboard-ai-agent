@@ -7,6 +7,13 @@ export type StudyNotes = { notes: { title: string; text: string; equation: strin
 export type RecordedClass = { key: RecordedClassKey; title: string; summary: string; focus: string; audio: string; totalSeconds: number; scenes: BoardPage[]; notes: StudyNotes };
 export const RECORDED_CLASS_EDITION = 2;
 export function isRecordedClassKey(value: string): value is RecordedClassKey { return Object.hasOwn(scripts, value); }
+export function resolveRecordedClassKey(value?: string | null): RecordedClassKey | null {
+  if (!value) return null;
+  if (isRecordedClassKey(value)) return value;
+  if (value === "cell-diagram") return "human-cell";
+  if (value === "trigonometry-diagram") return "trigonometry";
+  return null;
+}
 export function recordingPageKey(key: RecordedClassKey, chapter: number) { return `${key}-${chapter + 1}`; }
 
 const MULTILINGUAL_CLASSES = new Set<string>(["human-cell", "trigonometry"]);

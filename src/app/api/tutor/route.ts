@@ -1,7 +1,8 @@
 import { isDiagramKey } from "@/lib/diagrams";
 import { answerCurriculumDoubt } from "@/lib/curriculum-answers";
+import { PreparationEngine } from "@/lib/curriculum/preparation-engine";
 import { guidedLectureTurn, guidedTurn } from "@/lib/lessons";
-import { isRecordedClassKey } from "@/lib/recorded-classes";
+import { resolveRecordedClassKey } from "@/lib/recorded-classes";
 import { fail, getSession, updateSession, validId, workspaceId } from "@/lib/store";
 import { isConnected, modelTurn, TutorError, type TabKeys } from "@/lib/tutor";
 import { TeachingOrchestrator } from "@/lib/pedagogy/orchestrator";
@@ -35,14 +36,18 @@ export async function POST(request: Request) {
 
   try {
     if (lecture) {
-      if (isRecordedClassKey(data.lessonKey)) {
-        turn = guidedLectureTurn(data);
+      const recordedKey = resolveRecordedClassKey(data.lessonKey);
+      if (recordedKey) {
+        turn = guidedLectureTurn({ ...data, lessonKey: recordedKey });
       } else if (isConnected(keys)) {
-        turn = await modelTurn(message, data, keys, { lecture: true, language });
-      } else if (isDiagramKey(data.lessonKey)) {
-        return fail("To generate a 2-minute visual lecture for this diagram, connect a Gemini API key. In the live whiteboard, you can ask the tutor to circle, highlight, wire, or explain any part directly!", 422);
+        try {
+          turn = await modelTurn(message, data, keys, { lecture: true, language });
+        } catch {
+          turn = PreparationEngine.buildStructuredLecture(data, language);
+          notice = "Class prepared using built-in curriculum engine.";
+        }
       } else {
-        return fail("Custom topics need a connected Gemini API key.", 422);
+        turn = PreparationEngine.buildStructuredLecture(data, language);
       }
     } else if (lectureContext) {
       // In-class query resolution: student interrupted or paused the lecture to ask a doubt
