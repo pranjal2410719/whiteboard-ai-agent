@@ -2,11 +2,8 @@
 
 import { useEffect, useState } from "react";
 import {
-  Captions,
   ChevronLeft,
   ChevronRight,
-  Mic,
-  MicOff,
   Pause,
   Play,
   X,
@@ -14,20 +11,14 @@ import {
 
 export type GoogleMeetBarProps = {
   title: string;
-  listening: boolean;
   speaking: boolean;
   busy: boolean;
   cameraActive?: boolean;
-  captionsActive: boolean;
   chatOpen: boolean;
   unreadCount?: number;
   presenting?: boolean;
   handRaised?: boolean;
-  audioLevel?: number;
-  vadActive?: boolean;
-  onToggleMic: () => void;
   onToggleCamera?: () => void;
-  onToggleCaptions: () => void;
   onTogglePresent?: () => void;
   onRaiseHand?: () => void;
   onToggleChat: () => void;
@@ -52,16 +43,10 @@ export type GoogleMeetBarProps = {
 
 export default function GoogleMeetBar({
   title,
-  listening,
   speaking,
   busy,
-  captionsActive,
   chatOpen,
   unreadCount = 0,
-  audioLevel = 0,
-  vadActive = false,
-  onToggleMic,
-  onToggleCaptions,
   onToggleChat,
   lectureActive = false,
   lecturePlaying = false,
@@ -148,40 +133,6 @@ export default function GoogleMeetBar({
             </button>
           )}
         </div>
-
-        {/* Microphone: Voice input with live VAD meter */}
-        <button
-          type="button"
-          className={`meet-ctrl-btn ${listening ? "is-active-mic" : speaking ? "is-tutor-speaking" : "is-muted-mic"}`}
-          onClick={onToggleMic}
-          disabled={busy}
-          title={listening ? "Microphone is ON (click to send question)" : "Turn on microphone to ask Professor (Ctrl + d / M)"}
-          aria-label={listening ? "Turn off microphone" : "Turn on microphone"}
-          aria-pressed={listening}
-          data-vad-active={vadActive ? "true" : "false"}
-          data-audio-level={audioLevel}
-        >
-          {listening ? <Mic size={20} className="pulse-mic-icon" /> : <MicOff size={20} />}
-          {audioLevel > 0.05 && (
-            <span
-              className="live-audio-meter-pulse"
-              style={{ transform: `scale(${1 + audioLevel * 0.4})` }}
-              aria-hidden="true"
-            />
-          )}
-        </button>
-
-        {/* Closed Captions */}
-        <button
-          type="button"
-          className={`meet-ctrl-btn ${captionsActive ? "is-active-feature" : ""}`}
-          onClick={onToggleCaptions}
-          title={captionsActive ? "Turn off captions (c)" : "Turn on captions (c)"}
-          aria-label={captionsActive ? "Turn off captions" : "Turn on captions"}
-          aria-pressed={captionsActive}
-        >
-          <Captions size={20} />
-        </button>
 
         {/* Playback Speed Controller */}
         {onSpeedChange && (

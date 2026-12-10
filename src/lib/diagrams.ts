@@ -126,23 +126,6 @@ export const diagrams: Record<string, DiagramDefinition> = {
       { id: "right-angle", label: "90° Right Angle", x: 48, y: 208, w: 32, h: 32, aliases: ["90", "90 degree", "right angle", "corner"], note: "The 90° right angle between legs a and b." },
     ],
   },
-  "inclined-diagram": {
-    key: "inclined-diagram",
-    title: "Inclined Plane Mechanics",
-    subject: "Physics",
-    src: "/assets/inclined-plane.svg",
-    alt: "Inclined Plane Mechanics & Free Body Diagram",
-    intro: "Resolve gravity, normal reaction, and friction vectors on a ramp.",
-    prompts: ["“Highlight the normal force”", "“Circle the mass block”", "“Show gravity vector”"],
-    image: { x: 515, y: 30, w: 430, h: 270 },
-    regions: [
-      { id: "wedge-ramp", label: "Ramp Wedge", x: 70, y: 85, w: 260, h: 130, aliases: ["ramp", "wedge", "incline", "slope"], note: "Rigid inclined surface at angle θ." },
-      { id: "block", label: "Mass Block (m)", x: 160, y: 115, w: 70, h: 55, aliases: ["mass", "box", "object", "block"], note: "Mass m resting on the inclined plane." },
-      { id: "normal-force", label: "Normal Force (F_N)", x: 160, y: 65, w: 55, h: 55, aliases: ["normal", "fn", "reaction"], note: "Perpendicular contact force F_N = mg cos(θ)." },
-      { id: "gravity", label: "Weight (mg)", x: 175, y: 165, w: 50, h: 75, aliases: ["weight", "mg", "gravity"], note: "Downward gravitational force mg." },
-      { id: "friction", label: "Friction (f)", x: 220, y: 105, w: 55, h: 45, aliases: ["friction", "fk", "fs"], note: "Friction opposing relative sliding." },
-    ],
-  },
 };
 
 export const isDiagramKey = (key: string): key is keyof typeof diagrams => Object.hasOwn(diagrams, key);
@@ -163,7 +146,7 @@ export function diagramPage(key: string): BoardPage {
     { type: "text", x: 53, y: 57, text: def.title, size: 42, color: ink, weight: 650 },
     { type: "path", d: "M55 69 Q255 65 470 68", color: "#84b998", strokeWidth: 3.6, fill: "none" },
     hand(55, 112, def.intro, 26),
-    hand(55, 164, "Tap the mic and ask:", 21, purple),
+    hand(55, 164, "Ask about any part:", 21, purple),
     ...def.prompts.map((prompt, i) => hand(55, 197 + i * 29, prompt, 23, [green, blue, orange][i % 3])),
     { type: "image", x, y, w, h, src: def.src, alt: def.alt, color: "#a8c2ae", strokeWidth: 1.2 },
     hand(55, 300, "The tutor marks the exact part you name.", 19),

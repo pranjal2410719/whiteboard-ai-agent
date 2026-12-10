@@ -225,7 +225,7 @@ export class PreparationEngine {
       type: "text",
       x: 55,
       y: 300,
-      text: "🎙️ Tap the mic to ask anything, or click any prompt below.",
+      text: "Ask anything anytime, or click any prompt below.",
       size: 15,
       color: orange,
       weight: 500
@@ -512,12 +512,12 @@ export class PreparationEngine {
       },
       {
         seconds: 18,
-        text: `Key takeaway: ${obj0} Remember ${primaryFormula}. You can tap the mic anytime to ask a follow-up question or test another example!`,
+        text: `Key takeaway: ${obj0} Remember ${primaryFormula}. You can ask a follow-up question or test another example anytime!`,
         marks: [
           { type: "rect", x: 55, y: 162, w: 430, h: 56, fill: "#eaf4e9", color: green, strokeWidth: 2.2 },
           { type: "text", x: 70, y: 196, text: clip(`Takeaway: ${primaryFormula}`, 40), size: 20, color: "#2d5940", weight: 700 },
           { type: "text", x: 55, y: 254, text: clip(conceptList.join(" · "), 44), size: 18, color: purple, weight: 600 },
-          { type: "text", x: 55, y: 290, text: "Tap mic to ask doubts or explore examples!", size: 18, color: orange, weight: 500 },
+          { type: "text", x: 55, y: 290, text: "Ask doubts or explore examples below!", size: 18, color: orange, weight: 500 },
         ],
       },
     ]);

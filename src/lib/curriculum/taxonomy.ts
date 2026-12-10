@@ -1,13 +1,9 @@
 import type { CurriculumChapter, CurriculumSubject, CurriculumTopic } from "./types";
 import { biologySubject } from "./class11/biology";
-import { chemistrySubject } from "./class11/chemistry";
 import { mathematicsSubject } from "./class11/mathematics";
-import { physicsSubject } from "./class11/physics";
 
 export const curriculumSubjects: CurriculumSubject[] = [
   mathematicsSubject,
-  physicsSubject,
-  chemistrySubject,
   biologySubject
 ];
 

@@ -184,14 +184,11 @@ type Props = {
   playbackCues?: LessonCue[]; playbackMarkPosition?: number; playbackRevision?: number;
   onClass?: () => void; classDisabled?: boolean; classComplete?: boolean;
   tutorSpeaking?: boolean; tutorPaused?: boolean; tutorMuted?: boolean;
-  listening?: boolean;
   speaking?: boolean;
-  onAskMic?: () => void;
   onSendQuery?: (query: string) => void;
   onDoubtPoint?: (point: Point) => void;
   onWhiteboardStroke?: (stroke: any) => void;
   language?: SupportedLanguage;
-  liveUserSpeech?: string;
   pendingQuestion?: string;
   latestReply?: string;
   onOpenTranscript?: () => void;
@@ -219,8 +216,8 @@ function WhiteboardView({
   playbackPlaying = false, readPlayback, playbackSceneStart = 0, playbackSceneSeconds = 40,
   playbackCues, playbackMarkPosition, playbackRevision = 0,
   onClass, classDisabled, classComplete, tutorSpeaking = false, tutorPaused = false, tutorMuted = false,
-  listening = false, speaking = false, onAskMic, onSendQuery, onDoubtPoint, onWhiteboardStroke, language = "en",
-  liveUserSpeech = "", pendingQuestion = "", latestReply = "", onOpenTranscript, onToggleVoiceReadAloud, suggestions = [],
+  speaking = false, onSendQuery, onDoubtPoint, onWhiteboardStroke, language = "en",
+  pendingQuestion = "", latestReply = "", onOpenTranscript, onToggleVoiceReadAloud, suggestions = [],
   cameraActive = false, studentName = "You", presentationStream = null, onStopPresent,
   animationDuration = 0,
   doubtMarks = [],
@@ -326,6 +323,9 @@ function WhiteboardView({
   const flowchartManagerRef = useRef<FlowchartManager>(new FlowchartManager(null, spatialContextRef.current));
   const [spatialMarks, setSpatialMarks] = useState<BoardMark[]>([]);
   const [localDoubtMarks, setLocalDoubtMarks] = useState<BoardMark[]>([]);
+  useEffect(() => {
+    setLocalDoubtMarks([]);
+  }, [page.id]);
 
   // Sync CanvasIntelligenceEngine whenever the page or its diagram assets update
   useEffect(() => {
@@ -767,11 +767,12 @@ function WhiteboardView({
   }, []);
 
   // Measure any newly revealed tutor marks once upon mount.
+  const sameTimedPage = timedState.pageId === page.id;
   const timedStaticPos = overridePage && playbackMarkPosition !== undefined ? Math.max(0, Math.min(page.marks.length, playbackMarkPosition)) : page.marks.length;
-  const activeTimedCount = timedState.pageId === page.id ? timedState.count : Math.ceil(timedStaticPos);
+  const activeTimedCount = sameTimedPage ? timedState.count : Math.ceil(timedStaticPos);
   const effectiveTimedLimit = overridePage
     ? (playbackPlaying && locked && !isAlreadyVisited
-        ? Math.max(activeTimedCount, Math.ceil(timedStaticPos), timedLimitRef.current || 0, lastMeasuredPosRef.current || 0)
+        ? Math.max(activeTimedCount, Math.ceil(timedStaticPos), sameTimedPage ? (timedLimitRef.current || 0) : 0, sameTimedPage ? (lastMeasuredPosRef.current || 0) : 0)
         : page.marks.length)
     : undefined;
   const visibleLimit = overridePage ? effectiveTimedLimit : (replaying && replayLimit !== null ? replayLimit : undefined);
@@ -801,12 +802,6 @@ function WhiteboardView({
     const isDoubtTurn = Boolean(overridePage && !playbackPlaying && currentDoubtMarks.length > 0);
     const marksList = isDoubtTurn ? currentDoubtMarks : page.marks;
 
-    if (listening) {
-      setReplaying(false);
-      setReplayLimit(null);
-      cancelAnimationFrame(frame.current);
-      return;
-    }
     const token = `${animation}:${replay}:${marksList.length}`;
     if (previousAnimation.current === token) { setReplaying(false); setReplayLimit(null); return; }
     previousAnimation.current = token;
@@ -837,12 +832,6 @@ function WhiteboardView({
       : 0;
 
     const tick = (now: number) => {
-      if (listening) {
-        setReplaying(false);
-        setReplayLimit(null);
-        cancelAnimationFrame(frame.current);
-        return;
-      }
       const mark = marksList[index];
       if (!mark) { setReplaying(false); setReplayLimit(null); return; }
       if (isStale(cacheRef.current[index])) cacheRef.current[index] = measureMark(index, mark);
@@ -879,22 +868,16 @@ function WhiteboardView({
         }
         setReplayLimit(index + 1);
       }
-      if (listening) {
-        setReplaying(false);
-        setReplayLimit(null);
-        cancelAnimationFrame(frame.current);
-        return;
-      }
       frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame.current);
-  }, [animation, replay, animationDuration, page.id, page.marks, page.cursor, overridePage, playbackPlaying, doubtMarks, reduceMotion, shouldStack, applyMarkProgress, measureMark, placeMarker, tipForCachedMark, listening]);
+  }, [animation, replay, animationDuration, page.id, page.marks, page.cursor, overridePage, playbackPlaying, doubtMarks, reduceMotion, shouldStack, applyMarkProgress, measureMark, placeMarker, tipForCachedMark]);
 
   // Path B: Prerecorded / Timed Class 60fps+ rAF loop locked to readPlayback().
   useEffect(() => {
     if (!overridePage) return;
-    if (listening || !playbackPlaying || reduceMotion || !readPlayback || !page.marks.length) {
+    if (!playbackPlaying || reduceMotion || !readPlayback || !page.marks.length) {
       const maxAlreadyDrawn = Math.max(lastMeasuredPosRef.current, timedLimitRef.current, Math.ceil(staticPosRef.current ?? 0));
       const ceilCount = Math.min(page.marks.length, Math.max(maxAlreadyDrawn, 1));
       timedLimitRef.current = ceilCount;
@@ -914,10 +897,6 @@ function WhiteboardView({
 
     let rafId = 0;
     const tick = () => {
-      if (listening) {
-        cancelAnimationFrame(rafId);
-        return;
-      }
       const elapsedInScene = Math.max(0, readPlayback() - playbackSceneStart);
       const activeCue = playbackCues?.length
         ? (playbackCues.find(item => item.to > elapsedInScene) ?? playbackCues[playbackCues.length - 1])
@@ -1115,12 +1094,11 @@ function WhiteboardView({
           const idx = Math.max(0, Math.ceil(pos) - 1);
           const amt = pos - idx;
           if (isStale(cacheRef.current[idx]) && page.marks[idx]) cacheRef.current[idx] = measureMark(idx, page.marks[idx]);
-          if (activeDomIndexRef.current !== idx) {
-            if (activeDomIndexRef.current >= 0 && activeDomIndexRef.current < idx) {
-              applyMarkProgress(activeDomIndexRef.current, 1);
-            }
-            activeDomIndexRef.current = idx;
+          for (let p = 0; p < idx; p++) {
+            if (isStale(cacheRef.current[p]) && page.marks[p]) cacheRef.current[p] = measureMark(p, page.marks[p]);
+            applyMarkProgress(p, 1);
           }
+          activeDomIndexRef.current = idx;
           applyMarkProgress(idx, amt);
           const tip = tipForCachedMark(idx, amt);
           if (tip) {
@@ -1128,15 +1106,11 @@ function WhiteboardView({
           }
         }
       }
-      if (listening) {
-        cancelAnimationFrame(rafId);
-        return;
-      }
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [overridePage, playbackPlaying, reduceMotion, readPlayback, playbackSceneStart, playbackSceneSeconds, playbackCues, playbackRevision, page.id, page.marks, applyMarkProgress, measureMark, placeMarker, tipForCachedMark, listening]);
+  }, [overridePage, playbackPlaying, reduceMotion, readPlayback, playbackSceneStart, playbackSceneSeconds, playbackCues, playbackRevision, page.id, page.marks, applyMarkProgress, measureMark, placeMarker, tipForCachedMark]);
 
   useEffect(() => {
     if (!overridePage || (playbackPlaying && !reduceMotion)) return;
@@ -1165,7 +1139,7 @@ function WhiteboardView({
     const pos = Math.max(0, Math.min(page.marks.length, playbackMarkPosition ?? page.marks.length));
     for (let i = 0; i < visibleCount; i++) {
       if (isStale(cacheRef.current[i]) && page.marks[i]) cacheRef.current[i] = measureMark(i, page.marks[i]);
-      const amt = (reduceMotion || listening || !playbackPlaying || i < visibleCount - 1) ? 1 : Math.max(0, Math.min(1, pos - i));
+      const amt = (reduceMotion || !playbackPlaying || i < visibleCount - 1) ? 1 : Math.max(0, Math.min(1, pos - i));
       applyMarkProgress(i, amt);
     }
     if (!reduceMotion && pos > 0 && visibleCount > 0) {
@@ -1192,14 +1166,9 @@ function WhiteboardView({
         onClass();
         return;
       }
-      if (e.key.toLowerCase() === "m" && onAskMic && !(e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable=true]"))) {
-        e.preventDefault();
-        onAskMic();
-        return;
-      }
     };
     document.addEventListener("keydown", keydown); return () => document.removeEventListener("keydown", keydown);
-  }, [onClass, overridePage, onAskMic]);
+  }, [onClass, overridePage]);
 
   // Real Frame-Time & FPS Runtime Profiler
   const [measuredFps, setMeasuredFps] = useState<number>(60);
@@ -1293,7 +1262,7 @@ function WhiteboardView({
           <h2>Whiteboard</h2>
           <span className="live-badge">
             <i className={busy || drawing ? "pulsing" : ""}/>
-            {busy ? "Demonstrating" : overridePage ? classComplete ? "Complete" : locked ? "Class" : "Paused" : drawing ? "Drawing" : listening ? "Listening" : speaking ? "Speaking" : "Live"}
+            {busy ? "Demonstrating" : overridePage ? classComplete ? "Complete" : locked ? "Class" : "Paused" : drawing ? "Drawing" : speaking ? "Speaking" : "Live"}
           </span>
         </div>
 

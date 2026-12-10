@@ -40,7 +40,7 @@ export function getStaticClassPage(key: string, language: SupportedLanguage = "e
   const cacheKey = `${key}:${language}`;
   if (staticPageCache.has(cacheKey)) return staticPageCache.get(cacheKey)!;
   const initial = getClassInitialBoard(key, language);
-  const p = initial || diagramPage("human-cell");
+  const p = initial || (isDiagramKey(key) ? diagramPage(key) : customTopicBoard(key, language));
   staticPageCache.set(cacheKey, p);
   return p;
 }
@@ -405,10 +405,10 @@ export function createCustomLesson(topic: string, lessonKey?: string | null, lan
   // Any custom topic
   const page = customTopicBoard(topic, lang);
   const explanation = isHi
-    ? `नमस्ते! आज हम "${topic}" के विषय में विस्तार से समझेंगे। मैंने बोर्ड पर इसके मुख्य सिद्धांत और प्रवाह आरेख (flow diagram) तैयार कर दिया है। आप माइक से कोई भी प्रश्न पूछ सकते हैं!`
+    ? `नमस्ते! आज हम "${topic}" के विषय में विस्तार से समझेंगे। मैंने बोर्ड पर इसके मुख्य सिद्धांत और प्रवाह आरेख (flow diagram) तैयार कर दिया है। आप कोई भी प्रश्न पूछ सकते हैं!`
     : isHinglish
-    ? `Welcome! Aaj hum "${topic}" explore karenge. Maine board par foundational concept aur step-by-step logic sketch kar diya hai. Mic button tap karke koi bhi sawaal poocho!`
-    : `Welcome! Let's explore "${topic}". I have illustrated the core principles, logical structure, and visual steps on the whiteboard. Tap the microphone button to ask anything!`;
+    ? `Welcome! Aaj hum "${topic}" explore karenge. Maine board par foundational concept aur step-by-step logic sketch kar diya hai. Koi bhi sawaal neeche type karke poocho!`
+    : `Welcome! Let's explore "${topic}". I have illustrated the core principles, logical structure, and visual steps on the whiteboard. Ask any question below!`;
   return {
     title: topic.slice(0, 40),
     subject: "Knowledge Studio",
@@ -518,7 +518,6 @@ export function guidedTurn(data: SessionData, prompt: string, lang: SupportedLan
       fractions: { q: "A bar has four equal pieces.", second: "If you shade three, what fraction is shaded?", answer: "3/4", explanation: "Three shaded pieces out of four equal pieces is 3/4. The top number counts shaded pieces; the bottom counts all the equal pieces.", hint: "Write the number of shaded pieces above the total number of equal pieces." },
       "water-cycle": { q: "Water vapor cools into tiny droplets.", second: "What is this process called?", answer: "condensation", explanation: "Condensation turns water vapor into liquid droplets. Those droplets gather to form clouds.", hint: "It’s the second step on our board. It starts with “con” and is the opposite of evaporation." },
       "linear-equations": { q: "x + 5 = 12", second: "What value of x keeps the equation balanced?", answer: "7", explanation: "Subtract 5 from each side: x = 12 − 5 = 7. Check: 7 + 5 = 12.", hint: "Undo the addition by subtracting 5 from 12. Do the same to both sides." },
-      "gravity-friction": { q: "A 10 kg crate rests on a floor with μ = 0.4.", second: "What is the friction force in newtons? (g = 9.8)", answer: "39.2", explanation: "Normal force F_N = 10 × 9.8 = 98 N. Friction f = 0.4 × 98 = 39.2 N. Push > 39.2 N to slide it.", hint: "Calculate normal force F_N = m · g first, then multiply by μ = 0.4." },
       "human-cell": { q: "Which organelle generates ATP energy for cellular work?", second: "Known as the powerhouse of the human cell.", answer: "mitochondria", explanation: "Mitochondria perform cellular respiration, breaking down glucose in the presence of oxygen to produce ATP.", hint: "It has folded cristae to maximize surface area and starts with the letter 'm'." },
     };
     const q = questions[key] || questions["human-cell"];
@@ -562,18 +561,6 @@ export function guidedTurn(data: SessionData, prompt: string, lang: SupportedLan
         ? "Maine board par complete cellular anatomy diagram draw kar diya hai! Center me DNA holding Nucleus, ATP energy mitochondria, rough ER, aur cell membrane dekhein."
         : "I’ve generated the complete cellular anatomy diagram on the board! Notice the central nucleus holding DNA, surrounding ATP-producing mitochondria, folded rough ER with ribosome specks, and the enclosing lipid bilayer cell membrane.",
       page: onDiagram ? null : cellBoard(),
-      suggestions: isHi ? ["एक उदाहरण दिखाएं", "मुझसे सवाल पूछें", "सरल भाषा में समझाएं"] : ["Show me an example", "Quiz me", "Explain it simply"],
-    };
-  }
-  if (/gravity|friction|force|vector|ramp|draw.*force/i.test(query)) {
-    return {
-      ...base,
-      explanation: isHi
-        ? "यहाँ आनत तल (Ramp) पर बलों का आरेख है: नीचे की ओर गुरुत्वाकर्षण, तल के लंबवत अभिलंब बल और गति का विरोध करता घर्षण बल।"
-        : isHinglish
-        ? "Yahan inclined plane par forces ka diagram hai: neeche gravity, surface ke perpendicular normal force, aur motion ko oppose karta friction."
-        : "Here are the mechanics on an inclined ramp: gravity decomposes along and perpendicular to the slope, countered by the normal force and friction opposing slide.",
-      page: onDiagram ? null : diagramPage("inclined-diagram"),
       suggestions: isHi ? ["एक उदाहरण दिखाएं", "मुझसे सवाल पूछें", "सरल भाषा में समझाएं"] : ["Show me an example", "Quiz me", "Explain it simply"],
     };
   }

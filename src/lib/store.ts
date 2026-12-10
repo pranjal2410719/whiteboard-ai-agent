@@ -91,9 +91,41 @@ function seedMemorySessions(owner: string): MemorySession[] {
   return seeded;
 }
 
-export async function listSessions(owner: string): Promise<StudySession[]> {
-  const obsoleteKeys = new Set(["cell", "animal-cell", "heart-diagram", "circuit-diagram", "pythagoras", "fractions", "inclined-diagram", "water-diagram", "cell-diagram", "water-cycle", "dc-circuit", "heart", "human-heart"]);
+const OBSOLETE_KEYS = new Set([
+  "cell", "animal-cell", "heart-diagram", "circuit-diagram", "pythagoras", "fractions",
+  "inclined-diagram", "water-diagram", "water-cycle", "dc-circuit", "heart", "human-heart",
+  "dimensional-analysis", "motion-straight-line", "projectile-motion", "inclined-plane-forces",
+  "newtons-laws-circular-motion", "work-energy-theorem", "torque-moment-of-inertia",
+  "kepler-and-escape-velocity", "laws-of-thermodynamics", "simple-harmonic-motion",
+  "mole-concept-stoichiometry", "quantum-numbers-orbitals", "vsepr-and-hybridization",
+  "enthalpy-entropy-gibbs", "le-chatelier-and-ph", "oxidation-number-balancing",
+  "iupac-isomerism-effects", "alkanes-alkenes-aromatic",
+]);
 
+function isObsoleteSessionData(data: any): boolean {
+  const lk = (data?.lessonKey || "").toLowerCase();
+  const sid = (data?.classroomContext?.subjectId || data?.subject || "").toLowerCase();
+  const title = (data?.title || "").toLowerCase();
+  if (OBSOLETE_KEYS.has(lk) || sid === "physics" || sid === "chemistry") return true;
+  return (
+    title.includes("animal") ||
+    title.includes("heart") ||
+    title.includes("circuit") ||
+    title.includes("inclined") ||
+    title.includes("water") ||
+    title.includes("mole concept") ||
+    title.includes("stoichiometry") ||
+    title.includes("thermodynamics") ||
+    title.includes("kinematics") ||
+    title.includes("gravitation") ||
+    title.includes("quantum numbers") ||
+    title.includes("vsepr") ||
+    title.includes("redox") ||
+    title.includes("hydrocarbons")
+  );
+}
+
+export async function listSessions(owner: string): Promise<StudySession[]> {
   if (isDatabaseConfigured && pool) {
     try {
       let rows = await db
@@ -103,12 +135,7 @@ export async function listSessions(owner: string): Promise<StudySession[]> {
         .orderBy(desc(studySessions.updatedAt))
         .limit(100);
 
-      rows = rows.filter(r => {
-        const lk = (r.data as any)?.lessonKey;
-        const title = ((r.data as any)?.title || "").toLowerCase();
-        if (obsoleteKeys.has(lk) || title.includes("animal") || title.includes("heart") || title.includes("circuit") || title.includes("inclined") || title.includes("water")) return false;
-        return true;
-      });
+      rows = rows.filter(r => !isObsoleteSessionData(r.data));
 
       if (!rows.length) {
         rows = await db
@@ -133,7 +160,7 @@ export async function listSessions(owner: string): Promise<StudySession[]> {
   // Memory fallback
   const userSessions: MemorySession[] = [];
   for (const s of memoryStore.values()) {
-    if (s.workspaceId === owner) {
+    if (s.workspaceId === owner && !isObsoleteSessionData(s.data)) {
       userSessions.push(s);
     }
   }

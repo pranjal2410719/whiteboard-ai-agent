@@ -14,7 +14,7 @@ export const biologySubject: CurriculumSubject = {
       topics: [
         {
           id: "human-cell-organelles",
-          title: "The Human Cell & Organelles",
+          title: "Human Cell",
           description: "Explore the internal architecture of human cells: membrane, nucleus, mitochondria, ER, and Golgi.",
           assetKey: "cell-diagram",
           learningObjectives: [

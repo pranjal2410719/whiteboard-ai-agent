@@ -14,8 +14,8 @@ export const mathematicsSubject: CurriculumSubject = {
       topics: [
         {
           id: "trigonometric-ratios",
-          title: "Trigonometric Ratios & SOH-CAH-TOA",
-          description: "Master sine, cosine, tangent ratios, reference angle θ, and the Pythagorean identity.",
+          title: "Trigonometry & Right Triangles",
+          description: "Master sine, cosine, tangent ratios (SOH-CAH-TOA), reference angle θ, and the Pythagorean identity.",
           assetKey: "trigonometry-diagram",
           learningObjectives: [
             "Identify hypotenuse, opposite, and adjacent sides relative to reference angle θ.",

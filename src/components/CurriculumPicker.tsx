@@ -228,9 +228,6 @@ export function CurriculumPicker({
               >
                 <div className="subject-icon-wrap">
                   {sub.id === "biology" && <Heart size={26} />}
-                  {sub.id === "physics" && <Atom size={26} />}
-                  {sub.id === "chemistry" && <Sparkles size={26} />}
-                  {sub.id === "earth-science" && <Activity size={26} />}
                   {sub.id === "mathematics" && <Layers size={26} />}
                 </div>
                 <div className="subject-details">

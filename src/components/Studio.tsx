@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUp, AudioLines, BookOpen, Captions, Check, ChevronDown, ChevronRight, ChevronsUpDown, CircleCheck, CircleHelp, Clock3, CornerDownLeft, Keyboard, Mic, MicOff, PanelLeft, Phone, PhoneOff, Play, Plus, Settings, Sparkles, SquarePen, Volume2, VolumeX, WandSparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, ChevronRight, CircleCheck, CircleHelp, Clock3, CornerDownLeft, PanelLeft, Play, Plus, Settings, Sparkles, SquarePen, Volume2, VolumeX, WandSparkles, X } from "lucide-react";
 import { previewSessions, isCatalogKey, getStaticClassPage, createLesson } from "@/lib/lessons";
 import { isDiagramKey } from "@/lib/diagrams";
 import { GeminiMark } from "./Brand";
@@ -15,7 +15,6 @@ import ClassNotes from "./ClassNotes";
 import { useClassPlayback } from "./useClassPlayback";
 import { drawingAtCue, recordedClass, resolveRecordedClassKey } from "@/lib/recorded-classes";
 import GoogleMeetBar from "./GoogleMeetBar";
-import { LiveCaptionsOverlay } from "./LiveCaptionsOverlay";
 import { findNextSentenceBoundary } from "@/lib/spatial";
 import { getDuplexVoiceClient, DuplexVoiceClient } from "@/lib/duplex-voice";
 
@@ -31,7 +30,6 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
   if (!res.ok) throw new Error(body.error || "Your workspace could not be reached. Please try again.");
   return body as T;
 }
-const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase();
 function captionForProgress(narration: string, progress: number) {
   const lines = narration.match(/[^.!?]+[.!?]+(?:[””])?|[^.!?]+$/g)?.map(part => part.trim()).filter(Boolean) || [narration];
   const wordCounts = lines.map(line => line.split(/\s+/).filter(Boolean).length);
@@ -56,8 +54,6 @@ export default function Studio() {
   const [model, setModel] = useState("gemini-2.5-flash");
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [collapsed, setCollapsed] = useState(false); const [mobileNav, setMobileNav] = useState(false);
-  const [sectionsOpen, setSectionsOpen] = useState(true);
-  const [demoLecturesOpen, setDemoLecturesOpen] = useState(false);
   const [busy, setBusy] = useState(false); const [pendingQuestion, setPendingQuestion] = useState("");
   const [tutorError, setTutorError] = useState(""); const [animation, setAnimation] = useState(0); const [animationDuration, setAnimationDuration] = useState(0); const [speaking, setSpeaking] = useState(false);
   const [doubtMarks, setDoubtMarks] = useState<BoardMark[]>([]);
@@ -65,28 +61,14 @@ export default function Studio() {
   const [tutorHealthy, setTutorHealthy] = useState<boolean | null>(null);
   const [lectureLoading, setLectureLoading] = useState(false);
   const [voiceSupported, setVoiceSupported] = useState(false);
-  const [listening, setListening] = useState(false);
-  const listeningRef = useRef(false);
-  listeningRef.current = listening;
   const activeSpeechId = useRef(0);
   const speechAbortController = useRef<AbortController | null>(null);
   const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [liveCallActive, setLiveCallActive] = useState(true);
-  const liveCallActiveRef = useRef(true);
-  liveCallActiveRef.current = liveCallActive;
-  const [showKeyboard, setShowKeyboard] = useState(false);
-  const [showCaptions, setShowCaptions] = useState(true);
-  const [liveUserSpeech, setLiveUserSpeech] = useState("");
-  const [captionsActive, setCaptionsActive] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
   const duplexVoiceRef = useRef<DuplexVoiceClient | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [doubtMode, setDoubtMode] = useState(false);
   const [pausedTimestamp, setPausedTimestamp] = useState<number | null>(null);
-  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const recognitionRef = useRef<{ stop: () => void; start: () => void } | null>(null);
-  const liveUserSpeechRef = useRef("");
-  const usedVoice = useRef(false);
   const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
   const lecturePanel = useRef<HTMLDivElement>(null);
   const lectureBoard = useRef<HTMLDivElement>(null);
@@ -168,7 +150,35 @@ export default function Studio() {
       return next;
     });
   }, [notify]);
-  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); window.speechSynthesis?.cancel(); if (ttsAudioRef.current) { ttsAudioRef.current.pause(); ttsAudioRef.current = null; } }, []);
+  const stopTutorSpeech = useCallback(() => {
+    activeSpeechId.current++;
+    if (speechAbortController.current) {
+      try { speechAbortController.current.abort(); } catch {}
+      speechAbortController.current = null;
+    }
+    if (ttsAudioRef.current) {
+      try {
+        ttsAudioRef.current.onplay = null;
+        ttsAudioRef.current.onended = null;
+        ttsAudioRef.current.onerror = null;
+        ttsAudioRef.current.pause();
+        ttsAudioRef.current.currentTime = 0;
+        ttsAudioRef.current.src = "";
+      } catch {}
+      ttsAudioRef.current = null;
+    }
+    if (remoteAudioRef.current) {
+      try {
+        remoteAudioRef.current.pause();
+        remoteAudioRef.current.currentTime = 0;
+        remoteAudioRef.current.srcObject = null;
+      } catch {}
+      remoteAudioRef.current = null;
+    }
+    try { window.speechSynthesis?.cancel(); } catch {}
+    setSpeaking(false);
+  }, []);
+  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); stopTutorSpeech(); }, [stopTutorSpeech]);
   useEffect(() => {
     if (!active?.id) return;
     const client = getDuplexVoiceClient(active.id, boostMode, {
@@ -184,7 +194,10 @@ export default function Studio() {
         }));
       },
       onRemoteAudioTrack: (stream) => {
-        if (listeningRef.current) return;
+        if (ttsAudioRef.current || (playback.audioRef?.current && !playback.audioRef.current.paused)) return;
+        if (remoteAudioRef.current) {
+          try { remoteAudioRef.current.pause(); remoteAudioRef.current.srcObject = null; } catch {}
+        }
         const audio = new Audio();
         audio.srcObject = stream;
         remoteAudioRef.current = audio;
@@ -322,21 +335,14 @@ export default function Studio() {
     setDoubtMode(false);
     setPausedTimestamp(null);
     setDoubtMarks([]);
-    if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
-    if (ttsAudioRef.current) {
-      ttsAudioRef.current.pause();
-      ttsAudioRef.current.src = "";
-      ttsAudioRef.current = null;
-    }
-    window.speechSynthesis?.cancel();
-    setSpeaking(false);
+    stopTutorSpeech();
     rememberActive(id);
     setView("studio");
     setMobileNav(false);
     setTutorError("");
   };
-  const navigate = (next: View) => { if (next !== "studio") closeClass(); setView(next); setMobileNav(false); setTutorError(""); };
-  const showSettings = () => { pauseClass(); setDialog("settings"); setMobileNav(false); };
+  const navigate = (next: View) => { if (next !== "studio") { closeClass(); stopTutorSpeech(); } setView(next); setMobileNav(false); setTutorError(""); };
+  const showSettings = () => { pauseClass(); stopTutorSpeech(); setDialog("settings"); setMobileNav(false); };
   const upsert = (session: StudySession) => setSessions(prev => prev.some(s => s.id === session.id) ? prev.map(s => s.id === session.id ? session : s) : [session, ...prev]);
   const setData = (id: string, change: (data: SessionData) => SessionData) => setSessions(prev => prev.map(s => s.id === id ? { ...s, data: change(s.data), updatedAt: new Date().toISOString() } : s));
   const patch = useCallback((id: string, body: Record<string, unknown>) => {
@@ -384,123 +390,20 @@ export default function Studio() {
     ...(tabKeys.gemini ? { "x-gemini-key": tabKeys.gemini } : {}),
     ...(tabKeys.openai ? { "x-openai-key": tabKeys.openai } : {})
   }), [tabKeys.gemini, tabKeys.openai]);
-  const toggleListeningRef = useRef<((overrideLang?: SupportedLanguage) => void) | null>(null);
-  const stopAllTutorAudioAndActions = useCallback(() => {
-    // 1. Invalidate speech ID & abort any in-flight TTS fetches
-    activeSpeechId.current++;
-    if (speechAbortController.current) {
-      speechAbortController.current.abort();
-      speechAbortController.current = null;
-    }
-
-    // 2. Stop TTS Audio element
-    if (ttsAudioRef.current) {
-      try {
-        ttsAudioRef.current.pause();
-        ttsAudioRef.current.currentTime = 0;
-        ttsAudioRef.current.src = "";
-      } catch {}
-      ttsAudioRef.current = null;
-    }
-
-    // 3. Stop remote duplex audio track
-    if (remoteAudioRef.current) {
-      try {
-        remoteAudioRef.current.pause();
-        remoteAudioRef.current.currentTime = 0;
-      } catch {}
-      remoteAudioRef.current = null;
-    }
-
-    // 4. Cancel browser SpeechSynthesis
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {}
-
-    // 5. Cleanly pause running lecture playback
-    if (lectureActive) {
-      const at = readClass();
-      pauseClass();
-      if (playback.audioRef?.current) {
-        try { playback.audioRef.current.pause(); } catch {}
-      }
-      setDoubtMode(true);
-      setPausedTimestamp(at);
-    }
-
-    // 6. Signal duplex voice interruption so server-side audio stops immediately
-    duplexVoiceRef.current?.sendInterruption();
-    duplexVoiceRef.current?.sendBargeIn();
-    duplexVoiceRef.current?.sendSpeechStart();
-
-    // 7. Reset speaking state
-    setSpeaking(false);
-  }, [lectureActive, pauseClass, readClass, playback.audioRef]);
-
-  const resumeLectureFromDoubt = useCallback(() => {
-    // Note: Once drawn or dropped into the whiteboard, elements are permanently preserved.
-    // Do NOT wipe out currentScene.doubtMarks or doubtMarks.
-    if (typeof (window as any).__qrieSpatial?.clearDoubtMarks === "function") {
-      (window as any).__qrieSpatial.clearDoubtMarks();
-    }
-    // Stop any doubt voice playback immediately
-    if (ttsAudioRef.current) {
-      try {
-        ttsAudioRef.current.pause();
-        ttsAudioRef.current.src = "";
-      } catch {}
-      ttsAudioRef.current = null;
-    }
-    try { window.speechSynthesis?.cancel(); } catch {}
-    setSpeaking(false);
-
-    setDoubtMode(false);
-    if (pausedTimestamp !== null) {
-      playback.seek(pausedTimestamp);
-    }
-    playback.start();
-    setPausedTimestamp(null);
-    notify("Resumed lecture.");
-  }, [currentScene, pausedTimestamp, playback, notify]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      (window as any).__qrieSpatial = {
-        ...((window as any).__qrieSpatial || {}),
-        resumeLecture: resumeLectureFromDoubt,
-      };
-    }
-  }, [resumeLectureFromDoubt]);
-
   const speak = useCallback((text: string, overrideLang?: SupportedLanguage, onStart?: (durationSeconds: number) => void, onEnd?: () => void) => {
-    // Strict zero voice overlap: if mic is open, do not speak
-    if (listeningRef.current) return;
-
     const cleanText = text.replace(/[*#_`~]/g, "").replace(/\[.*?\]\(.*?\)/g, "").trim();
     if (!cleanText) {
       onEnd?.();
       return;
     }
 
+    // Stop any existing TTS / remote audio and abort in-flight TTS requests so voices never overlap
+    stopTutorSpeech();
+
     activeSpeechId.current++;
     const currentSpeechId = activeSpeechId.current;
-
-    if (speechAbortController.current) {
-      speechAbortController.current.abort();
-    }
     const abortCtrl = new AbortController();
     speechAbortController.current = abortCtrl;
-
-    // Stop any existing TTS audio
-    if (ttsAudioRef.current) {
-      try {
-        ttsAudioRef.current.pause();
-        ttsAudioRef.current.currentTime = 0;
-        ttsAudioRef.current.src = "";
-      } catch {}
-      ttsAudioRef.current = null;
-    }
-    try { window.speechSynthesis?.cancel(); } catch {}
 
     setSpeaking(true);
 
@@ -528,12 +431,12 @@ export default function Studio() {
       .then(async (res) => {
         clearTimeout(ttsTimer);
         if (!res.ok) throw new Error("TTS server error");
-        if (listeningRef.current || activeSpeechId.current !== currentSpeechId) {
+        if (activeSpeechId.current !== currentSpeechId) {
           setSpeaking(false);
           return;
         }
         const blob = await res.blob();
-        if (listeningRef.current || activeSpeechId.current !== currentSpeechId) {
+        if (activeSpeechId.current !== currentSpeechId) {
           setSpeaking(false);
           return;
         }
@@ -542,7 +445,7 @@ export default function Studio() {
         ttsAudioRef.current = audio;
 
         audio.onplay = () => {
-          if (listeningRef.current || activeSpeechId.current !== currentSpeechId) {
+          if (activeSpeechId.current !== currentSpeechId) {
             audio.pause();
             audio.src = "";
             ttsAudioRef.current = null;
@@ -574,8 +477,8 @@ export default function Studio() {
         });
       })
       .catch((err) => {
-        // If the speech was cancelled by a student action (e.g. mic re-opened), stop immediately
-        if (listeningRef.current || activeSpeechId.current !== currentSpeechId) {
+        // If cancelled by a newer speech or stop action, do not fall back to browser speechSynthesis
+        if (activeSpeechId.current !== currentSpeechId) {
           setSpeaking(false);
           return;
         }
@@ -583,7 +486,7 @@ export default function Studio() {
         if (!("speechSynthesis" in window)) { setSpeaking(false); onEnd?.(); return; }
         const synth = window.speechSynthesis;
         try { synth.cancel(); } catch { /* ignore */ }
-        if (listeningRef.current || activeSpeechId.current !== currentSpeechId) {
+        if (activeSpeechId.current !== currentSpeechId) {
           setSpeaking(false);
           return;
         }
@@ -622,7 +525,7 @@ export default function Studio() {
         }
 
         speech.onstart = () => {
-          if (listeningRef.current || activeSpeechId.current !== currentSpeechId) {
+          if (activeSpeechId.current !== currentSpeechId) {
             synth.cancel();
             setSpeaking(false);
             return;
@@ -642,130 +545,35 @@ export default function Studio() {
         };
         synth.speak(speech);
       });
-  }, [preferences.language]);
+  }, [preferences.language, baseHeaders, stopTutorSpeech]);
 
-  const toggleListening = useCallback((overrideLang?: SupportedLanguage) => {
-    const activeLang = overrideLang || preferences.language || "en";
-    if (listening) {
-      if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
-      recognitionRef.current?.stop();
-      setListening(false);
-      duplexVoiceRef.current?.sendSpeechEnd();
-      return;
+  const resumeLectureFromDoubt = useCallback(() => {
+    // Note: Once drawn or dropped into the whiteboard, elements are permanently preserved.
+    // Do NOT wipe out currentScene.doubtMarks or doubtMarks.
+    if (typeof (window as any).__qrieSpatial?.clearDoubtMarks === "function") {
+      (window as any).__qrieSpatial.clearDoubtMarks();
     }
-    // Strict interruption: freeze all tutor audio and actions immediately
-    stopAllTutorAudioAndActions();
+    // Stop any doubt voice playback immediately before resuming class audio
+    stopTutorSpeech();
 
-    type SpeechError = { error: string };
-    type SpeechEvent = { results: { [key: number]: { transcript: string } }[] };
-    type SpeechRecInstance = {
-      continuous: boolean;
-      interimResults: boolean;
-      lang: string;
-      onresult: (e: SpeechEvent) => void;
-      onerror: (e: SpeechError) => void;
-      onend: () => void;
-      onstart: () => void;
-      start: () => void;
-      stop: () => void;
-    };
-    const Win = window as unknown as {
-      SpeechRecognition?: new () => SpeechRecInstance;
-      webkitSpeechRecognition?: new () => SpeechRecInstance;
-    };
-    const SpeechRec = Win.SpeechRecognition || Win.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      notify("In Brave: open brave://settings/privacy and enable 'Use Google services for speech recognition'.");
-      return;
+    setDoubtMode(false);
+    if (pausedTimestamp !== null) {
+      playback.seek(pausedTimestamp);
     }
-    try {
-      const rec = new SpeechRec();
-      rec.continuous = false;
-      rec.interimResults = true;
-      if (activeLang === "hi") {
-        rec.lang = "hi-IN";
-      } else if (activeLang === "hinglish") {
-        rec.lang = "en-IN";
-      } else {
-        rec.lang = "en-US";
-      }
-      rec.onstart = () => {
-        stopAllTutorAudioAndActions();
-        setListening(true);
-        usedVoice.current = true;
-        liveUserSpeechRef.current = "";
-        setLiveUserSpeech("");
-        duplexVoiceRef.current?.sendSpeechStart();
-        const msg = activeLang === "hi"
-          ? "सुन रहा हूँ… हिंदी में बोलिए (Listening in Hindi…)"
-          : activeLang === "hinglish"
-          ? "Listening in Hinglish… speak your query."
-          : "Listening… speak your query into your microphone.";
-        notify(msg);
+    playback.start();
+    setPausedTimestamp(null);
+    notify("Resumed lecture.");
+  }, [stopTutorSpeech, pausedTimestamp, playback, notify]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      (window as any).__qrieSpatial = {
+        ...((window as any).__qrieSpatial || {}),
+        resumeLecture: resumeLectureFromDoubt,
       };
-      rec.onresult = (e: SpeechEvent) => {
-        stopAllTutorAudioAndActions();
-        const text = Array.from(e.results).map(r => r[0].transcript).join("");
-        liveUserSpeechRef.current = text;
-        setLiveUserSpeech(text);
-        usedVoice.current = true;
-        if (text.trim()) {
-          duplexVoiceRef.current?.sendBargeIn();
-        }
-        if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
-        if (text.trim()) {
-          silenceTimerRef.current = setTimeout(() => {
-            if (text.trim() && !sending.current) {
-              rec.stop();
-              setListening(false);
-              duplexVoiceRef.current?.sendSpeechEnd();
-              void sendRef.current(text.trim());
-            }
-          }, 700);
-        }
-      };
-      rec.onerror = (e: SpeechError) => {
-        setListening(false);
-        duplexVoiceRef.current?.sendSpeechEnd();
-        if (e.error === "not-allowed" || e.error === "permission-denied") {
-          notify("Microphone permission was denied. Please allow microphone access in your browser address bar.");
-        } else if (e.error === "network" || e.error === "service-not-allowed") {
-          const msg = "Network issue with voice recognition. Please check your internet connection.";
-          notify(msg);
-          speak(msg, activeLang);
-        } else if (e.error === "no-speech") {
-          const msg = activeLang === "hi"
-            ? "मुझे आपकी आवाज़ स्पष्ट रूप से सुनाई नहीं दी। कृपया माइक दबाकर दोबारा पूछें, या नीचे लिखकर बताएं।"
-            : activeLang === "hinglish"
-            ? "Aapki voice clearly sunai nahi di. Please mic click karke question dobara poochhein ya chat me type karein."
-            : "I couldn't hear that clearly. Feel free to click the microphone again, or type your question below!";
-          notify(msg);
-          speak(msg, activeLang);
-        } else {
-          notify(`Microphone error (${e.error}). You can also type your question.`);
-        }
-      };
-      rec.onend = () => {
-        setListening(false);
-        duplexVoiceRef.current?.sendSpeechEnd();
-        if (usedVoice.current && !liveUserSpeechRef.current.trim() && !sending.current) {
-          const msg = activeLang === "hi"
-            ? "मुझे आपकी आवाज़ स्पष्ट रूप से सुनाई नहीं दी। कृपया माइक दबाकर दोबारा पूछें, या नीचे लिखकर बताएं।"
-            : activeLang === "hinglish"
-            ? "Aapki voice clearly sunai nahi di. Please mic click karke question dobara poochhein ya chat me type karein."
-            : "I couldn't hear that clearly. Feel free to click the microphone again, or type your question below!";
-          notify(msg);
-          speak(msg, activeLang);
-        }
-      };
-      recognitionRef.current = rec;
-      rec.start();
-    } catch {
-      setListening(false);
-      notify("Microphone could not be started. Check your browser permissions.");
     }
-  }, [listening, preferences.language, notify, stopAllTutorAudioAndActions, speak]);
-  toggleListeningRef.current = toggleListening;
+  }, [resumeLectureFromDoubt]);
+
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
@@ -773,16 +581,19 @@ export default function Studio() {
       setVoiceSupported(true);
     }
   }, []);
-  const prevSessionRef = useRef<string>(`${active.id}:${active.data.lessonKey}`);
+  const prevLessonKeyRef = useRef<string | undefined>(active.data.lessonKey);
   useEffect(() => {
-    const nextSig = `${active.id}:${active.data.lessonKey}`;
-    if (prevSessionRef.current !== nextSig) {
-      prevSessionRef.current = nextSig;
+    if (prevLessonKeyRef.current !== active.data.lessonKey) {
+      prevLessonKeyRef.current = active.data.lessonKey;
       closeClass();
       setDoubtMode(false);
       setPausedTimestamp(null);
+      setDoubtMarks([]);
     }
-  }, [active.id, active.data.lessonKey, closeClass]);
+  }, [active.data.lessonKey, closeClass]);
+  useEffect(() => {
+    setDoubtMarks([]);
+  }, [safeScene]);
   useEffect(() => {
     if (!lectureActive || !shouldBringPlayerIntoView.current) return;
     shouldBringPlayerIntoView.current = false;
@@ -793,7 +604,12 @@ export default function Studio() {
     return () => cancelAnimationFrame(frame);
   }, [lectureActive]);
   useEffect(() => {
-    if (listening || (recording && !playback.audioIssue) || !lectureActive || !lecturePlaying || lectureMuted || !voiceSupported || !currentScene?.narration || doubtMode || Boolean(pausedTimestamp !== null)) return;
+    if (lectureActive && lecturePlaying && recording && !playback.audioIssue) {
+      stopTutorSpeech();
+    }
+  }, [lectureActive, lecturePlaying, recording, playback.audioIssue, stopTutorSpeech]);
+  useEffect(() => {
+    if ((recording && !playback.audioIssue) || !lectureActive || !lecturePlaying || lectureMuted || !voiceSupported || !currentScene?.narration || doubtMode || Boolean(pausedTimestamp !== null)) return;
     const words = currentScene.narration.trim().split(/\s+/u);
     const offset = Math.max(0, readClass() - sceneStart);
     const remaining = words.slice(Math.floor(Math.min(1, offset / sceneSeconds) * words.length));
@@ -802,20 +618,14 @@ export default function Studio() {
     const activeLang = preferences.language || "en";
     speak(rawText, activeLang);
     return () => {
-      if (ttsAudioRef.current) {
-        try {
-          ttsAudioRef.current.pause();
-          ttsAudioRef.current.src = "";
-        } catch {}
-        ttsAudioRef.current = null;
-      }
-      try { window.speechSynthesis?.cancel(); } catch {}
+      stopTutorSpeech();
     };
-  }, [listening, recording, lectureActive, lecturePlaying, lectureMuted, voiceSupported, currentScene?.narration, playbackRevision, readClass, sceneStart, sceneSeconds, playback.audioIssue, doubtMode, pausedTimestamp, preferences.language, speak]);
+  }, [recording, lectureActive, lecturePlaying, lectureMuted, voiceSupported, currentScene?.narration, playbackRevision, readClass, sceneStart, sceneSeconds, playback.audioIssue, doubtMode, pausedTimestamp, preferences.language, speak, stopTutorSpeech]);
   const startLecture = useCallback(async () => {
     if (!canStartClass) return;
     setLectureLoading(true);
-    window.speechSynthesis?.cancel(); setSpeaking(false); setTutorError("");
+    stopTutorSpeech();
+    setTutorError("");
     shouldBringPlayerIntoView.current = true;
 
     // Reset doubt playback state
@@ -896,18 +706,8 @@ export default function Studio() {
       return;
     }
 
-    // 1. Immediately cancel speech & listening to prevent any conflicting voices
-    if (listening) {
-      recognitionRef.current?.stop();
-      setListening(false);
-    }
-    window.speechSynthesis?.cancel();
-    if (ttsAudioRef.current) {
-      ttsAudioRef.current.pause();
-      ttsAudioRef.current.src = "";
-      ttsAudioRef.current = null;
-    }
-    setSpeaking(false);
+    // 1. Immediately cancel existing speech to prevent conflicting voices
+    stopTutorSpeech();
 
     // 2. If a lecture is open, enter doubt mode without ever closing the lecture or wiping the board
     const isDoubt = Boolean(lectureOpen && currentScene);
@@ -937,7 +737,6 @@ export default function Studio() {
       } : undefined;
       const result = await api<{ session: StudySession; drew: boolean; doubtMarks?: BoardMark[]; isIrrelevant?: boolean; notice?: string; mode?: "guided" | "llm" }>("/api/tutor", { method: "POST", headers: baseHeaders(), body: JSON.stringify({ sessionId: active.id, message: trimmed, language: preferences.language || "en", lectureContext }) });
       upsert(result.session); setSaveState("saved"); if (result.notice) notify(result.notice);
-      usedVoice.current = false;
       const lastReply = result.session.data.messages[result.session.data.messages.length - 1]?.content;
       noteTurn(result.mode, result.notice);
 
@@ -1016,57 +815,6 @@ export default function Studio() {
       setPendingQuestion("");
     }
   };
-  const sendRef = useRef(send);
-  sendRef.current = send;
-
-  const handleBigMicClick = useCallback(() => {
-    // 1. Immediately freeze all tutor audio and actions unconditionally
-    stopAllTutorAudioAndActions();
-
-    if (listening) {
-      if (liveUserSpeech.trim()) {
-        if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
-        recognitionRef.current?.stop();
-        setListening(false);
-        duplexVoiceRef.current?.sendSpeechEnd();
-        void send(liveUserSpeech.trim());
-      } else {
-        const activeLang = preferences.language || "en";
-        const msg = activeLang === "hi"
-          ? "मुझे आपकी आवाज़ स्पष्ट रूप से सुनाई नहीं दी। कृपया माइक दबाकर दोबारा पूछें, या नीचे लिखकर बताएं।"
-          : activeLang === "hinglish"
-          ? "Aapki voice clearly sunai nahi di. Please mic click karke question dobara poochhein ya chat me type karein."
-          : "I couldn't hear that clearly. Feel free to click the microphone again, or type your question below!";
-        notify(msg);
-        speak(msg, activeLang);
-        toggleListening();
-      }
-      return;
-    }
-    toggleListening();
-  }, [stopAllTutorAudioAndActions, listening, liveUserSpeech, preferences.language, notify, speak, toggleListening, send]);
-
-  const toggleLiveCall = useCallback(() => {
-    const next = !liveCallActive;
-    setLiveCallActive(next);
-    liveCallActiveRef.current = next;
-    if (!next) {
-      if (listening) {
-        recognitionRef.current?.stop();
-        setListening(false);
-      }
-      if (ttsAudioRef.current) {
-        ttsAudioRef.current.pause();
-        ttsAudioRef.current = null;
-      }
-      window.speechSynthesis?.cancel();
-      setSpeaking(false);
-      notify("1-on-1 Voice Call ended.");
-    } else {
-      notify("1-on-1 Live Voice Call active. Listening for your query…");
-      toggleListening();
-    }
-  }, [liveCallActive, listening, notify, toggleListening]);
   const createSession = async (payload: string | { topic: string; subjectId?: string; chapterId?: string; topicId?: string; studentLevel?: string }) => {
     await pendingWrites.current;
     const body = typeof payload === "string" ? { topic: payload } : payload;
@@ -1098,13 +846,7 @@ export default function Studio() {
   const savePreferences = (prefs: Preferences) => {
     const langChanged = prefs.language !== preferences.language;
     if (langChanged) {
-      if (ttsAudioRef.current) { ttsAudioRef.current.pause(); ttsAudioRef.current = null; }
-      window.speechSynthesis?.cancel();
-      setSpeaking(false);
-      if (listening) {
-        recognitionRef.current?.stop();
-        setListening(false);
-      }
+      stopTutorSpeech();
       if (prefs.language) {
         setSessions(prev => prev.map(s => {
           if (s.data.lessonKey && isCatalogKey(s.data.lessonKey)) {
@@ -1139,10 +881,6 @@ export default function Studio() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && (e.target.closest("input, textarea, [contenteditable=true]") || document.querySelector('[role="dialog"]'))) return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
-        e.preventDefault();
-        handleBigMicClick();
-      }
       if ((e.ctrlKey || e.metaKey || e.altKey) && e.key.toLowerCase() === "b") {
         e.preventDefault();
         toggleBoost();
@@ -1173,50 +911,56 @@ export default function Studio() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleBigMicClick, notify, toggleBoost]);
+  }, [notify, toggleBoost]);
 
   return <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""} ${mobileNav ? "mobile-nav-open" : ""}`}>
     <a className="skip-link" href="#main-content">Skip to workspace</a>
     {mobileNav && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileNav(false)}/>}
     <aside className="sidebar"><div className="brand-row"><Brand/><button className="mobile-nav-close icon-button" aria-label="Close sidebar" onClick={() => setMobileNav(false)}><X size={17}/></button></div>
       <div className="sidebar-content">
-        <div className="recent-heading">
+        <div className="sidebar-section-head">
+          <span className="sidebar-label">Classes</span>
           <button
             type="button"
-            className="demo-lectures-toggle"
-            aria-expanded={sectionsOpen}
-            onClick={() => setSectionsOpen(prev => !prev)}
-            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "4px 13px", background: "none", border: "none", cursor: "pointer" }}
-          >
-            <span className="sidebar-label" style={{ margin: 0 }}>Sections · Class 11</span>
-            {sectionsOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-          </button>
-          <button className="sr-only" aria-label="Create a session" onClick={() => { setDialog("new"); setMobileNav(false); }}>Create a session</button>
-        </div>
-        {sectionsOpen && (
-          <CurriculumSidebar
-            activeTopicId={active?.data?.classroomContext?.topicId}
-            activeTitle={active?.data?.title}
+            className="sidebar-new-btn"
+            aria-label="Create a session"
+            title="Start a custom topic class"
             disabled={busy || lectureLoading}
-            onSelectTopic={selection => {
-              const existing = sortedSessions.find(
-                s =>
-                  s.data.classroomContext?.topicId === selection.topicId ||
-                  s.data.title.toLowerCase() === selection.topic.toLowerCase()
-              );
-              if (existing) {
-                openSession(existing.id);
-              } else {
-                void createSession(selection).catch(err => {
-                  const msg = err instanceof Error ? err.message : "Could not prepare classroom session.";
-                  setTutorError(msg);
-                  notify(msg);
-                });
-              }
-            }}
-          />
-        )}
-        {lectureScenes.length > 0 && (
+            onClick={() => { setDialog("new"); setMobileNav(false); }}
+          >
+            <Plus size={14} />
+            <span>New</span>
+          </button>
+        </div>
+        <CurriculumSidebar
+          activeTopicId={active?.data?.classroomContext?.topicId}
+          activeTitle={active?.data?.title}
+          disabled={busy || lectureLoading}
+          onSelectTopic={selection => {
+            const targetRecordedKey =
+              selection.topicId === "human-cell-organelles"
+                ? "human-cell"
+                : selection.topicId === "trigonometric-ratios"
+                ? "trigonometry"
+                : null;
+            const existing = sortedSessions.find(
+              s =>
+                s.data.classroomContext?.topicId === selection.topicId ||
+                s.data.title.toLowerCase() === selection.topic.toLowerCase() ||
+                (targetRecordedKey && resolveRecordedClassKey(s.data.lessonKey) === targetRecordedKey)
+            );
+            if (existing) {
+              openSession(existing.id);
+            } else {
+              void createSession(selection).catch(err => {
+                const msg = err instanceof Error ? err.message : "Could not prepare classroom session.";
+                setTutorError(msg);
+                notify(msg);
+              });
+            }
+          }}
+        />
+        {lectureOpen && lectureScenes.length > 0 && (
           <div className="milestone-tracker" aria-label="Lecture milestones">
             <div className="milestone-tracker-header">
               <span className="sidebar-label" style={{ margin: 0 }}>Lecture Milestones</span>
@@ -1244,7 +988,7 @@ export default function Studio() {
                     className={`milestone-item ${isCurrent ? "active" : ""} ${isDone ? "done" : ""}`}
                     onClick={() => {
                       if (!lectureActive) playClass();
-                      playback.seek(startSec);
+                      playback.seek(startSec === 0 ? 0 : startSec + 0.05);
                     }}
                     title={`Jump to ${scene.title || `Part ${idx + 1}`} (${mm}:${ss})`}
                   >
@@ -1257,35 +1001,8 @@ export default function Studio() {
             </nav>
           </div>
         )}
-        <div className="recent-heading">
-          <button
-            type="button"
-            className="demo-lectures-toggle"
-            aria-expanded={demoLecturesOpen}
-            onClick={() => setDemoLecturesOpen(prev => !prev)}
-            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "4px 13px", background: "none", border: "none", cursor: "pointer" }}
-          >
-            <span className="sidebar-label" style={{ margin: 0 }}>Demo Lectures</span>
-            {demoLecturesOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-          </button>
-        </div>
-        {demoLecturesOpen && <nav className="recent-sessions" aria-label="Demo Lectures">{(() => {
-          const seen = new Set<string>();
-          const blockedKeys = new Set(["cell", "animal-cell"]);
-          const uniqueSessions = sortedSessions.filter(s => {
-            const key = s.data.lessonKey || s.data.title;
-            const titleLower = (s.data.title || "").toLowerCase();
-            if (blockedKeys.has(s.data.lessonKey) || titleLower.includes("animal")) return false;
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          });
-          return uniqueSessions.slice(0, 16).map(s => {
-            return <button key={s.id} disabled={busy || lectureLoading} onClick={() => openSession(s.id)} className={s.id === active.id && view === "studio" ? "current" : ""} title={s.data.title}><span className={`session-dot dot-${s.data.lessonKey}`}/><span>{s.data.title.replace(/^The /, "").replace(/^Pythagorean/, "Pythagorean").replace(/^water/, "Water")}</span></button>;
-          });
-        })()}</nav>}
       </div>
-      <div className="sidebar-bottom"><button className="settings-link" onClick={() => showSettings()}><Settings size={17}/>Settings</button><button className="profile-button" onClick={() => showSettings()} aria-label="Open profile settings"><span className="user-avatar">{initials(preferences.name)}</span><span className="profile-details"><strong>{preferences.name}</strong><small>Personal workspace</small></span><ChevronsUpDown size={14}/></button></div>
+      <div className="sidebar-bottom"><button className="settings-link" onClick={() => showSettings()}><Settings size={17}/>Settings</button></div>
     </aside>
     <div className="workspace-shell"><header className="topbar"><div className="breadcrumbs"><button className="icon-button sidebar-toggle" title="Toggle sidebar" aria-label="Toggle sidebar" onClick={() => { if (window.innerWidth <= 900) setMobileNav(!mobileNav); else setCollapsed(!collapsed); }}><PanelLeft size={18}/></button><span className="topbar-divider"/><span className="crumb-home"><span className="desktop-crumb">Qrie Workspace</span><span className="mobile-wordmark">Qrie</span></span><ChevronRight size={13}/><span className="crumb-current">{viewNames[view]}</span></div><div className="topbar-actions"><div className={`gemini-status-strip ${connectionTone}`} title={connectionTitle} role="status" aria-live="polite" aria-label={connectionAria}><div className="gemini-strip-left"><GeminiMark size={14}/><span className="gemini-title">{providerName}</span><span className="gemini-active-indicator"><i className={connectionTone === "working" ? "pulsing" : ""}/><span>{connectionLabel}</span></span></div><span className="gemini-strip-divider"/><div className="gemini-credits-pill"><span>{connected ? model : "Guided only"}</span></div></div><button className="icon-button help-button" title="Help & shortcuts" aria-label="Help and keyboard shortcuts" onClick={() => { pauseClass(); setDialog("help"); }}><CircleHelp size={18}/></button></div></header>
       <main id="main-content" className={`main-content ${view === "studio" ? "studio-main" : ""}`}>{view !== "studio" && <div className="page-heading"><div><div className="page-eyebrow"><span className="eyebrow-line"/>Your workspace</div><h1>{viewNames[view]}</h1><p>{viewDescriptions[view]}</p></div><button className="primary-button new-session-button" onClick={() => { pauseClass(); setDialog("new"); }} disabled={busy || lectureLoading}><Plus size={17}/>New session</button></div>}
@@ -1302,22 +1019,17 @@ export default function Studio() {
           playbackRevision={playbackRevision}
           onClass={!lectureActive ? startLecture : undefined} classDisabled={!canStartClass} classComplete={lectureTime >= totalSeconds}
           classLoading={lectureLoading} classTitle={recording?.title} classTotalSeconds={totalSeconds} classSceneCount={lectureScenes.length}
-          listening={listening}
           speaking={speaking}
-          onAskMic={handleBigMicClick}
           onSendQuery={(q: string) => void send(q)}
           onDoubtPoint={(pt) => { duplexVoiceRef.current?.sendDoubtPoint(pt); }}
           onWhiteboardStroke={(stroke) => { duplexVoiceRef.current?.sendStroke(stroke); }}
           language={preferences.language || "en"}
-          liveUserSpeech={liveUserSpeech}
           pendingQuestion={pendingQuestion}
           latestReply={latestReply}
           onOpenTranscript={() => setDialog("transcript")}
           onToggleVoiceReadAloud={() => {
             if (speaking) {
-              if (ttsAudioRef.current) { ttsAudioRef.current.pause(); ttsAudioRef.current = null; }
-              window.speechSynthesis?.cancel();
-              setSpeaking(false);
+              stopTutorSpeech();
             } else {
               speak(latestReply);
             }
@@ -1330,27 +1042,11 @@ export default function Studio() {
           studentName={preferences.name || "You"}
         /></div>
         {tutorError && <div className="inline-error" role="alert">{tutorError}</div>}
-        <LiveCaptionsOverlay
-          active={captionsActive}
-          speaking={speaking}
-          busy={busy}
-          listening={listening}
-          latestReply={latestReply}
-          liveUserSpeech={liveUserSpeech}
-          pendingQuestion={pendingQuestion}
-          lectureCaption={lectureActive ? lectureCaption : undefined}
-          lectureActive={lectureActive}
-          lecturePlaying={lecturePlaying}
-        />
         <GoogleMeetBar
           title={lectureActive ? (sceneTitle || active.data.title) : active.data.title}
-          listening={listening}
           speaking={Boolean(busy || speaking || (lectureActive && lecturePlaying))}
           busy={busy}
-          captionsActive={captionsActive}
           chatOpen={false}
-          onToggleMic={handleBigMicClick}
-          onToggleCaptions={() => setCaptionsActive(c => !c)}
           onToggleChat={() => {}}
           lectureActive={lectureActive}
           lecturePlaying={lecturePlaying}
@@ -1359,7 +1055,8 @@ export default function Studio() {
           audioIssue={playback.audioIssue}
           onLecturePrev={() => {
             if (safeScene > 0) {
-              playback.seek(sceneStarts[safeScene - 1]);
+              const target = sceneStarts[safeScene - 1];
+              playback.seek(target === 0 ? 0 : target + 0.05);
             }
           }}
           onLectureToggle={() => {
@@ -1373,7 +1070,8 @@ export default function Studio() {
           }}
           onLectureNext={() => {
             if (safeScene < lectureScenes.length - 1) {
-              playback.seek(sceneStarts[safeScene + 1]);
+              const target = sceneStarts[safeScene + 1];
+              playback.seek(target === 0 ? 0 : target + 0.05);
             }
           }}
           onExitLecture={closeClass}

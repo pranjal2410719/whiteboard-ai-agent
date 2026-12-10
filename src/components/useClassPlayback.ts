@@ -115,7 +115,7 @@ export function useClassPlayback(duration: number, source?: string, boundaries?:
       setSeconds(at);
     }
     pending.current = false;
-    setBuffering(false); setAudioIssue("Audio isn’t available. The whiteboard and captions will continue.");
+    setBuffering(false); setAudioIssue("Audio isn’t available. The whiteboard will continue.");
   }, [read]);
 
   const move = useCallback((position: number, play: boolean) => {
@@ -150,15 +150,46 @@ export function useClassPlayback(duration: number, source?: string, boundaries?:
           media.playbackRate = speedRef.current;
           if (Math.abs(media.currentTime - at) > .02) media.currentTime = at;
           void media.play().then(() => {
-            if (request.current === version) {
-              media.playbackRate = speedRef.current;
+            if (request.current !== version) return;
+            media.playbackRate = speedRef.current;
+            if (Math.abs(media.currentTime - at) > 0.25) {
+              try { media.currentTime = at; } catch {}
+            }
+            const finishAudioStart = () => {
+              if (request.current !== version) return;
+              // Guard against unbuffered seeks clamping currentTime back to 0s
+              if (at > 0.5 && Math.abs(media.currentTime - at) > 1.5) {
+                pending.current = false;
+                setBuffering(false);
+                anchor.current = { seconds: at, at: performance.now(), running: true, media: false };
+                return;
+              }
               pending.current = false;
               smoothMedia.current = { mediaTime: media.currentTime, perfAt: performance.now() };
               setBuffering(false);
+            };
+            if (media.seeking || (at > 0.5 && Math.abs(media.currentTime - at) > 0.5)) {
+              let seekTimer = 0;
+              const onSeeked = () => {
+                window.clearTimeout(seekTimer);
+                finishAudioStart();
+              };
+              media.addEventListener("seeked", onSeeked, { once: true });
+              seekTimer = window.setTimeout(() => {
+                media.removeEventListener("seeked", onSeeked);
+                finishAudioStart();
+              }, 800);
+            } else {
+              finishAudioStart();
             }
           }).catch((err) => {
             if (request.current !== version) return;
-            if (err && (err.name === "AbortError" || err.name === "NotAllowedError")) {
+            if (err && err.name === "AbortError") {
+              pending.current = false;
+              setBuffering(false);
+              return;
+            }
+            if (err && err.name === "NotAllowedError") {
               pending.current = false;
               setBuffering(false);
               anchor.current = { seconds: at, at: performance.now(), running: true, media: false };
