@@ -1,0 +1,26 @@
+[
+  {
+    "file": "algorithms_flowcharts.svg",
+    "topic": "Algorithms and flowcharts",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Standard flowchart symbols (Oval for Start/Stop, Parallelogram for Input/Output, Rectangle for Process, Diamond for Decision) and good algorithm properties.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "input_output_debugging.svg",
+    "topic": "Input, output, and debugging",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Python input()/print() overview and comparison of Syntax, Runtime, and Logical errors.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "variables_datatypes_expressions.svg",
+    "topic": "Variables, data types, and expressions",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Core Python data types (int, float, str, bool) and arithmetic operator precedence (PEMDAS: (), **, *, /, //, %, +, -).",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  }
+]

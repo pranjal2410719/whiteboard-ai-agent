@@ -1,0 +1,26 @@
+[
+  {
+    "file": "dimensions_and_dimensional_analysis.svg",
+    "topic": "Dimensions and dimensional analysis",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Visual breakdown of dimensional formulas [M], [L], [T] and the Principle of Homogeneity for checking physical equations.",
+    "lesson_moment": "Core Concept: expressing derived quantities in [M^a L^b T^c] and verifying equation homogeneity."
+  },
+  {
+    "file": "measurement_errors_and_sig_figs.svg",
+    "topic": "Measurement errors and significant figures",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Target bullseye diagram illustrating accuracy vs. precision, alongside error propagation rules for addition and multiplication.",
+    "lesson_moment": "Core Concept: distinguishing accuracy from precision and summarizing uncertainty."
+  },
+  {
+    "file": "physical_quantities_and_si_units.svg",
+    "topic": "Physical quantities and units",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Overview of the 7 SI Base Quantities (m, kg, s, A, K, mol, cd) and how derived units are built from them.",
+    "lesson_moment": "Core Concept: introducing the 7 SI base units and derived units."
+  }
+]

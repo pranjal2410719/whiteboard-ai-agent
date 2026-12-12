@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, ChevronRight, Circle
 import { previewSessions, isCatalogKey, getStaticClassPage, createLesson } from "@/lib/lessons";
 import { isDiagramKey } from "@/lib/diagrams";
 import { GeminiMark } from "./Brand";
-import { defaultPreferences, localizedSuggestions, MAX_LECTURE_SECONDS, type BoardMark, type Preferences, type SessionData, type StudySession, type SupportedLanguage } from "@/lib/types";
+import { defaultPreferences, localizedSuggestions, DEFAULT_LECTURE_SECONDS, type BoardMark, type Preferences, type SessionData, type StudySession, type SupportedLanguage } from "@/lib/types";
 import { Brand, TutorAvatar } from "./Brand";
 import Whiteboard from "./Whiteboard";
 import { HelpDialog, NewSessionDialog, SettingsDialog, TranscriptDialog } from "./Dialogs";
@@ -16,7 +16,6 @@ import { useClassPlayback } from "./useClassPlayback";
 import { drawingAtCue, recordedClass, resolveRecordedClassKey } from "@/lib/recorded-classes";
 import GoogleMeetBar from "./GoogleMeetBar";
 import { findNextSentenceBoundary } from "@/lib/spatial";
-import { getDuplexVoiceClient, DuplexVoiceClient } from "@/lib/duplex-voice";
 
 type View = "studio" | "saved" | "history";
 type Dialog = "new" | "settings" | "help" | "transcript" | "class-notes" | null;
@@ -56,7 +55,6 @@ export default function Studio() {
   const [collapsed, setCollapsed] = useState(false); const [mobileNav, setMobileNav] = useState(false);
   const [busy, setBusy] = useState(false); const [pendingQuestion, setPendingQuestion] = useState("");
   const [tutorError, setTutorError] = useState(""); const [animation, setAnimation] = useState(0); const [animationDuration, setAnimationDuration] = useState(0); const [speaking, setSpeaking] = useState(false);
-  const [doubtMarks, setDoubtMarks] = useState<BoardMark[]>([]);
   // null = no live turn attempted yet in this tab, so we never claim the model works unverified.
   const [tutorHealthy, setTutorHealthy] = useState<boolean | null>(null);
   const [lectureLoading, setLectureLoading] = useState(false);
@@ -65,10 +63,7 @@ export default function Studio() {
   const speechAbortController = useRef<AbortController | null>(null);
   const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
-  const duplexVoiceRef = useRef<DuplexVoiceClient | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [doubtMode, setDoubtMode] = useState(false);
-  const [pausedTimestamp, setPausedTimestamp] = useState<number | null>(null);
   const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
   const lecturePanel = useRef<HTMLDivElement>(null);
   const lectureBoard = useRef<HTMLDivElement>(null);
@@ -119,7 +114,7 @@ export default function Studio() {
     });
     return pts;
   }, [lectureScenes, sceneStarts]);
-  const totalSeconds = recording?.totalSeconds ?? lecture?.totalSeconds ?? MAX_LECTURE_SECONDS;
+  const totalSeconds = recording?.totalSeconds ?? lecture?.totalSeconds ?? DEFAULT_LECTURE_SECONDS;
   const playback = useClassPlayback(totalSeconds, recording?.audio, lectureBoundaries);
   const { start: playClass, close: closeClass, pause: pauseClass, read: readClass, open: lectureOpen, playing: lecturePlaying, seconds: lectureTime, muted: lectureMuted, revision: playbackRevision, speed: classSpeed, setSpeed: setClassSpeed } = playback;
   let safeScene = 0;
@@ -142,7 +137,6 @@ export default function Studio() {
   const toggleBoost = useCallback(() => {
     setBoostMode(prev => {
       const next = !prev;
-      duplexVoiceRef.current?.setBoostMode(next);
       notify(next ? "🚀 Boost Mode enabled! 120fps GPU hardware acceleration, instant media caching & zero-latency class switching active." : "Boost Mode disabled.");
       try {
         localStorage.setItem("chalkly.boostMode", next ? "true" : "false");
@@ -179,40 +173,6 @@ export default function Studio() {
     setSpeaking(false);
   }, []);
   useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); stopTutorSpeech(); }, [stopTutorSpeech]);
-  useEffect(() => {
-    if (!active?.id) return;
-    const client = getDuplexVoiceClient(active.id, boostMode, {
-      onTutorMark: (mark) => {
-        setSessions(prev => prev.map(s => {
-          if (s.id !== active.id) return s;
-          const pageIndex = s.data.pageIndex;
-          const pages = [...s.data.pages];
-          const page = { ...pages[pageIndex] };
-          page.marks = [...page.marks, mark];
-          pages[pageIndex] = page;
-          return { ...s, data: { ...s.data, pages } };
-        }));
-      },
-      onRemoteAudioTrack: (stream) => {
-        if (ttsAudioRef.current || (playback.audioRef?.current && !playback.audioRef.current.paused)) return;
-        if (remoteAudioRef.current) {
-          try { remoteAudioRef.current.pause(); remoteAudioRef.current.srcObject = null; } catch {}
-        }
-        const audio = new Audio();
-        audio.srcObject = stream;
-        remoteAudioRef.current = audio;
-        audio.play().catch(() => {});
-      },
-    });
-    duplexVoiceRef.current = client;
-    client.initialize().catch(() => {});
-    return () => {
-      client.close();
-    };
-  }, [active?.id]);
-  useEffect(() => {
-    duplexVoiceRef.current?.setBoostMode(boostMode);
-  }, [boostMode]);
   useEffect(() => {
     try {
       if (typeof window !== "undefined") {
@@ -332,9 +292,6 @@ export default function Studio() {
         playback.audioRef.current.currentTime = 0;
       } catch {}
     }
-    setDoubtMode(false);
-    setPausedTimestamp(null);
-    setDoubtMarks([]);
     stopTutorSpeech();
     rememberActive(id);
     setView("studio");
@@ -417,25 +374,29 @@ export default function Studio() {
       onStart?.(durSec);
     };
 
-    // Server-side TTS with 22000ms timeout for high-fidelity Aoede neural AI teacher audio before fallback
-    const ttsTimer = setTimeout(() => {
-      try { abortCtrl.abort(); } catch {}
-    }, 22000);
+    // Chunk long narrations by sentence so first audio plays in ~1-2s instead of waiting 10s+
+    const chunks = cleanText.length > 180
+      ? (cleanText.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) || [cleanText])
+      : [cleanText];
 
-    fetch("/api/tts", {
-      method: "POST",
-      headers: { ...baseHeaders(), "Content-Type": "application/json" },
-      body: JSON.stringify({ text: cleanText, language: activeLang, voice: "Aoede" }),
-      signal: abortCtrl.signal,
-    })
-      .then(async (res) => {
-        clearTimeout(ttsTimer);
+    const fetchChunkBlob = (chunkText: string) => {
+      const timer = setTimeout(() => { try { abortCtrl.abort(); } catch {} }, 22000);
+      return fetch("/api/tts", {
+        method: "POST",
+        headers: { ...baseHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({ text: chunkText, language: activeLang, voice: "Aoede" }),
+        signal: abortCtrl.signal,
+      }).then(async (res) => {
+        clearTimeout(timer);
         if (!res.ok) throw new Error("TTS server error");
-        if (activeSpeechId.current !== currentSpeechId) {
-          setSpeaking(false);
-          return;
-        }
-        const blob = await res.blob();
+        return res.blob();
+      });
+    };
+
+    const playChunkAt = (idx: number, blobPromise: Promise<Blob>): Promise<void> => {
+      const nextPromise = idx + 1 < chunks.length ? fetchChunkBlob(chunks[idx + 1]) : null;
+      nextPromise?.catch(() => {});
+      return blobPromise.then((blob) => {
         if (activeSpeechId.current !== currentSpeechId) {
           setSpeaking(false);
           return;
@@ -444,38 +405,56 @@ export default function Studio() {
         const audio = new Audio(url);
         ttsAudioRef.current = audio;
 
-        audio.onplay = () => {
-          if (activeSpeechId.current !== currentSpeechId) {
-            audio.pause();
-            audio.src = "";
+        return new Promise<void>((resolve, reject) => {
+          audio.onplay = () => {
+            if (activeSpeechId.current !== currentSpeechId) {
+              audio.pause();
+              audio.src = "";
+              ttsAudioRef.current = null;
+              setSpeaking(false);
+              resolve();
+              return;
+            }
+            const estimated = Math.max(2.0, cleanText.split(/\s+/u).length / 2.3);
+            notifyStart(estimated);
+          };
+
+          audio.onended = () => {
+            URL.revokeObjectURL(url);
+            ttsAudioRef.current = null;
+            if (activeSpeechId.current !== currentSpeechId) {
+              setSpeaking(false);
+              resolve();
+              return;
+            }
+            if (nextPromise) {
+              playChunkAt(idx + 1, nextPromise).then(resolve).catch(reject);
+            } else {
+              setSpeaking(false);
+              onEnd?.();
+              resolve();
+            }
+          };
+
+          audio.onerror = () => {
+            URL.revokeObjectURL(url);
             ttsAudioRef.current = null;
             setSpeaking(false);
-            return;
-          }
-          const estimated = Math.max(2.0, cleanText.split(/\s+/u).length / 2.3);
-          const dur = (audio.duration && !isNaN(audio.duration) && isFinite(audio.duration) && audio.duration > 0.5)
-            ? audio.duration
-            : estimated;
-          notifyStart(dur);
-        };
+            onEnd?.();
+            resolve();
+          };
 
-        audio.onended = () => {
-          setSpeaking(false);
-          URL.revokeObjectURL(url);
-          ttsAudioRef.current = null;
-          onEnd?.();
-        };
-        audio.onerror = () => {
-          setSpeaking(false);
-          URL.revokeObjectURL(url);
-          ttsAudioRef.current = null;
-          onEnd?.();
-        };
-        return audio.play().catch((err) => {
-          setSpeaking(false);
-          throw err;
+          audio.play().catch((err) => {
+            URL.revokeObjectURL(url);
+            ttsAudioRef.current = null;
+            setSpeaking(false);
+            reject(err);
+          });
         });
-      })
+      });
+    };
+
+    playChunkAt(0, fetchChunkBlob(chunks[0]))
       .catch((err) => {
         // If cancelled by a newer speech or stop action, do not fall back to browser speechSynthesis
         if (activeSpeechId.current !== currentSpeechId) {
@@ -547,33 +526,6 @@ export default function Studio() {
       });
   }, [preferences.language, baseHeaders, stopTutorSpeech]);
 
-  const resumeLectureFromDoubt = useCallback(() => {
-    // Note: Once drawn or dropped into the whiteboard, elements are permanently preserved.
-    // Do NOT wipe out currentScene.doubtMarks or doubtMarks.
-    if (typeof (window as any).__qrieSpatial?.clearDoubtMarks === "function") {
-      (window as any).__qrieSpatial.clearDoubtMarks();
-    }
-    // Stop any doubt voice playback immediately before resuming class audio
-    stopTutorSpeech();
-
-    setDoubtMode(false);
-    if (pausedTimestamp !== null) {
-      playback.seek(pausedTimestamp);
-    }
-    playback.start();
-    setPausedTimestamp(null);
-    notify("Resumed lecture.");
-  }, [stopTutorSpeech, pausedTimestamp, playback, notify]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      (window as any).__qrieSpatial = {
-        ...((window as any).__qrieSpatial || {}),
-        resumeLecture: resumeLectureFromDoubt,
-      };
-    }
-  }, [resumeLectureFromDoubt]);
-
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
@@ -586,14 +538,8 @@ export default function Studio() {
     if (prevLessonKeyRef.current !== active.data.lessonKey) {
       prevLessonKeyRef.current = active.data.lessonKey;
       closeClass();
-      setDoubtMode(false);
-      setPausedTimestamp(null);
-      setDoubtMarks([]);
     }
   }, [active.data.lessonKey, closeClass]);
-  useEffect(() => {
-    setDoubtMarks([]);
-  }, [safeScene]);
   useEffect(() => {
     if (!lectureActive || !shouldBringPlayerIntoView.current) return;
     shouldBringPlayerIntoView.current = false;
@@ -609,31 +555,26 @@ export default function Studio() {
     }
   }, [lectureActive, lecturePlaying, recording, playback.audioIssue, stopTutorSpeech]);
   useEffect(() => {
-    if ((recording && !playback.audioIssue) || !lectureActive || !lecturePlaying || lectureMuted || !voiceSupported || !currentScene?.narration || doubtMode || Boolean(pausedTimestamp !== null)) return;
+    if ((recording && !playback.audioIssue) || !lectureActive || !lecturePlaying || lectureMuted || !voiceSupported || !currentScene?.narration) return;
     const words = currentScene.narration.trim().split(/\s+/u);
     const offset = Math.max(0, readClass() - sceneStart);
     const remaining = words.slice(Math.floor(Math.min(1, offset / sceneSeconds) * words.length));
     if (!remaining.length) return;
     const rawText = remaining.join(" ");
     const activeLang = preferences.language || "en";
-    speak(rawText, activeLang);
+    speak(rawText, activeLang, () => {
+      playback.seek(sceneStart + offset);
+    });
     return () => {
       stopTutorSpeech();
     };
-  }, [recording, lectureActive, lecturePlaying, lectureMuted, voiceSupported, currentScene?.narration, playbackRevision, readClass, sceneStart, sceneSeconds, playback.audioIssue, doubtMode, pausedTimestamp, preferences.language, speak, stopTutorSpeech]);
+  }, [recording, lectureActive, lecturePlaying, lectureMuted, voiceSupported, currentScene?.narration, playbackRevision, readClass, sceneStart, sceneSeconds, playback.audioIssue, preferences.language, speak, stopTutorSpeech]);
   const startLecture = useCallback(async () => {
     if (!canStartClass) return;
     setLectureLoading(true);
     stopTutorSpeech();
     setTutorError("");
     shouldBringPlayerIntoView.current = true;
-
-    // Reset doubt playback state
-    setDoubtMode(false);
-    setPausedTimestamp(null);
-    if (typeof (window as any).__qrieSpatial?.clearDoubtMarks === "function") {
-      (window as any).__qrieSpatial.clearDoubtMarks();
-    }
 
     // Cue audio at starting position
     if (playback.audioRef?.current) {
@@ -672,12 +613,10 @@ export default function Studio() {
       const arg = trimmed.slice(6).trim().toLowerCase();
       if (arg === "off" || arg === "disable" || arg === "0") {
         setBoostMode(false);
-        duplexVoiceRef.current?.setBoostMode(false);
         try { localStorage.setItem("chalkly.boostMode", "false"); } catch {}
         notify("Boost Mode disabled.");
       } else if (arg === "on" || arg === "enable" || arg === "1" || arg === "boost" || arg === "/boost" || arg === "max" || arg === "turbo") {
         setBoostMode(true);
-        duplexVoiceRef.current?.setBoostMode(true);
         try { localStorage.setItem("chalkly.boostMode", "true"); } catch {}
         notify("🚀 Boost Mode enabled! 120fps GPU hardware acceleration, instant media caching & zero-latency class switching active.");
       } else {
@@ -688,7 +627,6 @@ export default function Studio() {
 
     if (/\/boost/i.test(trimmed)) {
       setBoostMode(true);
-      duplexVoiceRef.current?.setBoostMode(true);
       try { localStorage.setItem("chalkly.boostMode", "true"); } catch {}
     }
 
@@ -709,88 +647,32 @@ export default function Studio() {
     // 1. Immediately cancel existing speech to prevent conflicting voices
     stopTutorSpeech();
 
-    // 2. If a lecture is open, enter doubt mode without ever closing the lecture or wiping the board
-    const isDoubt = Boolean(lectureOpen && currentScene);
-    if (isDoubt) {
-      if (lecturePlaying) {
-        const at = readClass();
-        pauseClass();
-        if (playback.audioRef?.current) {
-          try { playback.audioRef.current.pause(); } catch {}
-        }
-        setPausedTimestamp(at);
-      } else if (pausedTimestamp === null) {
-        setPausedTimestamp(readClass());
-      }
-      setDoubtMode(true);
-    }
-
     sending.current = true; setBusy(true); setTutorError(""); setPendingQuestion(trimmed);
     try {
       await pendingWrites.current;
-      const lectureContext = isDoubt ? {
-        topic: active.data.title,
-        chapter: safeScene + 1,
-        chapterTitle: currentScene?.title || sceneTitle,
-        timestamp: pausedTimestamp ?? lectureTime,
-        caption: lectureCaption,
-      } : undefined;
-      const result = await api<{ session: StudySession; drew: boolean; doubtMarks?: BoardMark[]; isIrrelevant?: boolean; notice?: string; mode?: "guided" | "llm" }>("/api/tutor", { method: "POST", headers: baseHeaders(), body: JSON.stringify({ sessionId: active.id, message: trimmed, language: preferences.language || "en", lectureContext }) });
+      const result = await api<{ session: StudySession; drew: boolean; notice?: string; mode?: "guided" | "llm" }>("/api/tutor", { method: "POST", headers: baseHeaders(), body: JSON.stringify({ sessionId: active.id, message: trimmed, language: preferences.language || "en" }) });
       upsert(result.session); setSaveState("saved"); if (result.notice) notify(result.notice);
       const lastReply = result.session.data.messages[result.session.data.messages.length - 1]?.content;
       noteTurn(result.mode, result.notice);
 
-      if (!isDoubt) {
-        let drawingTriggered = false;
-        const triggerDrawing = (durationSec?: number) => {
-          if (drawingTriggered) return;
-          drawingTriggered = true;
-          if (durationSec && durationSec > 0) {
-            setAnimationDuration(durationSec * 1000);
-          }
-          if (result.drew) {
-            setAnimation(n => n + 1);
-            const pageMarks = result.session.data.pages[result.session.data.pageIndex]?.marks || [];
-            pageMarks.forEach(m => duplexVoiceRef.current?.sendTutorMark(m));
-          }
-        };
-
-        // Instantly start drawing right away for regular whiteboard turns
-        triggerDrawing();
-
-        if (lastReply) {
-          speak(lastReply, preferences.language || "en", (durationSec) => {
-            if (durationSec && durationSec > 0) {
-              setAnimationDuration(durationSec * 1000);
-            }
-          });
+      let drawingTriggered = false;
+      const triggerDrawing = (durationSec?: number) => {
+        if (drawingTriggered) return;
+        drawingTriggered = true;
+        if (durationSec && durationSec > 0) {
+          setAnimationDuration(durationSec * 1000);
         }
+        if (result.drew) {
+          setAnimation(n => n + 1);
+        }
+      };
+
+      if (lastReply) {
+        speak(lastReply, preferences.language || "en", (durationSec) => {
+          triggerDrawing(durationSec);
+        });
       } else {
-        // In-class doubt resolution: pinpoint doubts onto doubt layer without modifying base lesson marks
-        if (result.doubtMarks && result.doubtMarks.length > 0) {
-          const pageId = currentScene?.id;
-          if (currentScene) {
-            currentScene.doubtMarks = [...(currentScene.doubtMarks || []), ...result.doubtMarks];
-          }
-          if (pageId) {
-            setData(active.id, data => ({
-              ...data,
-              recordingDoubtMarks: {
-                ...data.recordingDoubtMarks,
-                [pageId]: [...(data.recordingDoubtMarks?.[pageId] || []), ...result.doubtMarks!],
-              },
-            }));
-          }
-          setDoubtMarks(prev => [...prev, ...result.doubtMarks!]);
-        }
-        if (lastReply) {
-          speak(lastReply, preferences.language || "en", undefined, () => {
-            // If the query was irrelevant / out of topic, politely defer and resume the lecture class smoothly
-            if (result.isIrrelevant) {
-              resumeLectureFromDoubt();
-            }
-          });
-        }
+        triggerDrawing();
       }
     } catch (err) {
       setTutorHealthy(false);
@@ -1010,7 +892,7 @@ export default function Studio() {
         {recording && <audio key="lecture-audio" ref={playback.audioRef} src={recording.audio} preload="auto" muted={lectureMuted} onError={playback.onAudioError} onEnded={playback.onAudioEnded} onWaiting={playback.onAudioWaiting} onPlaying={playback.onAudioPlaying}/>}
         <div className="lecture-board-anchor" ref={lectureBoard}>
 
-          <Whiteboard key={active.id} session={active} paper={preferences.paper} animation={animation} animationDuration={animationDuration} doubtMarks={doubtMarks} busy={busy} onInk={inkChange} onPage={pageChange} onSave={saveActiveBoard} notify={notify} boostMode={boostMode}
+          <Whiteboard key={active.id} session={active} paper={preferences.paper} animation={animation} animationDuration={animationDuration} busy={busy} onInk={inkChange} onPage={pageChange} onSave={saveActiveBoard} notify={notify} boostMode={boostMode}
           toast={toast} onDismissToast={() => setToast("")}
           overridePage={lectureActive ? currentScene : null} overrideIndex={safeScene} overrideTotal={lectureScenes.length} overrideScenes={lectureActive ? lectureScenes : undefined} locked={lectureActive && lecturePlaying}
           tutorSpeaking={Boolean(busy || speaking || (lectureActive && lecturePlaying))} tutorPaused={lectureActive && !lecturePlaying} tutorMuted={lectureMuted}
@@ -1020,9 +902,6 @@ export default function Studio() {
           onClass={!lectureActive ? startLecture : undefined} classDisabled={!canStartClass} classComplete={lectureTime >= totalSeconds}
           classLoading={lectureLoading} classTitle={recording?.title} classTotalSeconds={totalSeconds} classSceneCount={lectureScenes.length}
           speaking={speaking}
-          onSendQuery={(q: string) => void send(q)}
-          onDoubtPoint={(pt) => { duplexVoiceRef.current?.sendDoubtPoint(pt); }}
-          onWhiteboardStroke={(stroke) => { duplexVoiceRef.current?.sendStroke(stroke); }}
           language={preferences.language || "en"}
           pendingQuestion={pendingQuestion}
           latestReply={latestReply}
@@ -1060,9 +939,7 @@ export default function Studio() {
             }
           }}
           onLectureToggle={() => {
-            if (doubtMode) {
-              resumeLectureFromDoubt();
-            } else if (lectureActive) {
+            if (lectureActive) {
               playback.toggle();
             } else if (canStartClass) {
               startLecture();

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "cartesian-products-relations.svg",
+    "topic": "Cartesian products and relations",
+    "source_url": "local-svg-generated",
+    "license": "CC0-1.0 (Generated for Qrie Class)",
+    "description": "A \u00d7 B coordinate grid with highlighted relation R \u2286 A \u00d7 B",
+    "lesson_moment": "When introducing ordered pairs and relations as subsets of A \u00d7 B"
+  },
+  {
+    "file": "domain-codomain-range.svg",
+    "topic": "Domain, codomain, and range",
+    "source_url": "local-svg-generated",
+    "license": "CC0-1.0 (Generated for Qrie Class)",
+    "description": "Arrow mapping diagram showing Domain A, Codomain B, and Range f(A) \u2286 B",
+    "lesson_moment": "When distinguishing codomain from range"
+  },
+  {
+    "file": "types-and-graphs-functions.svg",
+    "topic": "Types and graphs of functions",
+    "source_url": "local-svg-generated",
+    "license": "CC0-1.0 (Generated for Qrie Class)",
+    "description": "4-panel graphs: Identity, Modulus, Signum, and Greatest Integer functions",
+    "lesson_moment": "When comparing graphs of standard real functions"
+  }
+]

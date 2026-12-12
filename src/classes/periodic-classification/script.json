@@ -1,0 +1,81 @@
+{
+  "title": "Classification of Elements and Periodicity",
+  "summary": "Explore Classification of Elements and Periodicity in Chemistry through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Atomic and ionic radii, Modern periodic table, and Periodic trends in properties.",
+  "chapters": [
+    {
+      "title": "Atomic and ionic radii",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Welcome to Chemistry! Today we explore Classification of Elements and Periodicity. Atomic and ionic radii Subject: Chemistry Chapter: Classification of Elements and Periodicity Core Concept: Atomic radius decreases across."
+        },
+        {
+          "seconds": 10,
+          "text": "period (increasing effective nuclear charge $Z{\\text{eff}}$) and increases down a group (more shells). Cations are smaller than parent atoms; anions are larger."
+        }
+      ]
+    },
+    {
+      "title": "Modern periodic table",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Modern periodic table Subject: Chemistry Chapter: Classification of Elements and Periodicity Core Concept: The Modern Periodic Law states that properties of el."
+        },
+        {
+          "seconds": 10,
+          "text": "ments are periodic functions of their atomic number $Z$, organizing elements into 18 groups and 7 periods across $s, p, d,$ and $f$ blocks."
+        }
+      ]
+    },
+    {
+      "title": "Periodic trends in properties",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Periodic trends in properties Subject: Chemistry Chapter: Classification of Elements and Periodicity Core Concept: Ionization enthalpy (IE) and electronegativi."
+        },
+        {
+          "seconds": 10,
+          "text": "y (EN) generally increase across a period and decrease down a group, with key exceptions at half-filled ($p^3$) and fully-filled ($s^2, p^6$) subshells."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "To summarize Classification of Elements and Periodicity: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Atomic and ionic radii",
+      "text": "Atomic and ionic radii Subject: Chemistry Chapter: Classification of Elements and Periodicity Core Concept: Atomic radius decreases across.",
+      "equation": "Classification of Elements and Periodicity"
+    },
+    {
+      "title": "Modern periodic table",
+      "text": "Modern periodic table Subject: Chemistry Chapter: Classification of Elements and Periodicity Core Concept: The Modern Periodic Law states t.",
+      "equation": "Modern periodic table"
+    },
+    {
+      "title": "Periodic trends in properties",
+      "text": "Periodic trends in properties Subject: Chemistry Chapter: Classification of Elements and Periodicity Core Concept: Ionization enthalpy (IE).",
+      "equation": "Periodic trends in properties"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Classification of Elements and Periodicity problems.",
+  "practice": {
+    "question": "Explain the core relationship between Atomic and ionic radii and Modern periodic table in Classification of Elements and Periodicity.",
+    "answer": "Atomic and ionic radii establishes the foundational rules, while Modern periodic table applies them to concrete structures and problem-solving."
+  }
+}

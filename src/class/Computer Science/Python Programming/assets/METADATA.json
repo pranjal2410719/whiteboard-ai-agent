@@ -1,0 +1,26 @@
+[
+  {
+    "file": "conditional_statements.svg",
+    "topic": "Conditional statements",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Control flow diagram for Python if / elif / else branching with True/False paths and 4-space indentation rule.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "functions_modular_code.svg",
+    "topic": "Functions and modular code",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Function definition vs. call anatomy (parameter vs. argument) and return vs. print() comparison.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "loops_iteration.svg",
+    "topic": "Loops and iteration",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Comparison of for loops (range) and while loops (condition-based) plus break and continue control statements.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  }
+]

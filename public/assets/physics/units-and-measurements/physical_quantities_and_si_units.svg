@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff" rx="12"/>
+  <rect x="12" y="12" width="776" height="476" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+
+  <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">The 7 SI Base Quantities &amp; Units</text>
+  <rect x="45" y="80" width="710" height="380" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <g font-size="16" fill="#0f172a">
+    <text x="120" y="130" font-weight="700" fill="#1d4ed8">Quantity</text>
+    <text x="380" y="130" font-weight="700" fill="#1d4ed8">SI Base Unit</text>
+    <text x="600" y="130" font-weight="700" fill="#1d4ed8">Symbol</text>
+    <line x1="80" y1="145" x2="720" y2="145" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="120" y="180">Length</text><text x="380" y="180">metre</text><text x="600" y="180" font-weight="700">m</text>
+    <text x="120" y="218">Mass</text><text x="380" y="218">kilogram</text><text x="600" y="218" font-weight="700">kg</text>
+    <text x="120" y="256">Time</text><text x="380" y="256">second</text><text x="600" y="256" font-weight="700">s</text>
+    <text x="120" y="294">Electric Current</text><text x="380" y="294">ampere</text><text x="600" y="294" font-weight="700">A</text>
+    <text x="120" y="332">Thermodynamic Temp.</text><text x="380" y="332">kelvin</text><text x="600" y="332" font-weight="700">K</text>
+    <text x="120" y="370">Amount of Substance</text><text x="380" y="370">mole</text><text x="600" y="370" font-weight="700">mol</text>
+    <text x="120" y="408">Luminous Intensity</text><text x="380" y="408">candela</text><text x="600" y="408" font-weight="700">cd</text>
+  </g>
+
+</svg>

@@ -1,0 +1,19 @@
+# Sources for Structure of Atom Assets
+
+1. subatomic-particles-atomic-models.svg
+   - Topic: Subatomic particles and atomic models
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Rutherford's nuclear atom model, subatomic particle properties table (proton, neutron, electron), and A/Z nuclide notation.
+
+2. bohr-model-hydrogen-spectrum.svg
+   - Topic: Bohr model and hydrogen spectrum
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Hydrogen atom energy level diagram (n=1 to infinity) showing Lyman (UV), Balmer (Visible), and Paschen (IR) spectral series.
+
+3. quantum-numbers-orbitals.svg
+   - Topic: Quantum numbers and orbitals
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Summary of the four quantum numbers (n, l, m_l, m_s), s and p orbital shapes, and Aufbau/Hund's filling rules.

@@ -1,0 +1,20 @@
+# Sources for The Living World
+
+- biodiversity_taxonomy.svg (Biodiversity and taxonomy)
+  Source: Generated locally (Qrie-class Field Researcher)
+  License: CC0 1.0
+  Description: Diagram of the four pillars of taxonomy (Characterization, Identification, Classification, Nomenclature) and Systematics.
+  Lesson Moment: Processes of Taxonomy & Systematics
+
+- characteristics_of_life.svg (Characteristics of living organisms)
+  Source: Generated locally (Qrie-class Field Researcher)
+  License: CC0 1.0
+  Description: Comparison of defining features of life (cellular organization, metabolism, consciousness) vs non-defining features (growth, reproduction).
+  Lesson Moment: Defining vs Non-Defining Characteristics
+
+- taxonomic_hierarchy.svg (Taxonomic hierarchy and naming)
+  Source: https://upload.wikimedia.org/wikipedia/commons/a/a5/Taxonomic_Rank_Graph.svg
+  License: CC BY-SA 4.0
+  Description: Diagram of the taxonomic hierarchy from Domain and Kingdom down to Genus and Species.
+  Lesson Moment: Taxonomic Categories & Hierarchy
+

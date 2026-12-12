@@ -1,0 +1,26 @@
+[
+  {
+    "file": "fluid_mosaic_model.svg",
+    "topic": "Cell membrane and transport",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Fluid_Mosaic.svg",
+    "license": "CC BY 2.5",
+    "description": "Fluid Mosaic Model of the plasma membrane showing the phospholipid bilayer, integral and peripheral proteins, cholesterol, and glycoproteins.",
+    "lesson_moment": "Fluid Mosaic Model (Singer & Nicolson)"
+  },
+  {
+    "file": "eukaryotic_cell_organelles.svg",
+    "topic": "Cell organelles and their functions",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Animal_cell_structure_en.svg",
+    "license": "Public domain",
+    "description": "Labeled eukaryotic cell diagram illustrating the nucleus, endoplasmic reticulum, Golgi apparatus, mitochondria, lysosomes, and ribosomes.",
+    "lesson_moment": "Endomembrane System & Organelle Functions"
+  },
+  {
+    "file": "prokaryotic_cell.svg",
+    "topic": "Prokaryotic and eukaryotic cells",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Average_prokaryote_cell-_en.svg",
+    "license": "Public domain",
+    "description": "Labeled prokaryotic cell diagram showing nucleoid, 70S ribosomes, plasma membrane, cell wall, capsule, pili, and flagellum.",
+    "lesson_moment": "Prokaryotic Cell Structure & Comparison"
+  }
+]

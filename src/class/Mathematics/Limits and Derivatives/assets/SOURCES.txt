@@ -1,0 +1,4 @@
+# Sources for Limits and Derivatives assets
+- intuitive-idea-of-limit.svg | topic: Intuitive idea of a limit | source: local-svg-generated | license: CC0-1.0 | Graph with removable discontinuity (hole) showing LHL = RHL = L
+- evaluating-standard-limits.svg | topic: Evaluating standard limits | source: local-svg-generated | license: CC0-1.0 | Graph of sin(x)/x approaching 1 as x → 0
+- derivative-as-rate-of-change.svg | topic: Derivative as rate of change | source: local-svg-generated | license: CC0-1.0 | Secant line PQ approaching tangent line at P as h → 0

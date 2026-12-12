@@ -1,0 +1,26 @@
+[
+  {
+    "file": "conservation_of_energy_rollercoaster.svg",
+    "topic": "Conservation of energy and power",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Conservation of mechanical energy (E = K + U = constant) illustrated on a frictionless track at three points: top (max U), bottom (max K), and mid-height.",
+    "lesson_moment": "Core Concept: tracking K and U interchange while total mechanical energy E remains constant."
+  },
+  {
+    "file": "kinetic_and_potential_energy.svg",
+    "topic": "Kinetic and potential energy",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Side-by-side comparison of Kinetic Energy (K = 1/2 mv^2) for a moving mass and Gravitational Potential Energy (U = mgh) for an elevated mass.",
+    "lesson_moment": "Core Concept: defining kinetic energy of motion and gravitational potential energy of position."
+  },
+  {
+    "file": "work_done_by_force.svg",
+    "topic": "Work done by a force",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Block displaced by \u0394r under a constant force F at angle \u03b8, illustrating W = F d cos(\u03b8) and the cases \u03b8 < 90\u00b0, \u03b8 = 90\u00b0, \u03b8 > 90\u00b0.",
+    "lesson_moment": "Core Concept: geometric meaning of W = F d cos(\u03b8) and positive/zero/negative work."
+  }
+]

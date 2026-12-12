@@ -1,5 +1,4 @@
 import { describePage, resolveAnnotations, withAnnotations } from "./annotate";
-import { MAX_LECTURE_SECONDS } from "./types";
 import type { BoardMark, BoardPage, ChatMessage, SessionData, SupportedLanguage, TutorTurn } from "./types";
 
 export type Provider = "gemini" | "openai";
@@ -93,7 +92,7 @@ Rules for resolving student doubts:
   }
   return `${systemPrompt}${options.lecture ? ` ${narrationGuidance}` : ""}${langDirective}${doubtDirective}`;
 }
-const narrationGuidance = "For a two-minute lecture, write exactly three purposeful scenes of 85–105 spoken words each: introduce the concept and define the key terms; solve one concrete worked example and explain why each step is valid; finish with a fresh practice question, a short thinking pause, then the worked answer and takeaway. Use a short descriptive title for every scene. Aim for 270–315 words total and suggest 40 seconds per scene; the app will assign the final timing. Draw the calculation, labels, or diagram in the same order you describe them. Avoid filler. For this lecture populate scenes; top-level elements can be empty.";
+const narrationGuidance = "For a full lecture, write as many purposeful scenes as the topic requires (typically 3–8 scenes) so the entire topic is taught thoroughly without cutting off: introduce the concept and define the key terms; walk through mechanisms or worked examples step by step and explain why each step is valid; finish with a practice question, a short thinking pause, then the worked answer and key takeaway. Use a short descriptive title for every scene and suggest realistic speaking seconds per scene (~130 words per minute); the app will compute the final timing from the narration. Draw the calculation, labels, or diagram in the same order you describe them. Avoid filler. For this lecture populate scenes; top-level elements can be empty.";
 const elementProperties = {
   type: { type: "STRING", enum: ["text", "path", "rect", "ellipse", "image"] }, x: { type: "NUMBER" }, y: { type: "NUMBER" }, w: { type: "NUMBER" }, h: { type: "NUMBER" }, d: { type: "STRING" }, text: { type: "STRING" }, src: { type: "STRING" }, alt: { type: "STRING" }, color: { type: "STRING" }, fill: { type: "STRING" }, size: { type: "NUMBER" }, weight: { type: "NUMBER" }, strokeWidth: { type: "NUMBER" }, rotate: { type: "NUMBER" }, dashed: { type: "BOOLEAN" },
 };
@@ -132,11 +131,11 @@ type RawDrawing = Record<string, unknown>;
 function decodeScenes(raw: RawDrawing): { pages: BoardPage[]; totalSeconds: number } | null {
   if (!Array.isArray(raw.scenes) || raw.scenes.length === 0) return null;
   const pages: BoardPage[] = [];
-  for (const value of raw.scenes.slice(0, 3)) {
+  for (const value of raw.scenes) {
     if (!value || typeof value !== "object") continue;
     const item = value as Record<string, unknown>;
-    const suggestedSeconds = Math.round(finite(item.seconds, 40, 15, 60));
-    const narration = typeof item.narration === "string" ? item.narration.trim().slice(0, 2400) : "";
+    const suggestedSeconds = Math.round(finite(item.seconds, 45, 15, 600));
+    const narration = typeof item.narration === "string" ? item.narration.trim() : "";
     const marks = Array.isArray(item.elements) ? item.elements.slice(0, 80).map(sanitizeMark).filter((m): m is BoardMark => m !== null) : [];
     const title = typeof item.title === "string" && item.title.trim() ? item.title.trim().slice(0, 72) : `Part ${pages.length + 1}`;
     if (!narration || !marks.length) continue;
@@ -144,14 +143,12 @@ function decodeScenes(raw: RawDrawing): { pages: BoardPage[]; totalSeconds: numb
     pages.push({ id: crypto.randomUUID(), title, marks, narration, seconds: suggestedSeconds, ink: [], cursor: { x: Math.min(920, (last?.x || 760) + 40), y: Math.min(275, (last?.y || 220) + 7) } });
   }
   if (pages.length < 2) return null;
-  const wordCounts = pages.map(page => Math.max(10, (page.narration || "").trim().split(/\s+/).filter(Boolean).length));
-  const totalWords = wordCounts.reduce((sum, count) => sum + count, 0);
   let assigned = 0;
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
-    const seconds = i === pages.length - 1
-      ? Math.max(20, MAX_LECTURE_SECONDS - assigned)
-      : Math.max(25, Math.min(55, Math.round((wordCounts[i] / totalWords) * MAX_LECTURE_SECONDS)));
+    const words = Math.max(10, (page.narration || "").trim().split(/\s+/).filter(Boolean).length);
+    const spokenSeconds = Math.max(15, Math.round(words / 2.2));
+    const seconds = Math.max(spokenSeconds, page.seconds || 0);
     page.seconds = seconds;
     assigned += seconds;
   }
@@ -162,7 +159,7 @@ function decodeDrawing(raw: RawDrawing, session: SessionData | null, options: Tu
   const hasSession = Boolean(session);
   const scenes = options.lecture ? decodeScenes(raw) : null;
   if (scenes) {
-    const title = typeof raw.title === "string" ? raw.title.slice(0, 72) : "A two-minute lecture";
+    const title = typeof raw.title === "string" ? raw.title.slice(0, 72) : "Whiteboard lecture";
     return {
       title, subject: typeof raw.subject === "string" ? raw.subject.slice(0, 32) : "Learning",
       explanation: typeof raw.explanation === "string" && raw.explanation.trim() ? raw.explanation.slice(0, 6500) : `Here is a ${Math.round(scenes.totalSeconds / 60)} minute lecture on ${title}. Press play and follow along; you can pause at any time to sketch.`,
@@ -172,7 +169,7 @@ function decodeDrawing(raw: RawDrawing, session: SessionData | null, options: Tu
       quiz: null, mode: "llm",
     };
   }
-  if (options.lecture) throw new TutorError("The tutor did not return a complete two-minute lesson. Try a narrower topic or a built-in class.", 502);
+  if (options.lecture) throw new TutorError("The tutor did not return a complete lesson. Try again or pick a built-in class.", 502);
   if (!raw || typeof raw.explanation !== "string" || !raw.explanation.trim()) throw new TutorError("The tutor’s response was incomplete. Please try again.", 502);
   if (options.lectureContext) {
     const isIrrelevant = /after (?:the|our) class|class ke baad|कक्षा के बाद|discuss (?:that|this) query after/i.test(raw.explanation);
@@ -221,7 +218,7 @@ async function openaiTurn(prompt: string, session: SessionData | null, config: C
     body: JSON.stringify({ model: config.model, messages: [
       { role: "system", content: buildSystemPrompt(options) },
       ...(session ? [{ role: "system", content: boardSummary(session) }, ...session.messages.slice(-12)] : []),
-      { role: "user", content: options.lecture ? `${prompt}\n\nBuild this as a 2-minute narrated lecture using the scenes array.` : prompt },
+      { role: "user", content: options.lecture ? `${prompt}\n\nBuild this as a thorough, complete narrated lecture using the scenes array, covering the full topic cleanly.` : prompt },
     ], tools: [openaiTool()], tool_choice: { type: "function", function: { name: "draw_on_whiteboard" } }, parallel_tool_calls: false, max_completion_tokens: 4500 }),
     signal: AbortSignal.timeout(65000), cache: "no-store",
   });
@@ -294,7 +291,7 @@ async function geminiTurn(prompt: string, session: SessionData | null, config: C
   const boardContext = session ? `\n\n${boardSummary(session)}` : "";
   const requestBody = JSON.stringify({
     systemInstruction: { parts: [{ text: buildSystemPrompt(options) + boardContext }] },
-    contents: geminiContents(session?.messages || [], options.lecture ? `${prompt}\n\nBuild this as a 2-minute narrated lecture using the scenes array.` : prompt),
+    contents: geminiContents(session?.messages || [], options.lecture ? `${prompt}\n\nBuild this as a thorough, complete narrated lecture using the scenes array, covering the full topic cleanly.` : prompt),
     tools: [geminiTool()],
     toolConfig: { functionCallingConfig: { mode: "ANY", allowedFunctionNames: ["draw_on_whiteboard"] } },
     generationConfig: { temperature: 0.75, maxOutputTokens: options.lecture ? 8192 : 4096, ...(/2\.5/.test(config.model) && !/pro/.test(config.model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },

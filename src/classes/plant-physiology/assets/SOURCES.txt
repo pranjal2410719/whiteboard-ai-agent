@@ -1,0 +1,20 @@
+# Sources for Plant Physiology
+
+- photosynthesis_overview.svg (Photosynthesis)
+  Source: https://upload.wikimedia.org/wikipedia/commons/5/55/Photosynthesis_en.svg
+  License: CC BY-SA 4.0
+  Description: Overview diagram of photosynthesis showing light-dependent reactions, Calvin cycle, water splitting, CO2 fixation, and glucose/O2 output.
+  Lesson Moment: Light Reaction & Calvin Cycle Overview
+
+- mitochondrion_respiration.svg (Respiration in plants)
+  Source: https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondrion_structure.svg
+  License: CC BY-SA 3.0
+  Description: Labeled mitochondrion structure showing outer membrane, inner membrane, cristae, intermembrane space, and matrix where Krebs cycle and ETC occur.
+  Lesson Moment: Aerobic Respiration & Mitochondrial Structure
+
+- xylem_phloem_transport.svg (Transport in plants)
+  Source: https://upload.wikimedia.org/wikipedia/commons/b/b7/Xylem_and_phloem_diagram.svg
+  License: CC BY-SA 4.0
+  Description: Diagram comparing unidirectional water/mineral transport in xylem with bidirectional sugar translocation in phloem.
+  Lesson Moment: Xylem Transpiration Pull vs Phloem Translocation
+

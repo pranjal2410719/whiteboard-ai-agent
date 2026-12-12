@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="480" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Laws of Chemical Combination</text>
+
+  <!-- Panel 1: Conservation of Mass -->
+  <rect x="24" y="60" width="236" height="390" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="142" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">1. Conservation of Mass</text>
+  <text x="142" y="108" text-anchor="middle" font-size="12" fill="#475569">Total mass is conserved</text>
+  <circle cx="80" cy="180" r="24" fill="#334155"/>
+  <text x="80" y="185" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">C</text>
+  <text x="80" y="220" text-anchor="middle" font-size="12" fill="#334155">12 g</text>
+  <text x="122" y="186" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748b">+</text>
+  <circle cx="164" cy="180" r="20" fill="#ef4444"/>
+  <circle cx="196" cy="180" r="20" fill="#ef4444"/>
+  <text x="180" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">O₂</text>
+  <text x="180" y="220" text-anchor="middle" font-size="12" fill="#334155">32 g</text>
+  <text x="142" y="255" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e40af">↓</text>
+  <circle cx="106" cy="305" r="18" fill="#ef4444"/>
+  <circle cx="142" cy="305" r="22" fill="#334155"/>
+  <circle cx="178" cy="305" r="18" fill="#ef4444"/>
+  <text x="142" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">CO₂</text>
+  <text x="142" y="346" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">44 g</text>
+  <rect x="44" y="372" width="196" height="56" rx="6" fill="#eff6ff"/>
+  <text x="142" y="396" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">12 g + 32 g = 44 g</text>
+  <text x="142" y="416" text-anchor="middle" font-size="11" fill="#475569">Reactants = Products</text>
+
+  <!-- Panel 2: Definite Proportions -->
+  <rect x="282" y="60" width="236" height="390" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">2. Definite Proportions</text>
+  <text x="400" y="108" text-anchor="middle" font-size="12" fill="#475569">Fixed mass ratio in H₂O</text>
+  <circle cx="400" cy="185" r="30" fill="#ef4444"/>
+  <text x="400" y="190" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">O</text>
+  <circle cx="358" cy="222" r="16" fill="#3b82f6"/>
+  <text x="358" y="227" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">H</text>
+  <circle cx="442" cy="222" r="16" fill="#3b82f6"/>
+  <text x="442" y="227" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">H</text>
+  <text x="400" y="275" text-anchor="middle" font-size="13" fill="#334155">2 H atoms : 1 O atom</text>
+  <text x="400" y="298" text-anchor="middle" font-size="13" fill="#334155">2 g H : 16 g O</text>
+  <rect x="302" y="372" width="196" height="56" rx="6" fill="#f0fdfa"/>
+  <text x="400" y="396" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">H : O = 1 : 8 by mass</text>
+  <text x="400" y="416" text-anchor="middle" font-size="11" fill="#475569">Always constant for pure H₂O</text>
+
+  <!-- Panel 3: Multiple Proportions -->
+  <rect x="540" y="60" width="236" height="390" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="658" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c3aed">3. Multiple Proportions</text>
+  <text x="658" y="108" text-anchor="middle" font-size="12" fill="#475569">Fixed C (12 g) + varying O</text>
+  <!-- CO -->
+  <circle cx="628" cy="175" r="22" fill="#334155"/>
+  <text x="628" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">C</text>
+  <circle cx="672" cy="175" r="20" fill="#ef4444"/>
+  <text x="672" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">O</text>
+  <text x="658" y="214" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">CO: 12 g C + 16 g O</text>
+  <!-- CO2 -->
+  <circle cx="614" cy="272" r="18" fill="#ef4444"/>
+  <text x="614" y="277" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">O</text>
+  <circle cx="654" cy="272" r="22" fill="#334155"/>
+  <text x="654" y="277" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">C</text>
+  <circle cx="694" cy="272" r="18" fill="#ef4444"/>
+  <text x="694" y="277" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">O</text>
+  <text x="658" y="312" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">CO₂: 12 g C + 32 g O</text>
+  <rect x="560" y="372" width="196" height="56" rx="6" fill="#f5f3ff"/>
+  <text x="658" y="396" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c3aed">O ratio = 16 : 32 = 1 : 2</text>
+  <text x="658" y="416" text-anchor="middle" font-size="11" fill="#475569">Small whole-number ratio</text>
+</svg>

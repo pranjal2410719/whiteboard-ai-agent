@@ -29,6 +29,25 @@ const triangle = (a = "a", b = "b", c = "c"): BoardMark[] => [
 export const catalog = [
   { key: "human-cell", title: "Human Cell", subject: "Biology", description: "Tour the cell organelles: nucleus, mitochondria, rough ER, ribosomes, and membrane.", color: "purple" },
   { key: "trigonometry", title: "Trigonometry & Right Triangles", subject: "Mathematics", description: "Master sine, cosine, tangent (SOH-CAH-TOA), right triangles, and angle calculations.", color: "green" },
+  { key: "biological-classification", title: "Biological Classification", subject: "Biology", description: "Whittaker's Five-Kingdom classification, Monera, Protista, Fungi, and acellular viruses.", color: "green" },
+  { key: "cell-unit-of-life", title: "Cell: The Unit of Life", subject: "Biology", description: "Prokaryotic vs eukaryotic cells, fluid mosaic membrane model, and organelles.", color: "blue" },
+  { key: "plant-physiology", title: "Plant Physiology", subject: "Biology", description: "Photosynthesis, cellular respiration, and xylem/phloem vascular transport.", color: "green" },
+  { key: "the-living-world", title: "The Living World", subject: "Biology", description: "Characteristics of life, biodiversity, binomial nomenclature, and taxonomic hierarchy.", color: "purple" },
+  { key: "chemical-bonding", title: "Chemical Bonding and Molecular Structure", subject: "Chemistry", description: "Ionic and covalent bonds, VSEPR theory, hybridization, and molecular orbital theory.", color: "purple" },
+  { key: "periodic-classification", title: "Classification of Elements and Periodicity", subject: "Chemistry", description: "Modern periodic law, s/p/d/f blocks, atomic radius, ionization enthalpy, and electronegativity.", color: "purple" },
+  { key: "basic-concepts-chemistry", title: "Some Basic Concepts of Chemistry", subject: "Chemistry", description: "Mole concept, stoichiometry, limiting reagents, and laws of chemical combination.", color: "purple" },
+  { key: "structure-of-atom", title: "Structure of Atom", subject: "Chemistry", description: "Bohr's model, quantum numbers, electronic configuration, and atomic orbitals.", color: "purple" },
+  { key: "computer-systems", title: "Computer Systems", subject: "Computer Science", description: "CPU architecture, memory hierarchy, input/output devices, and number systems.", color: "blue" },
+  { key: "programming-fundamentals", title: "Programming Fundamentals", subject: "Computer Science", description: "Algorithms, flowcharts, pseudocode, and problem-solving decomposition.", color: "blue" },
+  { key: "python-programming", title: "Python Programming", subject: "Computer Science", description: "Python syntax, data types, control flow, functions, and data structures.", color: "blue" },
+  { key: "limits-and-derivatives", title: "Limits and Derivatives", subject: "Mathematics", description: "Intuitive limits, standard limit formulas, first principles, and differentiation rules.", color: "orange" },
+  { key: "relations-and-functions", title: "Relations and Functions", subject: "Mathematics", description: "Ordered pairs, Cartesian products, domain, range, and types of functions.", color: "orange" },
+  { key: "sets", title: "Sets", subject: "Mathematics", description: "Set representations, subsets, Venn diagrams, and set operations.", color: "orange" },
+  { key: "trigonometric-functions", title: "Trigonometric Functions", subject: "Mathematics", description: "Radian measure, unit circle, trigonometric identities, and graphs.", color: "orange" },
+  { key: "laws-of-motion", title: "Laws of Motion", subject: "Physics", description: "Newton's three laws, inertia, momentum, friction, and circular dynamics.", color: "blue" },
+  { key: "motion-in-a-straight-line", title: "Motion in a Straight Line", subject: "Physics", description: "Position, velocity, acceleration, kinematic equations, and motion graphs.", color: "blue" },
+  { key: "units-and-measurements", title: "Units and Measurements", subject: "Physics", description: "SI units, dimensional analysis, significant figures, and error propagation.", color: "blue" },
+  { key: "work-energy-and-power", title: "Work, Energy and Power", subject: "Physics", description: "Work-energy theorem, kinetic and potential energy, conservation, and power.", color: "blue" },
 ] as const;
 
 export function isCatalogKey(key: string): boolean {

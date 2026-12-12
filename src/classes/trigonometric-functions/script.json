@@ -1,0 +1,81 @@
+{
+  "title": "Trigonometric Functions",
+  "summary": "Explore Trigonometric Functions in Mathematics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Angles and degree-radian measure, Graphs and transformations, and Trigonometric identities.",
+  "chapters": [
+    {
+      "title": "Angles and degree-radian measure",
+      "cues": [
+        {
+          "seconds": 17.1,
+          "text": "Welcome to Mathematics! Today we explore Trigonometric Functions. Angles and degree-radian measure Subject: Mathematics Chapter: Trigonometric Functions Core Concept: Angles can be measured in degrees ($36."
+        },
+        {
+          "seconds": 15.13,
+          "text": "^\\circ$ per revolution) or radians ($2\\pi$ rad per revolution). Conversion: $\\pi\\text{ rad} = 180^\\circ$, and arc length $l = r\\theta$ ($\\theta$ in radians)."
+        }
+      ]
+    },
+    {
+      "title": "Graphs and transformations",
+      "cues": [
+        {
+          "seconds": 13.16,
+          "text": "Graphs and transformations Subject: Mathematics Chapter: Trigonometric Functions Core Concept: Sine and cosine are periodic ($2\\pi$) waves bounded between $-1$."
+        },
+        {
+          "seconds": 16.45,
+          "text": "In $y = A\\sin(Bx + C) + D$, $|A|$ is amplitude, $\\frac{2\\pi}{|B|}$ is period, and $D$ is vertical shift. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Trigonometric identities",
+      "cues": [
+        {
+          "seconds": 11.84,
+          "text": "Trigonometric identities Subject: Mathematics Chapter: Trigonometric Functions Core Concept: Trigonometric identities—Pythagorean ($\\sin^2 x + \\cos^2 x = 1$),."
+        },
+        {
+          "seconds": 15.79,
+          "text": "ompound angle ($\\sin(A\\pm B), \\cos(A\\pm B)$), and double angle—hold for all valid angles and let us simplify expressions. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 11.18,
+          "text": "To summarize Trigonometric Functions: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 11.84,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Angles and degree-radian measure",
+      "text": "Angles and degree-radian measure Subject: Mathematics Chapter: Trigonometric Functions Core Concept: Angles can be measured in degrees ($36.",
+      "equation": "Trigonometric Functions"
+    },
+    {
+      "title": "Graphs and transformations",
+      "text": "Graphs and transformations Subject: Mathematics Chapter: Trigonometric Functions Core Concept: Sine and cosine are periodic ($2\\pi$) waves.",
+      "equation": "Graphs and transformations"
+    },
+    {
+      "title": "Trigonometric identities",
+      "text": "Trigonometric identities Subject: Mathematics Chapter: Trigonometric Functions Core Concept: Trigonometric identities—Pythagorean ($\\sin^2.",
+      "equation": "Trigonometric identities"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Trigonometric Functions problems.",
+  "practice": {
+    "question": "Explain the core relationship between Angles and degree-radian measure and Graphs and transformations in Trigonometric Functions.",
+    "answer": "Angles and degree-radian measure establishes the foundational rules, while Graphs and transformations applies them to concrete structures and problem-solving."
+  }
+}

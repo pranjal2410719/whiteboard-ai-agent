@@ -1,0 +1,26 @@
+[
+  {
+    "file": "modern-periodic-table-blocks.svg",
+    "topic": "Modern periodic table",
+    "source_url": "self-authored://qrie-class/chemistry/modern-periodic-table-blocks.svg",
+    "license": "CC0-1.0",
+    "description": "Block-level diagram of the Modern Periodic Table showing s, p, d, and f blocks, 18 groups, and 7 periods.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "atomic-ionic-radii-trends.svg",
+    "topic": "Atomic and ionic radii",
+    "source_url": "self-authored://qrie-class/chemistry/atomic-ionic-radii-trends.svg",
+    "license": "CC0-1.0",
+    "description": "Atomic radius trends across a period and down a group, plus cation vs anion size comparison.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "periodic-trends-properties.svg",
+    "topic": "Periodic trends in properties",
+    "source_url": "self-authored://qrie-class/chemistry/periodic-trends-properties.svg",
+    "license": "CC0-1.0",
+    "description": "Period 2 ionization enthalpy graph highlighting Be > B and N > O exceptions, with electron gain enthalpy and electronegativity trends.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  }
+]

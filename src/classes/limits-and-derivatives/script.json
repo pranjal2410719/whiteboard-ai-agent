@@ -1,0 +1,81 @@
+{
+  "title": "Limits and Derivatives",
+  "summary": "Explore Limits and Derivatives in Mathematics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Derivative as rate of change, Evaluating standard limits, and Intuitive idea of a limit.",
+  "chapters": [
+    {
+      "title": "Derivative as rate of change",
+      "cues": [
+        {
+          "seconds": 16.89,
+          "text": "Welcome to Mathematics! Today we explore Limits and Derivatives. Derivative as rate of change Subject: Mathematics Chapter: Limits and Derivatives Core Concept: The derivative $f'(x) = \\lim{h \\to 0} \\frac."
+        },
+        {
+          "seconds": 14.64,
+          "text": "f(x+h) - f(x)}{h}$ measures the instantaneous rate of change of $f(x)$ and the slope of the tangent line at $x$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Evaluating standard limits",
+      "cues": [
+        {
+          "seconds": 10.7,
+          "text": "Evaluating standard limits Subject: Mathematics Chapter: Limits and Derivatives Core Concept: Indeterminate forms like $\\frac{0}{0}$ are resolved using algebra."
+        },
+        {
+          "seconds": 13.52,
+          "text": "c factoring, rationalization, or standard limits: $\\lim{x \\to 0} \\frac{\\sin x}{x} = 1$ and $\\lim{x \\to a} \\frac{x^n - a^n}{x - a} = na^{n-1}$."
+        }
+      ]
+    },
+    {
+      "title": "Intuitive idea of a limit",
+      "cues": [
+        {
+          "seconds": 14.64,
+          "text": "Intuitive idea of a limit Subject: Mathematics Chapter: Limits and Derivatives Core Concept: The limit $\\lim{x \\to a} f(x) = L$ describes the value $f(x)$ appr."
+        },
+        {
+          "seconds": 11.83,
+          "text": "aches as $x$ gets arbitrarily close to $a$ from both sides, regardless of $f(a)$ itself. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10.14,
+          "text": "To summarize Limits and Derivatives: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10.13,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Derivative as rate of change",
+      "text": "Derivative as rate of change Subject: Mathematics Chapter: Limits and Derivatives Core Concept: The derivative $f'(x) = \\lim{h \\to 0} \\frac.",
+      "equation": "Limits and Derivatives"
+    },
+    {
+      "title": "Evaluating standard limits",
+      "text": "Evaluating standard limits Subject: Mathematics Chapter: Limits and Derivatives Core Concept: Indeterminate forms like $\\frac{0}{0}$ are re.",
+      "equation": "Evaluating standard limits"
+    },
+    {
+      "title": "Intuitive idea of a limit",
+      "text": "Intuitive idea of a limit Subject: Mathematics Chapter: Limits and Derivatives Core Concept: The limit $\\lim{x \\to a} f(x) = L$ describes t.",
+      "equation": "Intuitive idea of a limit"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Limits and Derivatives problems.",
+  "practice": {
+    "question": "Explain the core relationship between Derivative as rate of change and Evaluating standard limits in Limits and Derivatives.",
+    "answer": "Derivative as rate of change establishes the foundational rules, while Evaluating standard limits applies them to concrete structures and problem-solving."
+  }
+}

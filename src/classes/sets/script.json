@@ -1,0 +1,81 @@
+{
+  "title": "Sets",
+  "summary": "Explore Sets in Mathematics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Set notation and representation, Set operations and Venn diagrams, and Subsets and power sets.",
+  "chapters": [
+    {
+      "title": "Set notation and representation",
+      "cues": [
+        {
+          "seconds": 15.24,
+          "text": "Welcome to Mathematics! Today we explore Sets. Set notation and representation Subject: Mathematics Chapter: Sets Core Concept: A set is a well-defined collection of distinct objects, wr."
+        },
+        {
+          "seconds": 10.73,
+          "text": "tten in Roster form (listing elements) or Set-Builder form (stating a defining property). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Set operations and Venn diagrams",
+      "cues": [
+        {
+          "seconds": 12.42,
+          "text": "Set operations and Venn diagrams Subject: Mathematics Chapter: Sets Core Concept: Set operations—Union ($A \\cup B$), Intersection ($A \\cap B$), Difference ($A."
+        },
+        {
+          "seconds": 12.98,
+          "text": "B$), and Complement ($A'$)—combine sets, and Venn diagrams visualize them. Key identity: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$."
+        }
+      ]
+    },
+    {
+      "title": "Subsets and power sets",
+      "cues": [
+        {
+          "seconds": 15.81,
+          "text": "Subsets and power sets Subject: Mathematics Chapter: Sets Core Concept: Set $A$ is a subset of $B$ ($A \\subseteq B$) if every element of $A$ is in $B$."
+        },
+        {
+          "seconds": 14.11,
+          "text": "r set $\\mathcal{P}(A)$ is the set of all subsets of $A$, and has $2^n$ elements when $|A| = n$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 9.03,
+          "text": "To summarize Sets: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10.17,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Set notation and representation",
+      "text": "Set notation and representation Subject: Mathematics Chapter: Sets Core Concept: A set is a well-defined collection of distinct objects, wr.",
+      "equation": "Sets"
+    },
+    {
+      "title": "Set operations and Venn diagrams",
+      "text": "Set operations and Venn diagrams Subject: Mathematics Chapter: Sets Core Concept: Set operations—Union ($A \\cup B$), Intersection ($A \\cap.",
+      "equation": "Set operations and Venn diagrams"
+    },
+    {
+      "title": "Subsets and power sets",
+      "text": "Subsets and power sets Subject: Mathematics Chapter: Sets Core Concept: Set $A$ is a subset of $B$ ($A \\subseteq B$) if every element of $A.",
+      "equation": "Subsets and power sets"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Sets problems.",
+  "practice": {
+    "question": "Explain the core relationship between Set notation and representation and Set operations and Venn diagrams in Sets.",
+    "answer": "Set notation and representation establishes the foundational rules, while Set operations and Venn diagrams applies them to concrete structures and problem-solving."
+  }
+}

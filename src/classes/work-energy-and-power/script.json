@@ -1,0 +1,81 @@
+{
+  "title": "Work, Energy and Power",
+  "summary": "Explore Work, Energy and Power in Physics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Conservation of energy and power, Kinetic and potential energy, and Work done by a force.",
+  "chapters": [
+    {
+      "title": "Conservation of energy and power",
+      "cues": [
+        {
+          "seconds": 20.08,
+          "text": "Welcome to Physics! Today we explore Work, Energy and Power. Conservation of energy and power Subject: Physics Chapter: Work, Energy and Power Core Concept: When only conservative forces do work, tota."
+        },
+        {
+          "seconds": 17.48,
+          "text": "mechanical energy $E = K + U$ is conserved. Power is the rate of doing work: $P = \\frac{dW}{dt} = \\vec{F} \\cdot \\vec{v}$ (SI unit: Watt, $\\text{W}$)."
+        }
+      ]
+    },
+    {
+      "title": "Kinetic and potential energy",
+      "cues": [
+        {
+          "seconds": 15.54,
+          "text": "Kinetic and potential energy Subject: Physics Chapter: Work, Energy and Power Core Concept: Kinetic energy is energy of motion ($K = \\frac{1}{2}mv^2$), and pot."
+        },
+        {
+          "seconds": 13.6,
+          "text": "ntial energy is stored energy of position ($Ug = mgh$, $Us = \\frac{1}{2}kx^2$). The Work-Energy Theorem states $W{\\text{net}} = \\Delta K$."
+        }
+      ]
+    },
+    {
+      "title": "Work done by a force",
+      "cues": [
+        {
+          "seconds": 17.48,
+          "text": "Work done by a force Subject: Physics Chapter: Work, Energy and Power Core Concept: Work is the energy transferred by a force acting through a displacement: $W."
+        },
+        {
+          "seconds": 12.3,
+          "text": "= \\vec{F} \\cdot \\vec{d} = Fd\\cos\\theta$. Its SI unit is the joule ($\\text{J}$). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 12.3,
+          "text": "To summarize Work, Energy and Power: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 11.67,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Conservation of energy and power",
+      "text": "Conservation of energy and power Subject: Physics Chapter: Work, Energy and Power Core Concept: When only conservative forces do work, tota.",
+      "equation": "Work, Energy and Power"
+    },
+    {
+      "title": "Kinetic and potential energy",
+      "text": "Kinetic and potential energy Subject: Physics Chapter: Work, Energy and Power Core Concept: Kinetic energy is energy of motion ($K = \\frac{.",
+      "equation": "Kinetic and potential energy"
+    },
+    {
+      "title": "Work done by a force",
+      "text": "Work done by a force Subject: Physics Chapter: Work, Energy and Power Core Concept: Work is the energy transferred by a force acting throug.",
+      "equation": "Work done by a force"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Work, Energy and Power problems.",
+  "practice": {
+    "question": "Explain the core relationship between Conservation of energy and power and Kinetic and potential energy in Work, Energy and Power.",
+    "answer": "Conservation of energy and power establishes the foundational rules, while Kinetic and potential energy applies them to concrete structures and problem-solving."
+  }
+}

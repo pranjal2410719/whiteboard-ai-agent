@@ -1,0 +1,81 @@
+{
+  "title": "Python Programming",
+  "summary": "Explore Python Programming in Computer Science through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Conditional statements, Functions and modular code, and Loops and iteration.",
+  "chapters": [
+    {
+      "title": "Conditional statements",
+      "cues": [
+        {
+          "seconds": 14.57,
+          "text": "Welcome to Computer Science! Today we explore Python Programming. Conditional statements Subject: Computer Science Chapter: Python Programming Core Concept: Conditional statements (if, elif, else) execute."
+        },
+        {
+          "seconds": 8.16,
+          "text": "ifferent code blocks based on boolean expressions (True/False). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Functions and modular code",
+      "cues": [
+        {
+          "seconds": 12.24,
+          "text": "Functions and modular code Subject: Computer Science Chapter: Python Programming Core Concept: Functions (def) bundle reusable logic with parameters and return."
+        },
+        {
+          "seconds": 9.33,
+          "text": "values, keeping code modular, readable, and DRY (Don't Repeat Yourself). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Loops and iteration",
+      "cues": [
+        {
+          "seconds": 12.83,
+          "text": "Loops and iteration Subject: Computer Science Chapter: Python Programming Core Concept: Loops repeat code: for iterates over a sequence (like range(n)), while."
+        },
+        {
+          "seconds": 13.99,
+          "text": "hile repeats as long as a condition stays True. break exits early; continue skips to the next iteration. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 9.91,
+          "text": "To summarize Python Programming: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10.5,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Conditional statements",
+      "text": "Conditional statements Subject: Computer Science Chapter: Python Programming Core Concept: Conditional statements (if, elif, else) execute.",
+      "equation": "Python Programming"
+    },
+    {
+      "title": "Functions and modular code",
+      "text": "Functions and modular code Subject: Computer Science Chapter: Python Programming Core Concept: Functions (def) bundle reusable logic with p.",
+      "equation": "Functions and modular code"
+    },
+    {
+      "title": "Loops and iteration",
+      "text": "Loops and iteration Subject: Computer Science Chapter: Python Programming Core Concept: Loops repeat code: for iterates over a sequence (li.",
+      "equation": "Loops and iteration"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Python Programming problems.",
+  "practice": {
+    "question": "Explain the core relationship between Conditional statements and Functions and modular code in Python Programming.",
+    "answer": "Conditional statements establishes the foundational rules, while Functions and modular code applies them to concrete structures and problem-solving."
+  }
+}

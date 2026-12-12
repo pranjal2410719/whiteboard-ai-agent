@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="500" fill="#ffffff" rx="8"/>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Intuitive Idea of a Limit: lim(x → a) f(x) = L</text>
+  
+  <line x1="100" y1="390" x2="700" y2="390" stroke="#334155" stroke-width="2"/>
+  <line x1="140" y1="80" x2="140" y2="430" stroke="#334155" stroke-width="2"/>
+  <path d="M 160 350 Q 320 280 420 210 T 660 110" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <!-- Hole at (420, 210) -->
+  <circle cx="420" cy="210" r="7" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  <line x1="420" y1="217" x2="420" y2="390" stroke="#94a3b8" stroke-dasharray="5"/>
+  <line x1="140" y1="210" x2="413" y2="210" stroke="#94a3b8" stroke-dasharray="5"/>
+  <text x="420" y="415" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">a</text>
+  <text x="120" y="215" text-anchor="end" font-size="16" font-weight="700" fill="#0f172a">L</text>
+  <text x="355" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">x → a⁻</text>
+  <text x="485" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">x → a⁺</text>
+  <text x="430" y="460" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">LHL = RHL = L, even if f(a) is undefined (hole)</text>
+
+</svg>

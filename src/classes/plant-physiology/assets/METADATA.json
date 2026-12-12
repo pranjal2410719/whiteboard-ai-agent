@@ -1,0 +1,26 @@
+[
+  {
+    "file": "photosynthesis_overview.svg",
+    "topic": "Photosynthesis",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Photosynthesis_en.svg",
+    "license": "CC BY-SA 4.0",
+    "description": "Overview diagram of photosynthesis showing light-dependent reactions, Calvin cycle, water splitting, CO2 fixation, and glucose/O2 output.",
+    "lesson_moment": "Light Reaction & Calvin Cycle Overview"
+  },
+  {
+    "file": "mitochondrion_respiration.svg",
+    "topic": "Respiration in plants",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondrion_structure.svg",
+    "license": "CC BY-SA 3.0",
+    "description": "Labeled mitochondrion structure showing outer membrane, inner membrane, cristae, intermembrane space, and matrix where Krebs cycle and ETC occur.",
+    "lesson_moment": "Aerobic Respiration & Mitochondrial Structure"
+  },
+  {
+    "file": "xylem_phloem_transport.svg",
+    "topic": "Transport in plants",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Xylem_and_phloem_diagram.svg",
+    "license": "CC BY-SA 4.0",
+    "description": "Diagram comparing unidirectional water/mineral transport in xylem with bidirectional sugar translocation in phloem.",
+    "lesson_moment": "Xylem Transpiration Pull vs Phloem Translocation"
+  }
+]

@@ -92,7 +92,7 @@ function seedMemorySessions(owner: string): MemorySession[] {
 }
 
 const OBSOLETE_KEYS = new Set([
-  "cell", "animal-cell", "heart-diagram", "circuit-diagram", "pythagoras", "fractions",
+  "cell", "animal-cell", "heart-diagram", "circuit-diagram", "pythagoras", "pythagorean-theorem", "fractions",
   "inclined-diagram", "water-diagram", "water-cycle", "dc-circuit", "heart", "human-heart",
   "dimensional-analysis", "motion-straight-line", "projectile-motion", "inclined-plane-forces",
   "newtons-laws-circular-motion", "work-energy-theorem", "torque-moment-of-inertia",
@@ -106,7 +106,7 @@ function isObsoleteSessionData(data: any): boolean {
   const lk = (data?.lessonKey || "").toLowerCase();
   const sid = (data?.classroomContext?.subjectId || data?.subject || "").toLowerCase();
   const title = (data?.title || "").toLowerCase();
-  if (OBSOLETE_KEYS.has(lk) || sid === "physics" || sid === "chemistry") return true;
+  if (OBSOLETE_KEYS.has(lk)) return true;
   return (
     title.includes("animal") ||
     title.includes("heart") ||

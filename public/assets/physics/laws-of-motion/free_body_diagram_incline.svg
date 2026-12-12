@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff" rx="12"/>
+  <rect x="12" y="12" width="776" height="476" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+
+  <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Free-Body Diagram: Block on an Inclined Plane</text>
+  <!-- Incline -->
+  <polygon points="140,400 640,400 640,180" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <path d="M 220,400 A 80,80 0 0,0 212,368" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="235" y="388" font-size="18" font-weight="600" fill="#334155">θ</text>
+  <!-- Block -->
+  <g transform="translate(410,275) rotate(-23.75)">
+    <rect x="-45" y="-30" width="90" height="60" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3" rx="4"/>
+    <circle cx="0" cy="0" r="4" fill="#0f172a"/>
+    <!-- Normal Force N -->
+    <line x1="0" y1="-30" x2="0" y2="-130" stroke="#16a34a" stroke-width="4" marker-end="url(#arrow-green)"/>
+    <text x="14" y="-115" font-size="18" font-weight="700" fill="#16a34a">N</text>
+    <!-- Friction f -->
+    <line x1="45" y1="0" x2="135" y2="0" stroke="#ea580c" stroke-width="4" marker-end="url(#arrow-orange)"/>
+    <text x="115" y="-12" font-size="18" font-weight="700" fill="#ea580c">f</text>
+    <!-- mg cos(theta) -->
+    <line x1="0" y1="0" x2="0" y2="110" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-dark)"/>
+    <text x="10" y="100" font-size="15" font-weight="600" fill="#475569">mg cosθ</text>
+    <!-- mg sin(theta) -->
+    <line x1="0" y1="0" x2="-90" y2="0" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-dark)"/>
+    <text x="-115" y="-10" font-size="15" font-weight="600" fill="#475569">mg sinθ</text>
+  </g>
+  <!-- Weight mg straight down -->
+  <line x1="410" y1="275" x2="410" y2="415" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <text x="422" y="405" font-size="18" font-weight="700" fill="#dc2626">W = mg</text>
+  <!-- Legend -->
+  <rect x="40" y="85" width="235" height="115" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="55" y="110" font-size="15" font-weight="700" fill="#0f172a">External Forces on Block:</text>
+  <text x="55" y="135" font-size="14" fill="#16a34a">• N: Normal force (⊥ to surface)</text>
+  <text x="55" y="158" font-size="14" fill="#dc2626">• mg: Weight (vertically down)</text>
+  <text x="55" y="181" font-size="14" fill="#ea580c">• f: Friction (opposes motion)</text>
+
+</svg>

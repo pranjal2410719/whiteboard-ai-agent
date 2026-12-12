@@ -185,9 +185,6 @@ type Props = {
   onClass?: () => void; classDisabled?: boolean; classComplete?: boolean;
   tutorSpeaking?: boolean; tutorPaused?: boolean; tutorMuted?: boolean;
   speaking?: boolean;
-  onSendQuery?: (query: string) => void;
-  onDoubtPoint?: (point: Point) => void;
-  onWhiteboardStroke?: (stroke: any) => void;
   language?: SupportedLanguage;
   pendingQuestion?: string;
   latestReply?: string;
@@ -216,11 +213,10 @@ function WhiteboardView({
   playbackPlaying = false, readPlayback, playbackSceneStart = 0, playbackSceneSeconds = 40,
   playbackCues, playbackMarkPosition, playbackRevision = 0,
   onClass, classDisabled, classComplete, tutorSpeaking = false, tutorPaused = false, tutorMuted = false,
-  speaking = false, onSendQuery, onDoubtPoint, onWhiteboardStroke, language = "en",
+  speaking = false, language = "en",
   pendingQuestion = "", latestReply = "", onOpenTranscript, onToggleVoiceReadAloud, suggestions = [],
   cameraActive = false, studentName = "You", presentationStream = null, onStopPresent,
   animationDuration = 0,
-  doubtMarks = [],
   boostMode = false,
   classLoading = false,
   classTitle,
@@ -229,7 +225,6 @@ function WhiteboardView({
   toast,
   onDismissToast,
 }: Props) {
-  const [inClassQuery, setInClassQuery] = useState("");
   const isCatalogDemo = Boolean(session.data.lessonKey && isCatalogKey(session.data.lessonKey) && !session.data.classroomContext);
   const staticClassPage = useMemo(() => {
     return (isCatalogDemo && session.data.lessonKey) ? getStaticClassPage(session.data.lessonKey, language) : null;
@@ -717,7 +712,6 @@ function WhiteboardView({
   // Clear geometry cache and reset positions when the active page or responsive layout changes.
   useLayoutEffect(() => {
     cacheRef.current = [];
-    clipRectsRef.current = [];
     activeDomIndexRef.current = -1;
     lastMeasuredPosRef.current = 0;
     lastMarkerPointRef.current = cursor;
@@ -725,7 +719,7 @@ function WhiteboardView({
     const initCount = shouldDrawProgressive ? Math.ceil(playbackMarkPosition ?? 0) : page.marks.length;
     timedLimitRef.current = initCount;
     setTimedState({ pageId: page.id, count: initCount });
-  }, [page.id, shouldStack, overridePage, playbackPlaying, locked, isAlreadyVisited]);
+  }, [page.id, shouldStack]);
 
   // Re-measure text marks once web fonts finish loading so clip rects & marker tips match Caveat glyphs.
   useEffect(() => {
@@ -798,9 +792,7 @@ function WhiteboardView({
       setReplaying(false); setReplayLimit(null);
       return;
     }
-    const currentDoubtMarks = (doubtMarks && doubtMarks.length > 0) ? doubtMarks : (overridePage?.doubtMarks || []);
-    const isDoubtTurn = Boolean(overridePage && !playbackPlaying && currentDoubtMarks.length > 0);
-    const marksList = isDoubtTurn ? currentDoubtMarks : page.marks;
+    const marksList = page.marks;
 
     const token = `${animation}:${replay}:${marksList.length}`;
     if (previousAnimation.current === token) { setReplaying(false); setReplayLimit(null); return; }
@@ -812,11 +804,11 @@ function WhiteboardView({
     // If this is a replay click or doubt turn, start from mark 0.
     // If it's a live tutor turn, animate starting from the newly added marks!
     const prevCount = lastMarksCountRef.current;
-    const startIndex = isReplayClick || isDoubtTurn ? 0 : Math.min(marksList.length, Math.max(0, prevCount));
+    const startIndex = isReplayClick ? 0 : Math.min(marksList.length, Math.max(0, prevCount));
     lastMarksCountRef.current = marksList.length;
 
     // If no new marks were added and not a replay, keep everything visible and finish
-    if (!isReplayClick && !isDoubtTurn && startIndex >= marksList.length) {
+    if (!isReplayClick && startIndex >= marksList.length) {
       setReplaying(false);
       setReplayLimit(null);
       return;
@@ -872,7 +864,7 @@ function WhiteboardView({
     };
     frame.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame.current);
-  }, [animation, replay, animationDuration, page.id, page.marks, page.cursor, overridePage, playbackPlaying, doubtMarks, reduceMotion, shouldStack, applyMarkProgress, measureMark, placeMarker, tipForCachedMark]);
+  }, [animation, replay, animationDuration, page.id, page.marks, page.cursor, overridePage, playbackPlaying, reduceMotion, shouldStack, applyMarkProgress, measureMark, placeMarker, tipForCachedMark]);
 
   // Path B: Prerecorded / Timed Class 60fps+ rAF loop locked to readPlayback().
   useEffect(() => {
@@ -968,12 +960,25 @@ function WhiteboardView({
           return { x: markX(m), y: m.y || 100 };
         };
 
-        // Animate Pen 1 sequentially
+        // Animate Pen 1 sequentially with subtle organic hand motion
+        const handWobble = (t: number, seed: number) => ({
+          dx: Math.sin(t * 16 + seed * 2.1) * 1.3,
+          dy: Math.cos(t * 12 + seed * 1.7) * 1.0,
+        });
         if (p1Marks.length > 0) {
           const M1 = p1Marks.length;
           if (cueProgress >= 1) {
             for (const idx of p1Marks) applyMarkProgress(idx, 1);
-            p1Tip = getEndpoint(p1Marks[M1 - 1], 1);
+            const lastIdx = p1Marks[M1 - 1];
+            const p0 = getEndpoint(lastIdx, 0);
+            const p1 = getEndpoint(lastIdx, 1);
+            // Gentle reading/highlighting sweep while tutor finishes speaking the cue
+            const sweep = 0.5 + 0.5 * Math.sin(elapsedInScene * 2.6);
+            const w = handWobble(elapsedInScene, lastIdx);
+            p1Tip = {
+              x: p0.x + (p1.x - p0.x) * sweep + w.dx,
+              y: p0.y + (p1.y - p0.y) * sweep + w.dy,
+            };
           } else {
             const k = Math.min(M1 - 1, Math.floor(cueProgress * M1));
             for (let i = 0; i < k; i++) applyMarkProgress(p1Marks[i], 1);
@@ -987,11 +992,13 @@ function WhiteboardView({
             }
 
             const u = cueProgress * M1 - k;
+            const w = handWobble(elapsedInScene, currIdx);
             if (k < M1 - 1) {
               if (u <= 0.88) {
                 const amt = u / 0.88;
                 applyMarkProgress(currIdx, amt);
-                p1Tip = tipForCachedMark(currIdx, amt) || getEndpoint(currIdx, amt >= 0.5 ? 1 : 0);
+                const baseTip = tipForCachedMark(currIdx, amt) || getEndpoint(currIdx, amt >= 0.5 ? 1 : 0);
+                p1Tip = { x: baseTip.x + w.dx, y: baseTip.y + w.dy };
               } else {
                 applyMarkProgress(currIdx, 1);
                 const pEnd = getEndpoint(currIdx, 1);
@@ -999,13 +1006,14 @@ function WhiteboardView({
                 const tg = (u - 0.88) / 0.12;
                 const ease = tg * tg * (3 - 2 * tg);
                 p1Tip = {
-                  x: pEnd.x + (pNext.x - pEnd.x) * ease,
-                  y: pEnd.y + (pNext.y - pEnd.y) * ease,
+                  x: pEnd.x + (pNext.x - pEnd.x) * ease + w.dx * 0.6,
+                  y: pEnd.y + (pNext.y - pEnd.y) * ease + w.dy * 0.6,
                 };
               }
             } else {
               applyMarkProgress(currIdx, u);
-              p1Tip = tipForCachedMark(currIdx, u) || getEndpoint(currIdx, u >= 0.5 ? 1 : 0);
+              const baseTip = tipForCachedMark(currIdx, u) || getEndpoint(currIdx, u >= 0.5 ? 1 : 0);
+              p1Tip = { x: baseTip.x + w.dx, y: baseTip.y + w.dy };
             }
           }
         }
@@ -1124,14 +1132,16 @@ function WhiteboardView({
   useLayoutEffect(() => {
     if (!overridePage) return;
     if (playbackPlaying && !reduceMotion) {
-      const pos = lastMeasuredPosRef.current;
-      if (pos > 0 && visibleCount > 0) {
-        const idx = visibleCount - 1;
-        const amt = Math.max(0, Math.min(1, pos - idx));
-        applyMarkProgress(idx, amt);
-        const tip = tipForCachedMark(idx, amt);
-        if (tip) {
-          placeMarker(tip);
+      if (!playbackCues?.length) {
+        const pos = lastMeasuredPosRef.current;
+        if (pos > 0 && visibleCount > 0) {
+          const idx = visibleCount - 1;
+          const amt = Math.max(0, Math.min(1, pos - idx));
+          applyMarkProgress(idx, amt);
+          const tip = tipForCachedMark(idx, amt);
+          if (tip) {
+            placeMarker(tip);
+          }
         }
       }
       return;
@@ -1228,8 +1238,6 @@ function WhiteboardView({
     const point = getPoint(e, false);
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
     gesture.current = { origin: point, points: [point], pan: { ...pan }, tool: "pointer" };
-    onDoubtPoint?.(point);
-    onWhiteboardStroke?.({ type: "doubt_point", point, boostMode });
   };
   const pointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
     // Freehand drawing and canvas panning are disabled in student voice-only mode.
@@ -1389,7 +1397,7 @@ function WhiteboardView({
               <g className="canvas-layer-assets" data-layer="assets">
                 {visibleMarks.map((mark, i) => mark.type === "image" ? (
                   <g key={`${page.id}-${i}`} data-tutor-mark={i} data-asset-id={mark.alt || "diagram"} transform={place(mark)}>
-                    <Mark mark={mark} pending={activeMarkPending && i === visibleCount - 1} clipId={`${clipPrefix}-${i}`}/>
+                    <Mark mark={mark} clipId={`${clipPrefix}-${i}`}/>
                   </g>
                 ) : null)}
               </g>
@@ -1398,7 +1406,7 @@ function WhiteboardView({
               <g className="canvas-layer-teacher-permanent" data-layer="teacher-permanent">
                 {visibleMarks.map((mark, i) => (mark.type !== "image" && !mark.annotation) ? (
                   <g key={`${page.id}-${i}`} data-tutor-mark={i} transform={place(mark)}>
-                    <Mark mark={mark} pending={activeMarkPending && i === visibleCount - 1} clipId={`${clipPrefix}-${i}`}/>
+                    <Mark mark={mark} clipId={`${clipPrefix}-${i}`}/>
                   </g>
                 ) : null)}
                 {spatialMarks.filter(m => !m.annotation).map((mark, i) => (
@@ -1412,7 +1420,7 @@ function WhiteboardView({
               <g className="canvas-layer-teacher-annotations" data-layer="teacher-annotations">
                 {visibleMarks.map((mark, i) => mark.annotation ? (
                   <g key={`${page.id}-${i}`} data-tutor-mark={i} data-annotation-id={mark.actionId} data-element-id={mark.elementId} transform={place(mark)}>
-                    <Mark mark={mark} pending={activeMarkPending && i === visibleCount - 1} clipId={`${clipPrefix}-${i}`}/>
+                    <Mark mark={mark} clipId={`${clipPrefix}-${i}`}/>
                   </g>
                 ) : null)}
                 {cieMarks.map((mark, i) => (
@@ -1427,25 +1435,6 @@ function WhiteboardView({
                 ))}
               </g>
             </g>
-
-            {/* Doubt Sketch Layer */}
-            {(() => {
-              const activeDoubtMarks = (page.doubtMarks && page.doubtMarks.length > 0)
-                ? page.doubtMarks
-                : ((doubtMarks && doubtMarks.length > 0) ? doubtMarks : localDoubtMarks);
-              if (!activeDoubtMarks.length) return null;
-              const isDoubtTurn = Boolean(overridePage && !playbackPlaying);
-              const doubtLimit = (replaying && isDoubtTurn && replayLimit !== null) ? replayLimit : activeDoubtMarks.length;
-              return (
-                <g className="canvas-layer-doubt" data-layer="doubt-marks" transform={`translate(${activeOffset.x}, ${activeOffset.y})`}>
-                  {activeDoubtMarks.slice(0, doubtLimit).map((mark, i) => (
-                    <g key={`doubt-${i}`} data-doubt-mark="true" data-tutor-mark={`doubt-${i}`} transform={place(mark)}>
-                      <Mark mark={mark} />
-                    </g>
-                  ))}
-                </g>
-              );
-            })()}
 
             {/* Layer 4: Student Drawings */}
             <g className="canvas-layer-student" data-layer="student" transform={`translate(${activeOffset.x}, ${activeOffset.y})`}>
@@ -1484,34 +1473,6 @@ function WhiteboardView({
         </div>
 
         <div className="canvas-bottom"><div className="page-count"><FileStack size={14}/>{!overridePage && session.data.pages.length > 1 && <button aria-label="Previous board page" disabled={session.data.pageIndex === 0} onClick={() => onPage(session.data.pageIndex - 1)}><ChevronLeft size={13}/></button>}<span>{overridePage ? <>Chapter {overrideIndex + 1} <b>/</b> {overrideTotal}</> : <>Page {session.data.pageIndex + 1} <b>/</b> {session.data.pages.length}</>}</span>{!overridePage && session.data.pages.length > 1 && <button aria-label="Next board page" disabled={session.data.pageIndex >= session.data.pages.length - 1} onClick={() => onPage(session.data.pageIndex + 1)}><ChevronRight size={13}/></button>}</div>
-
-          <div className="sr-only" role="region" aria-label="In-class tutor query">
-            <form
-              className="meet-chat-composer"
-              onSubmit={e => {
-                e.preventDefault();
-                if (inClassQuery.trim()) {
-                  onSendQuery?.(inClassQuery.trim());
-                  setInClassQuery("");
-                }
-              }}
-            >
-              <input
-                type="text"
-                aria-label="Ask your tutor a question"
-                placeholder="Ask your tutor a question…"
-                value={inClassQuery}
-                onChange={e => setInClassQuery(e.target.value)}
-                disabled={busy}
-              />
-              <button type="submit">Ask</button>
-            </form>
-            {latestReply && (
-              <div className="tutor-copy" aria-live="polite">
-                {latestReply}
-              </div>
-            )}
-          </div>
 
           <div className="zoom-control"><button title="Zoom out" aria-label="Zoom out" disabled={zoom <= .3} onClick={() => setZoom(z => Math.max(.3, Math.round((z - .1) * 10) / 10))}><Minus size={13}/></button><button className="zoom-label" title="Reset zoom and position" aria-label="Reset zoom and position" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>{Math.round(zoom * 100)}%</button><button title="Zoom in" aria-label="Zoom in" disabled={zoom >= 1.8} onClick={() => setZoom(z => Math.min(1.8, Math.round((z + .1) * 10) / 10))}><Plus size={13}/></button></div>
         </div>

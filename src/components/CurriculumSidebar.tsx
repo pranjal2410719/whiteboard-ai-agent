@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { curriculumSubjects } from "@/lib/curriculum/taxonomy";
 import type { CurriculumTopic, StudentLevel } from "@/lib/curriculum/types";
 
@@ -31,11 +32,32 @@ export function CurriculumSidebar({
     return false;
   };
 
+  const activeSubjectId = curriculumSubjects.find(s =>
+    s.chapters.some(ch => ch.topics.some(t => isTopicActive(t)))
+  )?.id ?? curriculumSubjects[0]?.id;
+
+  const [openSubjectId, setOpenSubjectId] = useState<string | null>(() => activeSubjectId ?? null);
+
+  const toggleSubject = (subjectId: string) => {
+    setOpenSubjectId(prev => (prev === subjectId ? null : subjectId));
+  };
+
   return (
     <nav className="curriculum-nav" aria-label="Class 11 Curriculum">
-      {curriculumSubjects.map(subject => (
+      {curriculumSubjects.map(subject => {
+        const isOpen = openSubjectId === subject.id;
+        return (
         <div key={subject.id} className="curriculum-group">
-          <div className="curriculum-group-title">{subject.name}</div>
+          <button
+            type="button"
+            className="curriculum-group-title curriculum-group-toggle"
+            aria-expanded={isOpen}
+            onClick={() => toggleSubject(subject.id)}
+          >
+            <span>{subject.name}</span>
+            {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          </button>
+          {isOpen && (
           <div className="curriculum-topic-list">
             {subject.chapters.flatMap(chapter =>
               chapter.topics.map(topic => {
@@ -64,8 +86,10 @@ export function CurriculumSidebar({
               })
             )}
           </div>
+          )}
         </div>
-      ))}
+        );
+      })}
     </nav>
   );
 }

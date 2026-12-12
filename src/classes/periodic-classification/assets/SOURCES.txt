@@ -1,0 +1,19 @@
+# Sources for Classification of Elements and Periodicity Assets
+
+1. modern-periodic-table-blocks.svg
+   - Topic: Modern periodic table
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Block-level diagram of the Modern Periodic Table showing s, p, d, and f blocks, 18 groups, and 7 periods.
+
+2. atomic-ionic-radii-trends.svg
+   - Topic: Atomic and ionic radii
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Periodic trends in atomic radius (across period vs down group) and size comparison of cations and anions vs parent atoms.
+
+3. periodic-trends-properties.svg
+   - Topic: Periodic trends in properties
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Period 2 ionization enthalpy plot highlighting Be > B and N > O exceptions, plus electron gain enthalpy and electronegativity summary.

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="500" fill="#ffffff" rx="8"/>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Set Operations &amp; Venn Diagrams</text>
+  
+  <!-- 4 panels -->
+  <!-- Panel 1: Union -->
+  <rect x="40" y="60" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="210" y="85" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Union: A ∪ B</text>
+  <circle cx="175" cy="160" r="55" fill="#93c5fd" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="245" cy="160" r="55" fill="#93c5fd" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="145" y="165" font-size="15" font-weight="700" fill="#1e3a8a">A</text>
+  <text x="265" y="165" font-size="15" font-weight="700" fill="#1e3a8a">B</text>
+  <text x="210" y="238" text-anchor="middle" font-size="13" fill="#475569">Elements in A or B (or both)</text>
+
+  <!-- Panel 2: Intersection -->
+  <rect x="420" y="60" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="590" y="85" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Intersection: A ∩ B</text>
+  <defs>
+    <clipPath id="clipA"><circle cx="555" cy="160" r="55"/></clipPath>
+  </defs>
+  <circle cx="555" cy="160" r="55" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="625" cy="160" r="55" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="625" cy="160" r="55" fill="#3b82f6" fill-opacity="0.65" clip-path="url(#clipA)"/>
+  <circle cx="555" cy="160" r="55" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="625" cy="160" r="55" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="525" y="165" font-size="15" font-weight="700" fill="#1e3a8a">A</text>
+  <text x="645" y="165" font-size="15" font-weight="700" fill="#1e3a8a">B</text>
+  <text x="590" y="238" text-anchor="middle" font-size="13" fill="#475569">Elements in both A and B</text>
+
+  <!-- Panel 3: Difference A - B -->
+  <rect x="40" y="275" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="210" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Difference: A − B</text>
+  <circle cx="175" cy="375" r="55" fill="#86efac" fill-opacity="0.8" stroke="#15803d" stroke-width="2"/>
+  <circle cx="245" cy="375" r="55" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <circle cx="175" cy="375" r="55" fill="none" stroke="#15803d" stroke-width="2"/>
+  <text x="145" y="380" font-size="15" font-weight="700" fill="#14532d">A</text>
+  <text x="265" y="380" font-size="15" font-weight="700" fill="#14532d">B</text>
+  <text x="210" y="453" text-anchor="middle" font-size="13" fill="#475569">Elements in A but not in B</text>
+
+  <!-- Panel 4: Complement A' -->
+  <rect x="420" y="275" width="340" height="190" rx="8" fill="#fde68a" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5"/>
+  <text x="590" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Complement: A' = U − A</text>
+  <text x="440" y="325" font-size="14" font-weight="700" fill="#92400e">U</text>
+  <circle cx="590" cy="375" r="55" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="590" y="380" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">A</text>
+  <text x="590" y="453" text-anchor="middle" font-size="13" fill="#475569">Elements in U outside A</text>
+
+</svg>

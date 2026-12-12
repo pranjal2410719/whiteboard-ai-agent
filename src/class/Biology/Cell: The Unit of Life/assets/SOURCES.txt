@@ -1,0 +1,20 @@
+# Sources for Cell: The Unit of Life
+
+- fluid_mosaic_model.svg (Cell membrane and transport)
+  Source: https://upload.wikimedia.org/wikipedia/commons/b/b1/Fluid_Mosaic.svg
+  License: CC BY 2.5
+  Description: Fluid Mosaic Model of the plasma membrane showing the phospholipid bilayer, integral and peripheral proteins, cholesterol, and glycoproteins.
+  Lesson Moment: Fluid Mosaic Model (Singer & Nicolson)
+
+- eukaryotic_cell_organelles.svg (Cell organelles and their functions)
+  Source: https://upload.wikimedia.org/wikipedia/commons/4/48/Animal_cell_structure_en.svg
+  License: Public domain
+  Description: Labeled eukaryotic cell diagram illustrating the nucleus, endoplasmic reticulum, Golgi apparatus, mitochondria, lysosomes, and ribosomes.
+  Lesson Moment: Endomembrane System & Organelle Functions
+
+- prokaryotic_cell.svg (Prokaryotic and eukaryotic cells)
+  Source: https://upload.wikimedia.org/wikipedia/commons/5/5a/Average_prokaryote_cell-_en.svg
+  License: Public domain
+  Description: Labeled prokaryotic cell diagram showing nucleoid, 70S ribosomes, plasma membrane, cell wall, capsule, pili, and flagellum.
+  Lesson Moment: Prokaryotic Cell Structure & Comparison
+

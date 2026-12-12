@@ -1,0 +1,81 @@
+{
+  "title": "Units and Measurements",
+  "summary": "Explore Units and Measurements in Physics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Dimensions and dimensional analysis, Measurement errors and significant figures, and Physical quantities and units.",
+  "chapters": [
+    {
+      "title": "Dimensions and dimensional analysis",
+      "cues": [
+        {
+          "seconds": 14.88,
+          "text": "Welcome to Physics! Today we explore Units and Measurements. Dimensions and dimensional analysis Subject: Physics Chapter: Units and Measurements Core Concept: Dimensions express how a physical quanti."
+        },
+        {
+          "seconds": 10.47,
+          "text": "y depends on the fundamental base quantities $[M]$, $[L]$, and $[T]$. Dimensional analysis checks equation consistency and derives relationships."
+        }
+      ]
+    },
+    {
+      "title": "Measurement errors and significant figures",
+      "cues": [
+        {
+          "seconds": 9.37,
+          "text": "Measurement errors and significant figures Subject: Physics Chapter: Units and Measurements Core Concept: Every measurement has uncertainty."
+        },
+        {
+          "seconds": 10.47,
+          "text": "communicate precision, and error propagation rules tell us how uncertainties combine in calculations. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Physical quantities and units",
+      "cues": [
+        {
+          "seconds": 12.12,
+          "text": "Physical quantities and units Subject: Physics Chapter: Units and Measurements Core Concept: Physical quantities are properties that can be measured and expres."
+        },
+        {
+          "seconds": 15.43,
+          "text": "ed as a numerical value times a unit. The SI system defines 7 base units from which all derived units are built. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 9.92,
+          "text": "To summarize Units and Measurements: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 9.91,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Dimensions and dimensional analysis",
+      "text": "Dimensions and dimensional analysis Subject: Physics Chapter: Units and Measurements Core Concept: Dimensions express how a physical quanti.",
+      "equation": "Units and Measurements"
+    },
+    {
+      "title": "Measurement errors and significant figures",
+      "text": "Measurement errors and significant figures Subject: Physics Chapter: Units and Measurements Core Concept: Every measurement has uncertainty.",
+      "equation": "Measurement errors and significant figures"
+    },
+    {
+      "title": "Physical quantities and units",
+      "text": "Physical quantities and units Subject: Physics Chapter: Units and Measurements Core Concept: Physical quantities are properties that can be.",
+      "equation": "Physical quantities and units"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Units and Measurements problems.",
+  "practice": {
+    "question": "Explain the core relationship between Dimensions and dimensional analysis and Measurement errors and significant figures in Units and Measurements.",
+    "answer": "Dimensions and dimensional analysis establishes the foundational rules, while Measurement errors and significant figures applies them to concrete structures and problem-solving."
+  }
+}

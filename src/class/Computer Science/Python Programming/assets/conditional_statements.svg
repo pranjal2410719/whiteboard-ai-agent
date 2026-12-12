@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430">
+  <rect width="800" height="430" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Conditional Statements (if / elif / else)</text>
+
+  <!-- if condition -->
+  <polygon points="220,75 340,120 220,165 100,120" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="220" y="125" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="middle">if cond1:</text>
+
+  <!-- True branch 1 -->
+  <line x1="340" y1="120" x2="450" y2="120" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="395" y="110" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">True</text>
+  <rect x="450" y="92" width="220" height="55" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/>
+  <text x="560" y="125" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#14532d" text-anchor="middle">Run block 1</text>
+
+  <!-- False branch 1 -->
+  <line x1="220" y1="165" x2="220" y2="205" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="248" y="190" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">False</text>
+
+  <!-- elif condition -->
+  <polygon points="220,205 340,250 220,295 100,250" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="220" y="255" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#78350f" text-anchor="middle">elif cond2:</text>
+
+  <!-- True branch 2 -->
+  <line x1="340" y1="250" x2="450" y2="250" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="395" y="240" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">True</text>
+  <rect x="450" y="222" width="220" height="55" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/>
+  <text x="560" y="255" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#14532d" text-anchor="middle">Run block 2</text>
+
+  <!-- False branch 2 -> else -->
+  <line x1="220" y1="295" x2="220" y2="335" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="248" y="320" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">False</text>
+
+  <rect x="110" y="335" width="220" height="55" fill="#fae8ff" stroke="#a21caf" stroke-width="2" rx="8"/>
+  <text x="220" y="368" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#701a75" text-anchor="middle">else: fallback</text>
+
+  <!-- Indentation note -->
+  <rect x="410" y="325" width="330" height="70" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" rx="8"/>
+  <text x="575" y="353" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Python Indentation Rule</text>
+  <text x="575" y="378" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Use 4 spaces consistently for every block</text>
+</svg>

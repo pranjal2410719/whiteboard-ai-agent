@@ -1,0 +1,81 @@
+{
+  "title": "Some Basic Concepts of Chemistry",
+  "summary": "Explore Some Basic Concepts of Chemistry in Chemistry through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Laws of chemical combination, Stoichiometry and limiting reagent, and The mole concept.",
+  "chapters": [
+    {
+      "title": "Laws of chemical combination",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Welcome to Chemistry! Today we explore Some Basic Concepts of Chemistry. Laws of chemical combination Subject: Chemistry Chapter: Some Basic Concepts of Chemistry Core Concept: Chemical reactions obey fundamental."
+        },
+        {
+          "seconds": 10,
+          "text": "mass and ratio laws: Conservation of Mass, Definite Proportions, Multiple Proportions, and Gay-Lussac's Law of Gaseous Volumes. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Stoichiometry and limiting reagent",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Stoichiometry and limiting reagent Subject: Chemistry Chapter: Some Basic Concepts of Chemistry Core Concept: Balanced chemical equations give mole ratios of r."
+        },
+        {
+          "seconds": 10,
+          "text": "actants and products. The limiting reagent is the reactant consumed completely first, which caps the maximum product formed. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "The mole concept",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "The mole concept Subject: Chemistry Chapter: Some Basic Concepts of Chemistry Core Concept: One mole is $NA = 6.022 \\times 10^{23}$ particles."
+        },
+        {
+          "seconds": 10,
+          "text": "pic atoms/molecules to macroscopic mass ($n = \\frac{m}{M}$) and gas volume at STP ($22.4\\text{ L/mol}$). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "To summarize Some Basic Concepts of Chemistry: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Laws of chemical combination",
+      "text": "Laws of chemical combination Subject: Chemistry Chapter: Some Basic Concepts of Chemistry Core Concept: Chemical reactions obey fundamental.",
+      "equation": "Some Basic Concepts of Chemistry"
+    },
+    {
+      "title": "Stoichiometry and limiting reagent",
+      "text": "Stoichiometry and limiting reagent Subject: Chemistry Chapter: Some Basic Concepts of Chemistry Core Concept: Balanced chemical equations g.",
+      "equation": "Stoichiometry and limiting reagent"
+    },
+    {
+      "title": "The mole concept",
+      "text": "The mole concept Subject: Chemistry Chapter: Some Basic Concepts of Chemistry Core Concept: One mole is $NA = 6.022 \\times 10^{23}$ particl.",
+      "equation": "The mole concept"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Some Basic Concepts of Chemistry problems.",
+  "practice": {
+    "question": "Explain the core relationship between Laws of chemical combination and Stoichiometry and limiting reagent in Some Basic Concepts of Chemistry.",
+    "answer": "Laws of chemical combination establishes the foundational rules, while Stoichiometry and limiting reagent applies them to concrete structures and problem-solving."
+  }
+}

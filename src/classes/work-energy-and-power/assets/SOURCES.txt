@@ -1,0 +1,4 @@
+# Sources for Work, Energy and Power assets
+- conservation_of_energy_rollercoaster.svg | Topic: Conservation of energy and power | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)
+- kinetic_and_potential_energy.svg | Topic: Kinetic and potential energy | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)
+- work_done_by_force.svg | Topic: Work done by a force | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)

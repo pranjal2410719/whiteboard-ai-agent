@@ -1,0 +1,81 @@
+{
+  "title": "Computer Systems",
+  "summary": "Explore Computer Systems in Computer Science through structured concepts, visual diagrams, and worked examples.",
+  "focus": "CPU, memory, and storage, Hardware and software, and Number systems and data representation.",
+  "chapters": [
+    {
+      "title": "CPU, memory, and storage",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Welcome to Computer Science! Today we explore Computer Systems. CPU, memory, and storage Subject: Computer Science Chapter: Computer Systems Core Concept: The CPU (ALU + CU + Registers) executes instruct."
+        },
+        {
+          "seconds": 10,
+          "text": "ons via Fetch-Decode-Execute. Primary memory (RAM/ROM) is fast and volatile/non-volatile, while secondary storage (SSD/HDD) holds data persistently."
+        }
+      ]
+    },
+    {
+      "title": "Hardware and software",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Hardware and software Subject: Computer Science Chapter: Computer Systems Core Concept: Hardware comprises the physical components of a computer (CPU, RAM, I/O."
+        },
+        {
+          "seconds": 10,
+          "text": "devices), while software is the set of instructions (system software & application software) that tells hardware what to do. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Number systems and data representation",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Number systems and data representation Subject: Computer Science Chapter: Computer Systems Core Concept: Computers represent all data in binary (base 2)."
+        },
+        {
+          "seconds": 10,
+          "text": "s convert between Decimal (base 10), Binary (base 2), Octal (base 8), and Hexadecimal (base 16), while text uses ASCII/Unicode. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "To summarize Computer Systems: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "CPU, memory, and storage",
+      "text": "CPU, memory, and storage Subject: Computer Science Chapter: Computer Systems Core Concept: The CPU (ALU + CU + Registers) executes instruct.",
+      "equation": "Computer Systems"
+    },
+    {
+      "title": "Hardware and software",
+      "text": "Hardware and software Subject: Computer Science Chapter: Computer Systems Core Concept: Hardware comprises the physical components of a com.",
+      "equation": "Hardware and software"
+    },
+    {
+      "title": "Number systems and data representation",
+      "text": "Number systems and data representation Subject: Computer Science Chapter: Computer Systems Core Concept: Computers represent all data in bi.",
+      "equation": "Number systems and data representation"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Computer Systems problems.",
+  "practice": {
+    "question": "Explain the core relationship between CPU, memory, and storage and Hardware and software in Computer Systems.",
+    "answer": "CPU, memory, and storage establishes the foundational rules, while Hardware and software applies them to concrete structures and problem-solving."
+  }
+}

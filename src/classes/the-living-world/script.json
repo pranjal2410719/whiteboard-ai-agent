@@ -1,0 +1,76 @@
+{
+  "title": "The Living World",
+  "summary": "Discover the defining characteristics of living organisms, biodiversity, binomial nomenclature, and the taxonomic hierarchy.",
+  "focus": "Characteristics of life, biodiversity & taxonomy, binomial nomenclature (ICBN/ICZN), and taxonomic hierarchy.",
+  "chapters": [
+    {
+      "title": "Characteristics of Living Organisms",
+      "cues": [
+        {
+          "seconds": 9.65,
+          "text": "Welcome to The Living World! What separates living organisms from non-living matter? Metabolism, cellular organization, and consciousness."
+        },
+        {
+          "seconds": 9.65,
+          "text": "While growth and reproduction occur in most organisms, metabolism and cellular organization are defining features without exception."
+        }
+      ]
+    },
+    {
+      "title": "Biodiversity & Taxonomy",
+      "cues": [
+        {
+          "seconds": 10.78,
+          "text": "Earth hosts roughly 1.7 to 1.8 million known species. Taxonomy is the science of characterization, identification, classification, and nomenclature."
+        },
+        {
+          "seconds": 8.51,
+          "text": "Systematics goes a step further by studying the evolutionary relationships among organisms alongside their classification."
+        }
+      ]
+    },
+    {
+      "title": "Binomial Nomenclature",
+      "cues": [
+        {
+          "seconds": 9.65,
+          "text": "Carolus Linnaeus introduced binomial nomenclature, giving every species a universal two-part Latin name: Genus followed by species."
+        },
+        {
+          "seconds": 11.35,
+          "text": "For example, Mangifera indica for mango—the genus starts with a capital letter, the species is lowercase, and both are italicized."
+        }
+      ]
+    },
+    {
+      "title": "Taxonomic Hierarchy",
+      "cues": [
+        {
+          "seconds": 11.35,
+          "text": "Classification follows a seven-rank hierarchy from broadest to most specific: Kingdom, Phylum or Division, Class, Order, Family, Genus, and Species."
+        },
+        {
+          "seconds": 8.51,
+          "text": "As you move down from Kingdom to Species, the number of shared common characteristics increases."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Defining Features of Life",
+      "text": "Metabolism, cellular organization, and consciousness are defining features of all living organisms without exception.",
+      "equation": "Taxonomy = Characterization + Identification + Classification + Nomenclature"
+    },
+    {
+      "title": "Taxonomic Hierarchy (7 Ranks)",
+      "text": "Kingdom -> Phylum/Division -> Class -> Order -> Family -> Genus -> Species. Binomial name: Genus species (e.g., Homo sapiens).",
+      "equation": "K -> P -> C -> O -> F -> G -> S"
+    }
+  ],
+  "mistake": "Do not treat growth or reproduction alone as defining features of life—non-living crystals grow, and sterile organisms like mules do not reproduce.",
+  "practice": {
+    "question": "Which scientist introduced the two-part Binomial Nomenclature system?",
+    "answer": "carolus linnaeus"
+  }
+}

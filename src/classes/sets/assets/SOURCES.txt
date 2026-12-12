@@ -1,0 +1,4 @@
+# Sources for Sets assets
+- set-notation-representation.svg | topic: Set notation and representation | source: local-svg-generated | license: CC0-1.0 | Roster vs Set-Builder form and element membership
+- set-operations-venn-diagrams.svg | topic: Set operations and Venn diagrams | source: local-svg-generated | license: CC0-1.0 | 4-panel Venn diagram for Union, Intersection, Difference, Complement
+- subsets-and-power-sets.svg | topic: Subsets and power sets | source: local-svg-generated | license: CC0-1.0 | Nested Venn diagram for A ⊆ B and Power Set lattice for 2^n subsets

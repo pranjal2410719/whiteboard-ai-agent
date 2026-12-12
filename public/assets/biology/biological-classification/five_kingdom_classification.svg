@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Arial, sans-serif">
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f172a">Whittaker&apos;s Five-Kingdom Classification (1969)</text>
+  <text x="480" y="66" text-anchor="middle" font-size="14" fill="#475569">Based on Cell Structure, Body Organization, Mode of Nutrition &amp; Phylogenetic Relationships</text>
+
+  <!-- Root -->
+  <rect x="380" y="88" width="200" height="44" rx="8" fill="#1e293b"/>
+  <text x="480" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Living Organisms</text>
+
+  <!-- Branches -->
+  <line x1="480" y1="132" x2="480" y2="160" stroke="#64748b" stroke-width="2"/>
+  <line x1="100" y1="160" x2="860" y2="160" stroke="#64748b" stroke-width="2"/>
+  <line x1="100" y1="160" x2="100" y2="190" stroke="#64748b" stroke-width="2"/>
+  <line x1="290" y1="160" x2="290" y2="190" stroke="#64748b" stroke-width="2"/>
+  <line x1="480" y1="160" x2="480" y2="190" stroke="#64748b" stroke-width="2"/>
+  <line x1="670" y1="160" x2="670" y2="190" stroke="#64748b" stroke-width="2"/>
+  <line x1="860" y1="160" x2="860" y2="190" stroke="#64748b" stroke-width="2"/>
+
+  <!-- Monera -->
+  <rect x="20" y="190" width="160" height="310" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="100" y="220" text-anchor="middle" font-size="17" font-weight="bold" fill="#991b1b">1. Monera</text>
+  <text x="100" y="255" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">Cell Type:</text>
+  <text x="100" y="273" text-anchor="middle" font-size="12" fill="#1e293b">Prokaryotic</text>
+  <text x="100" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">Organization:</text>
+  <text x="100" y="323" text-anchor="middle" font-size="12" fill="#1e293b">Unicellular</text>
+  <text x="100" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">Cell Wall:</text>
+  <text x="100" y="373" text-anchor="middle" font-size="12" fill="#1e293b">Non-cellulosic</text>
+  <text x="100" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">Nutrition:</text>
+  <text x="100" y="423" text-anchor="middle" font-size="12" fill="#1e293b">Autotrophic /</text>
+  <text x="100" y="439" text-anchor="middle" font-size="12" fill="#1e293b">Heterotrophic</text>
+  <text x="100" y="475" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Ex: Bacteria</text>
+
+  <!-- Protista -->
+  <rect x="210" y="190" width="160" height="310" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="290" y="220" text-anchor="middle" font-size="17" font-weight="bold" fill="#92400e">2. Protista</text>
+  <text x="290" y="255" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Cell Type:</text>
+  <text x="290" y="273" text-anchor="middle" font-size="12" fill="#1e293b">Eukaryotic</text>
+  <text x="290" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Organization:</text>
+  <text x="290" y="323" text-anchor="middle" font-size="12" fill="#1e293b">Unicellular</text>
+  <text x="290" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Cell Wall:</text>
+  <text x="290" y="373" text-anchor="middle" font-size="12" fill="#1e293b">Present in some</text>
+  <text x="290" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Nutrition:</text>
+  <text x="290" y="423" text-anchor="middle" font-size="12" fill="#1e293b">Autotrophic /</text>
+  <text x="290" y="439" text-anchor="middle" font-size="12" fill="#1e293b">Heterotrophic</text>
+  <text x="290" y="475" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Ex: Amoeba, Diatoms</text>
+
+  <!-- Fungi -->
+  <rect x="400" y="190" width="160" height="310" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="480" y="220" text-anchor="middle" font-size="17" font-weight="bold" fill="#5b21b6">3. Fungi</text>
+  <text x="480" y="255" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">Cell Type:</text>
+  <text x="480" y="273" text-anchor="middle" font-size="12" fill="#1e293b">Eukaryotic</text>
+  <text x="480" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">Organization:</text>
+  <text x="480" y="323" text-anchor="middle" font-size="12" fill="#1e293b">Multicellular / Loose</text>
+  <text x="480" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">Cell Wall:</text>
+  <text x="480" y="373" text-anchor="middle" font-size="12" fill="#1e293b">Chitin</text>
+  <text x="480" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">Nutrition:</text>
+  <text x="480" y="423" text-anchor="middle" font-size="12" fill="#1e293b">Heterotrophic</text>
+  <text x="480" y="439" text-anchor="middle" font-size="12" fill="#1e293b">(Saprophytic/Parasitic)</text>
+  <text x="480" y="475" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Ex: Yeast, Mushroom</text>
+
+  <!-- Plantae -->
+  <rect x="590" y="190" width="160" height="310" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="670" y="220" text-anchor="middle" font-size="17" font-weight="bold" fill="#166534">4. Plantae</text>
+  <text x="670" y="255" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Cell Type:</text>
+  <text x="670" y="273" text-anchor="middle" font-size="12" fill="#1e293b">Eukaryotic</text>
+  <text x="670" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Organization:</text>
+  <text x="670" y="323" text-anchor="middle" font-size="12" fill="#1e293b">Tissue / Organ</text>
+  <text x="670" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Cell Wall:</text>
+  <text x="670" y="373" text-anchor="middle" font-size="12" fill="#1e293b">Cellulose</text>
+  <text x="670" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Nutrition:</text>
+  <text x="670" y="423" text-anchor="middle" font-size="12" fill="#1e293b">Autotrophic</text>
+  <text x="670" y="439" text-anchor="middle" font-size="12" fill="#1e293b">(Photosynthetic)</text>
+  <text x="670" y="475" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Ex: Algae, Ferns, Trees</text>
+
+  <!-- Animalia -->
+  <rect x="780" y="190" width="160" height="310" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="860" y="220" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e40af">5. Animalia</text>
+  <text x="860" y="255" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Cell Type:</text>
+  <text x="860" y="273" text-anchor="middle" font-size="12" fill="#1e293b">Eukaryotic</text>
+  <text x="860" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Organization:</text>
+  <text x="860" y="323" text-anchor="middle" font-size="12" fill="#1e293b">Organ / Organ System</text>
+  <text x="860" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Cell Wall:</text>
+  <text x="860" y="373" text-anchor="middle" font-size="12" fill="#1e293b">Absent</text>
+  <text x="860" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Nutrition:</text>
+  <text x="860" y="423" text-anchor="middle" font-size="12" fill="#1e293b">Heterotrophic</text>
+  <text x="860" y="439" text-anchor="middle" font-size="12" fill="#1e293b">(Holozoic)</text>
+  <text x="860" y="475" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Ex: Insects, Humans</text>
+</svg>

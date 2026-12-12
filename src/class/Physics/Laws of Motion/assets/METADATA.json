@@ -1,0 +1,26 @@
+[
+  {
+    "file": "free_body_diagram_incline.svg",
+    "topic": "Free-body diagrams",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Free-body diagram of a block on an inclined plane showing weight (mg) resolved into mg cos(theta) and mg sin(theta), normal force (N), and friction (f).",
+    "lesson_moment": "Core Concept & Worked Example: isolating the object and resolving forces along and perpendicular to the incline."
+  },
+  {
+    "file": "friction_and_circular_motion.svg",
+    "topic": "Friction and circular motion",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Two-panel diagram: (left) static vs kinetic friction graph against applied force, (right) uniform circular motion showing centripetal force and tangential velocity.",
+    "lesson_moment": "Core Concept: comparing static/kinetic friction thresholds and centripetal force direction."
+  },
+  {
+    "file": "newtons_laws_of_motion.svg",
+    "topic": "Newton\u2019s laws of motion",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Visual summary of Newton's three laws: (1) Inertia at rest/constant velocity, (2) F_net = ma, and (3) Action-Reaction force pair.",
+    "lesson_moment": "Core Concept: contrasting all three laws of motion side by side."
+  }
+]

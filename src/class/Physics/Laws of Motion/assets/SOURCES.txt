@@ -1,0 +1,4 @@
+# Sources for Laws of Motion assets
+- free_body_diagram_incline.svg | Topic: Free-body diagrams | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)
+- friction_and_circular_motion.svg | Topic: Friction and circular motion | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)
+- newtons_laws_of_motion.svg | Topic: Newton’s laws of motion | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)

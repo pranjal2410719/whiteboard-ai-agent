@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Functions &amp; Modular Code</text>
+
+  <!-- Function Definition -->
+  <rect x="50" y="75" width="330" height="175" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" rx="10"/>
+  <text x="215" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1e40af" text-anchor="middle">Function Definition</text>
+  <text x="75" y="145" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#0f172a">def area_circle(r):</text>
+  <text x="75" y="178" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#16a34a">    return 3.14 * r * r</text>
+  <text x="215" y="225" font-family="Arial, sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">r = Parameter (placeholder)</text>
+
+  <!-- Function Call -->
+  <rect x="420" y="75" width="330" height="175" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" rx="10"/>
+  <text x="585" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#14532d" text-anchor="middle">Function Call</text>
+  <text x="445" y="145" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#0f172a">ans = area_circle(5)</text>
+  <text x="445" y="178" font-family="Courier New, monospace" font-size="16" fill="#166534">print(ans)  # 78.5</text>
+  <text x="585" y="225" font-family="Arial, sans-serif" font-size="13" fill="#14532d" text-anchor="middle">5 = Argument (actual value)</text>
+
+  <!-- Arrow -->
+  <text x="400" y="165" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#475569" text-anchor="middle">&#x2194;</text>
+
+  <!-- return vs print -->
+  <rect x="50" y="280" width="700" height="105" fill="#fef3c7" stroke="#d97706" stroke-width="2" rx="8"/>
+  <text x="400" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350f" text-anchor="middle">return vs. print()</text>
+  <text x="400" y="340" font-family="Arial, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">return: sends a value back to the caller for reuse</text>
+  <text x="400" y="366" font-family="Arial, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">print(): only displays on screen (function returns None)</text>
+</svg>

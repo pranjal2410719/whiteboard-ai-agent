@@ -1,0 +1,26 @@
+[
+  {
+    "file": "acceleration_and_motion_graphs.svg",
+    "topic": "Acceleration and motion graphs",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Velocity-time (v-t) graph for constant acceleration showing slope = acceleration (dv/dt) and shaded area under the curve = displacement (\u0394x).",
+    "lesson_moment": "Core Concept: interpreting slope and area on a velocity-time graph."
+  },
+  {
+    "file": "position_displacement_distance.svg",
+    "topic": "Position, displacement, and distance",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "1D number line comparing total path length (distance, scalar) vs. net change in position (displacement vector \u0394x = x_f - x_i).",
+    "lesson_moment": "Core Concept: distinguishing distance from displacement on a 1D axis."
+  },
+  {
+    "file": "speed_and_velocity.svg",
+    "topic": "Speed and velocity",
+    "source_url": "Generated original educational SVG (CC0 1.0 Public Domain)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "description": "Position-time (x-t) graph illustrating average velocity (secant slope \u0394x/\u0394t) vs. instantaneous velocity (tangent slope dx/dt).",
+    "lesson_moment": "Core Concept: average velocity vs. instantaneous velocity on an x-t graph."
+  }
+]

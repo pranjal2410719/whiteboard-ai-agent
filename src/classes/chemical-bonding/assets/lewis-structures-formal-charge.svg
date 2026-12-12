@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="420" fill="#f8fafc" rx="12"/>
+  <text x="400" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Lewis Structures &amp; Formal Charge</text>
+
+  <!-- Formula Banner -->
+  <rect x="40" y="58" width="720" height="66" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="400" y="86" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">Formal Charge:   FC = V − L − ½ B</text>
+  <text x="400" y="108" text-anchor="middle" font-size="12" fill="#1e40af">V = Valence e⁻ (free atom)   |   L = Lone-pair e⁻   |   B = Bonding e⁻ (2 per bond)</text>
+
+  <!-- Worked Example: Ozone (O3) -->
+  <rect x="40" y="146" width="720" height="244" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Worked Example: Ozone (O₃) Resonance Structure</text>
+
+  <!-- O_left = O_center - O_right -->
+  <text x="240" y="245" text-anchor="middle" font-size="28" font-weight="bold" fill="#0f172a">O</text>
+  <line x1="266" y1="231" x2="364" y2="231" stroke="#0f172a" stroke-width="3"/>
+  <line x1="266" y1="241" x2="364" y2="241" stroke="#0f172a" stroke-width="3"/>
+  <text x="390" y="245" text-anchor="middle" font-size="28" font-weight="bold" fill="#0f172a">O</text>
+  <line x1="416" y1="236" x2="514" y2="236" stroke="#0f172a" stroke-width="3"/>
+  <text x="540" y="245" text-anchor="middle" font-size="28" font-weight="bold" fill="#0f172a">O</text>
+
+  <!-- Lone pairs -->
+  <text x="240" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">: :</text>
+  <text x="390" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">..</text>
+  <text x="540" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">: : :</text>
+
+  <!-- Formal Charge Badges -->
+  <rect x="190" y="270" width="100" height="52" rx="6" fill="#f0fdfa" stroke="#0f766e"/>
+  <text x="240" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">FC = 0</text>
+  <text x="240" y="308" text-anchor="middle" font-size="11" fill="#334155">6 − 4 − ½(4)</text>
+
+  <rect x="340" y="270" width="100" height="52" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="390" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">FC = +1</text>
+  <text x="390" y="308" text-anchor="middle" font-size="11" fill="#334155">6 − 2 − ½(6)</text>
+
+  <rect x="490" y="270" width="100" height="52" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="540" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">FC = −1</text>
+  <text x="540" y="308" text-anchor="middle" font-size="11" fill="#334155">6 − 6 − ½(2)</text>
+
+  <text x="400" y="362" text-anchor="middle" font-size="12" fill="#475569">Best Lewis structure minimizes |FC| and places negative FC on the most electronegative atom.</text>
+</svg>

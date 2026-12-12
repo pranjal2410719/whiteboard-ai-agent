@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="500" fill="#ffffff" rx="8"/>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Standard Real Functions &amp; Their Graphs</text>
+  
+  <!-- 4 panels -->
+  <!-- 1: Identity f(x) = x -->
+  <rect x="40" y="60" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="210" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Identity: f(x) = x</text>
+  <line x1="110" y1="165" x2="310" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="210" y1="100" x2="210" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="145" y1="230" x2="275" y2="100" stroke="#2563eb" stroke-width="3"/>
+
+  <!-- 2: Modulus f(x) = |x| -->
+  <rect x="420" y="60" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="590" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Modulus: f(x) = |x|</text>
+  <line x1="490" y1="205" x2="690" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="590" y1="100" x2="590" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+  <polyline points="510,125 590,205 670,125" fill="none" stroke="#dc2626" stroke-width="3"/>
+
+  <!-- 3: Signum f(x) = sgn(x) -->
+  <rect x="40" y="275" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="210" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Signum: f(x) = sgn(x)</text>
+  <line x1="110" y1="380" x2="310" y2="380" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="210" y1="315" x2="210" y2="445" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="210" y1="340" x2="300" y2="340" stroke="#16a34a" stroke-width="3"/>
+  <circle cx="210" cy="340" r="4" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="210" cy="380" r="4" fill="#16a34a"/>
+  <line x1="120" y1="420" x2="210" y2="420" stroke="#16a34a" stroke-width="3"/>
+  <circle cx="210" cy="420" r="4" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+
+  <!-- 4: Greatest Integer f(x) = floor(x) -->
+  <rect x="420" y="275" width="340" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="590" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Greatest Integer: f(x) = ⌊x⌋</text>
+  <line x1="490" y1="380" x2="690" y2="380" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="590" y1="315" x2="590" y2="445" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="530" y1="410" x2="560" y2="410" stroke="#9333ea" stroke-width="3"/>
+  <circle cx="530" cy="410" r="3.5" fill="#9333ea"/><circle cx="560" cy="410" r="3.5" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <line x1="560" y1="395" x2="590" y2="395" stroke="#9333ea" stroke-width="3"/>
+  <circle cx="560" cy="395" r="3.5" fill="#9333ea"/><circle cx="590" cy="395" r="3.5" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <line x1="590" y1="380" x2="620" y2="380" stroke="#9333ea" stroke-width="3"/>
+  <circle cx="590" cy="380" r="3.5" fill="#9333ea"/><circle cx="620" cy="380" r="3.5" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <line x1="620" y1="365" x2="650" y2="365" stroke="#9333ea" stroke-width="3"/>
+  <circle cx="620" cy="365" r="3.5" fill="#9333ea"/><circle cx="650" cy="365" r="3.5" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <line x1="650" y1="350" x2="680" y2="350" stroke="#9333ea" stroke-width="3"/>
+  <circle cx="650" cy="350" r="3.5" fill="#9333ea"/><circle cx="680" cy="350" r="3.5" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+
+</svg>

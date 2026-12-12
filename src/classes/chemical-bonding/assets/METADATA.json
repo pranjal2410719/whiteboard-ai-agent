@@ -1,0 +1,26 @@
+[
+  {
+    "file": "ionic-vs-covalent-bonding.svg",
+    "topic": "Ionic and covalent bonding",
+    "source_url": "self-authored://qrie-class/chemistry/ionic-vs-covalent-bonding.svg",
+    "license": "CC0-1.0",
+    "description": "Comparison of electron transfer in ionic bonding (NaCl) and electron sharing in covalent bonding (Cl2).",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "lewis-structures-formal-charge.svg",
+    "topic": "Lewis structures and formal charge",
+    "source_url": "self-authored://qrie-class/chemistry/lewis-structures-formal-charge.svg",
+    "license": "CC0-1.0",
+    "description": "Formal charge formula (FC = V - L - 1/2 B) and worked example on ozone (O3).",
+    "lesson_moment": "Core Concept Breakdown & Worked Example (0:45 - 4:15)"
+  },
+  {
+    "file": "molecular-shapes-hybridisation.svg",
+    "topic": "Molecular shapes and hybridisation",
+    "source_url": "self-authored://qrie-class/chemistry/molecular-shapes-hybridisation.svg",
+    "license": "CC0-1.0",
+    "description": "VSEPR geometries and hybridisation: sp linear, sp2 trigonal planar, sp3 tetrahedral, and bent H2O.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  }
+]

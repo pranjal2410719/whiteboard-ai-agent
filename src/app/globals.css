@@ -2159,3 +2159,19 @@ body, html {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.curriculum-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.curriculum-group-toggle:hover {
+  background: #ebf0e5;
+}

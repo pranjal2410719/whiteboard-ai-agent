@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="Arial, sans-serif">
+  <rect width="880" height="460" fill="#f8fafc"/>
+  <text x="440" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Biodiversity &amp; The Four Pillars of Taxonomy</text>
+  <text x="440" y="66" text-anchor="middle" font-size="14" fill="#475569">~1.7–1.8 Million Known Species Organised Systematically</text>
+
+  <rect x="60" y="100" width="170" height="140" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="145" y="135" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e40af">1. Characterization</text>
+  <text x="145" y="165" text-anchor="middle" font-size="12" fill="#1e293b">Observing external</text>
+  <text x="145" y="183" text-anchor="middle" font-size="12" fill="#1e293b">&amp; internal features</text>
+  <text x="145" y="201" text-anchor="middle" font-size="12" fill="#1e293b">(morphology, anatomy)</text>
+
+  <rect x="260" y="100" width="170" height="140" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="345" y="135" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">2. Identification</text>
+  <text x="345" y="165" text-anchor="middle" font-size="12" fill="#1e293b">Correctly describing</text>
+  <text x="345" y="183" text-anchor="middle" font-size="12" fill="#1e293b">&amp; matching an</text>
+  <text x="345" y="201" text-anchor="middle" font-size="12" fill="#1e293b">organism to known taxa</text>
+
+  <rect x="460" y="100" width="170" height="140" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="545" y="135" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">3. Classification</text>
+  <text x="545" y="165" text-anchor="middle" font-size="12" fill="#1e293b">Grouping organisms</text>
+  <text x="545" y="183" text-anchor="middle" font-size="12" fill="#1e293b">into convenient</text>
+  <text x="545" y="201" text-anchor="middle" font-size="12" fill="#1e293b">categories (taxa)</text>
+
+  <rect x="660" y="100" width="170" height="140" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="745" y="135" text-anchor="middle" font-size="16" font-weight="bold" fill="#6b21a8">4. Nomenclature</text>
+  <text x="745" y="165" text-anchor="middle" font-size="12" fill="#1e293b">Standardized scientific</text>
+  <text x="745" y="183" text-anchor="middle" font-size="12" fill="#1e293b">naming (ICBN / ICZN)</text>
+  <text x="745" y="201" text-anchor="middle" font-size="12" fill="#1e293b">unique worldwide</text>
+
+  <rect x="140" y="285" width="600" height="120" rx="12" fill="#0f172a"/>
+  <text x="440" y="320" text-anchor="middle" font-size="17" font-weight="bold" fill="#38bdf8">Systematics = Taxonomy + Phylogeny</text>
+  <text x="440" y="350" text-anchor="middle" font-size="13" fill="#e2e8f0">Studies diversity of organisms AND their evolutionary relationships</text>
+  <text x="440" y="375" text-anchor="middle" font-size="12" fill="#94a3b8">(Term coined by Carl Linnaeus — Systema Naturae)</text>
+</svg>

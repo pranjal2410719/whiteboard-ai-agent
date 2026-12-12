@@ -1,0 +1,26 @@
+[
+  {
+    "file": "cpu_memory_storage.svg",
+    "topic": "CPU, memory, and storage",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Diagram of CPU components (CU, ALU, Registers), Fetch-Decode-Execute cycle, Memory Hierarchy (Registers/Cache, RAM, SSD/HDD), and ROM.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "hardware_software_layers.svg",
+    "topic": "Hardware and software",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Three-layer stack showing Application Software, System Software (OS, Drivers, Compilers), and Hardware (CPU, RAM, I/O, Storage).",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "number_systems_representation.svg",
+    "topic": "Number systems and data representation",
+    "source_url": "generated://local-svg",
+    "license": "CC0 1.0",
+    "description": "Comparison of Decimal (base 10), Binary (base 2), and Hexadecimal (base 16) with 25_10 = 11001_2 = 19_16 conversion and ASCII/Unicode summary.",
+    "lesson_moment": "Core Concept Breakdown & Worked Example (0:45 - 4:15)"
+  }
+]

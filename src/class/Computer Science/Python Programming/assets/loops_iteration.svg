@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Loops &amp; Iteration (for / while)</text>
+
+  <!-- for loop -->
+  <rect x="50" y="75" width="330" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" rx="10"/>
+  <text x="215" y="105" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#1e40af" text-anchor="middle">for Loop (Known Sequence)</text>
+  <text x="75" y="145" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#0f172a">for i in range(1, 5):</text>
+  <text x="75" y="175" font-family="Courier New, monospace" font-size="15" fill="#1e3a8a">    total += i</text>
+  <text x="215" y="220" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Runs for i = 1, 2, 3, 4</text>
+  <text x="215" y="242" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">(stops before 5)</text>
+
+  <!-- while loop -->
+  <rect x="420" y="75" width="330" height="190" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" rx="10"/>
+  <text x="585" y="105" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#14532d" text-anchor="middle">while Loop (Condition-Based)</text>
+  <text x="445" y="145" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#0f172a">while count &lt; 5:</text>
+  <text x="445" y="175" font-family="Courier New, monospace" font-size="15" fill="#166534">    count += 1</text>
+  <text x="585" y="220" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Repeats while condition is True</text>
+  <text x="585" y="242" font-family="Arial, sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">Must update variable to avoid infinite loop!</text>
+
+  <!-- Loop Control -->
+  <rect x="50" y="290" width="700" height="95" fill="#fae8ff" stroke="#a21caf" stroke-width="2" rx="8"/>
+  <text x="400" y="320" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#701a75" text-anchor="middle">Loop Control Statements</text>
+  <text x="400" y="348" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#4a044e" text-anchor="middle">break    &#x2192;  Exit the loop immediately</text>
+  <text x="400" y="372" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#4a044e" text-anchor="middle">continue &#x2192;  Skip current iteration, jump to next</text>
+</svg>

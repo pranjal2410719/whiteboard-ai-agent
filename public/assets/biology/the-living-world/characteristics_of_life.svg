@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" font-family="Arial, sans-serif">
+  <rect width="860" height="480" fill="#f8fafc"/>
+  <text x="430" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Characteristics of Living Organisms</text>
+  <text x="430" y="62" text-anchor="middle" font-size="13" fill="#475569">Distinguishing Defining Features from Non-Defining Features</text>
+
+  <!-- Defining -->
+  <rect x="40" y="85" width="375" height="360" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="227" y="118" text-anchor="middle" font-size="17" font-weight="bold" fill="#065f46">Defining Features (No Exceptions)</text>
+
+  <rect x="65" y="140" width="325" height="80" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="80" y="165" font-size="14" font-weight="bold" fill="#047857">1. Cellular Organization</text>
+  <text x="80" y="187" font-size="12" fill="#334155">All living organisms are made of one or more cells.</text>
+
+  <rect x="65" y="235" width="325" height="80" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="80" y="260" font-size="14" font-weight="bold" fill="#047857">2. Metabolism</text>
+  <text x="80" y="282" font-size="12" fill="#334155">Sum total of all chemical reactions (anabolism +</text>
+  <text x="80" y="298" font-size="12" fill="#334155">catabolism) occurring inside the body.</text>
+
+  <rect x="65" y="330" width="325" height="80" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="80" y="355" font-size="14" font-weight="bold" fill="#047857">3. Consciousness</text>
+  <text x="80" y="377" font-size="12" fill="#334155">Ability to sense environment and respond to</text>
+  <text x="80" y="393" font-size="12" fill="#334155">physical, chemical, or biological stimuli.</text>
+
+  <!-- Non-defining -->
+  <rect x="445" y="85" width="375" height="360" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="632" y="118" text-anchor="middle" font-size="17" font-weight="bold" fill="#9a3412">Non-Defining Features (Exceptions Exist)</text>
+
+  <rect x="470" y="140" width="325" height="125" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="485" y="165" font-size="14" font-weight="bold" fill="#c2410c">1. Growth</text>
+  <text x="485" y="187" font-size="12" fill="#334155">Increase in mass and number of cells.</text>
+  <text x="485" y="207" font-size="12" fill="#7c2d12">Exception: Non-living things (mountains,</text>
+  <text x="485" y="223" font-size="12" fill="#7c2d12">sand dunes) also grow by external accumulation.</text>
+
+  <rect x="470" y="285" width="325" height="125" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="485" y="310" font-size="14" font-weight="bold" fill="#c2410c">2. Reproduction</text>
+  <text x="485" y="332" font-size="12" fill="#334155">Production of progeny similar to parents.</text>
+  <text x="485" y="352" font-size="12" fill="#7c2d12">Exception: Sterile organisms (mules, worker</text>
+  <text x="485" y="368" font-size="12" fill="#7c2d12">bees, infertile human couples) cannot reproduce.</text>
+</svg>

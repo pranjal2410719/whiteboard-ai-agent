@@ -1,0 +1,81 @@
+{
+  "title": "Structure of Atom",
+  "summary": "Explore Structure of Atom in Chemistry through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Bohr model and hydrogen spectrum, Quantum numbers and orbitals, and Subatomic particles and atomic models.",
+  "chapters": [
+    {
+      "title": "Bohr model and hydrogen spectrum",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Welcome to Chemistry! Today we explore Structure of Atom. Bohr model and hydrogen spectrum Subject: Chemistry Chapter: Structure of Atom Core Concept: Bohr's model quantizes electron angular moment."
+        },
+        {
+          "seconds": 10,
+          "text": "m ($mvr = \\frac{nh}{2\\pi}$) and energy ($En = -\\frac{13.6}{n^2}\\text{ eV}$ for $\\text{H}$)."
+        }
+      ]
+    },
+    {
+      "title": "Quantum numbers and orbitals",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Quantum numbers and orbitals Subject: Chemistry Chapter: Structure of Atom Core Concept: Four quantum numbers ($n, l, ml, ms$) uniquely describe every electron."
+        },
+        {
+          "seconds": 10,
+          "text": "s orbital and spin, governed by the Aufbau principle, Pauli exclusion principle, and Hund's rule. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Subatomic particles and atomic models",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Subatomic particles and atomic models Subject: Chemistry Chapter: Structure of Atom Core Concept: Atoms consist of protons ($+1$), neutrons ($0$), and electron."
+        },
+        {
+          "seconds": 10,
+          "text": "Rutherford's nuclear model revealed a dense positive nucleus, while atomic number $Z$ and mass number $A$ define each nuclide. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "To summarize Structure of Atom: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Bohr model and hydrogen spectrum",
+      "text": "Bohr model and hydrogen spectrum Subject: Chemistry Chapter: Structure of Atom Core Concept: Bohr's model quantizes electron angular moment.",
+      "equation": "Structure of Atom"
+    },
+    {
+      "title": "Quantum numbers and orbitals",
+      "text": "Quantum numbers and orbitals Subject: Chemistry Chapter: Structure of Atom Core Concept: Four quantum numbers ($n, l, ml, ms$) uniquely des.",
+      "equation": "Quantum numbers and orbitals"
+    },
+    {
+      "title": "Subatomic particles and atomic models",
+      "text": "Subatomic particles and atomic models Subject: Chemistry Chapter: Structure of Atom Core Concept: Atoms consist of protons ($+1$), neutrons.",
+      "equation": "Subatomic particles and atomic models"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Structure of Atom problems.",
+  "practice": {
+    "question": "Explain the core relationship between Bohr model and hydrogen spectrum and Quantum numbers and orbitals in Structure of Atom.",
+    "answer": "Bohr model and hydrogen spectrum establishes the foundational rules, while Quantum numbers and orbitals applies them to concrete structures and problem-solving."
+  }
+}

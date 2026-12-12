@@ -127,3 +127,22 @@ export const head = (text: string, right = 420): BoardMark[] => [
   txt(52, 54, text, 40, ink, 650),
   line(`M54 67 Q${Math.round(right * 0.56)} 63 ${right} 66`, "#8bb299", 3.4),
 ];
+
+
+/** Distribute total MP3 duration across cues proportionally by spoken word count. */
+export function alignCuesByWordCount<T extends { seconds: number; text: string }>(
+  cues: T[],
+  totalSeconds: number
+): T[] {
+  if (!cues.length || totalSeconds <= 0) return cues;
+  const counts = cues.map(c => Math.max(1, (c.text || "").trim().split(/\s+/).filter(Boolean).length));
+  const totalWords = counts.reduce((sum, n) => sum + n, 0);
+  let assigned = 0;
+  return cues.map((cue, i) => {
+    const seconds = i === cues.length - 1
+      ? Number((totalSeconds - assigned).toFixed(2))
+      : Number(((counts[i] / totalWords) * totalSeconds).toFixed(2));
+    assigned += seconds;
+    return { ...cue, seconds };
+  });
+}

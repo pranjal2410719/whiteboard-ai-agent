@@ -1,0 +1,81 @@
+{
+  "title": "Chemical Bonding and Molecular Structure",
+  "summary": "Explore Chemical Bonding and Molecular Structure in Chemistry through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Ionic and covalent bonding, Lewis structures and formal charge, and Molecular shapes and hybridisation.",
+  "chapters": [
+    {
+      "title": "Ionic and covalent bonding",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Welcome to Chemistry! Today we explore Chemical Bonding and Molecular Structure. Ionic and covalent bonding Subject: Chemistry Chapter: Chemical Bonding and Molecular Structure Core Concept: Ionic bonds form by electron."
+        },
+        {
+          "seconds": 10,
+          "text": "ransfer between metals and non-metals (stabilized by lattice enthalpy), while covalent bonds form by sharing electron pairs to achieve an octet."
+        }
+      ]
+    },
+    {
+      "title": "Lewis structures and formal charge",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Lewis structures and formal charge Subject: Chemistry Chapter: Chemical Bonding and Molecular Structure Core Concept: Lewis structures map valence electrons as."
+        },
+        {
+          "seconds": 10,
+          "text": "bonding pairs and lone pairs. Formal charge ($FC = V - L - \\frac{1}{2}B$) identifies the most stable resonance structure. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Molecular shapes and hybridisation",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "Molecular shapes and hybridisation Subject: Chemistry Chapter: Chemical Bonding and Molecular Structure Core Concept: VSEPR theory predicts 3D molecular geomet."
+        },
+        {
+          "seconds": 10,
+          "text": "y from electron-pair repulsion, while hybridisation ($sp, sp^2, sp^3$) explains how atomic orbitals mix to form equivalent directed bonds."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10,
+          "text": "To summarize Chemical Bonding and Molecular Structure: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 10,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Ionic and covalent bonding",
+      "text": "Ionic and covalent bonding Subject: Chemistry Chapter: Chemical Bonding and Molecular Structure Core Concept: Ionic bonds form by electron.",
+      "equation": "Chemical Bonding and Molecular Structure"
+    },
+    {
+      "title": "Lewis structures and formal charge",
+      "text": "Lewis structures and formal charge Subject: Chemistry Chapter: Chemical Bonding and Molecular Structure Core Concept: Lewis structures map.",
+      "equation": "Lewis structures and formal charge"
+    },
+    {
+      "title": "Molecular shapes and hybridisation",
+      "text": "Molecular shapes and hybridisation Subject: Chemistry Chapter: Chemical Bonding and Molecular Structure Core Concept: VSEPR theory predicts.",
+      "equation": "Molecular shapes and hybridisation"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Chemical Bonding and Molecular Structure problems.",
+  "practice": {
+    "question": "Explain the core relationship between Ionic and covalent bonding and Lewis structures and formal charge in Chemical Bonding and Molecular Structure.",
+    "answer": "Ionic and covalent bonding establishes the foundational rules, while Lewis structures and formal charge applies them to concrete structures and problem-solving."
+  }
+}

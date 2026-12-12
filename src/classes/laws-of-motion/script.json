@@ -1,0 +1,81 @@
+{
+  "title": "Laws of Motion",
+  "summary": "Explore Laws of Motion in Physics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Free-body diagrams, Friction and circular motion, and Newton’s laws of motion.",
+  "chapters": [
+    {
+      "title": "Free-body diagrams",
+      "cues": [
+        {
+          "seconds": 16.28,
+          "text": "Welcome to Physics! Today we explore Laws of Motion. Free-body diagrams Subject: Physics Chapter: Laws of Motion Core Concept: A free-body diagram (FBD) isolates a single object and shows all."
+        },
+        {
+          "seconds": 15.19,
+          "text": "xternal forces acting on it—gravity, normal force, tension, and friction—so you can write $\\sum Fx = max$ and $\\sum Fy = may$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Friction and circular motion",
+      "cues": [
+        {
+          "seconds": 13.57,
+          "text": "Friction and circular motion Subject: Physics Chapter: Laws of Motion Core Concept: Friction opposes relative motion between surfaces ($fs \\le \\mus N$, $fk = \\."
+        },
+        {
+          "seconds": 13.57,
+          "text": "In uniform circular motion, a net inward centripetal force $Fc = \\frac{mv^2}{r}$ keeps the object on its curved path. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Newton’s laws of motion",
+      "cues": [
+        {
+          "seconds": 11.94,
+          "text": "Newton’s laws of motion Subject: Physics Chapter: Laws of Motion Core Concept: Newton's three laws relate force and motion: inertia (1st), $\\vec{F}{\\text{net}}."
+        },
+        {
+          "seconds": 7.05,
+          "text": "= m\\vec{a}$ (2nd), and action-reaction pairs (3rd). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 9.77,
+          "text": "To summarize Laws of Motion: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 9.76,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Subject: Physics Chapter: Laws of Motion Core Concept: A free-body diagram (FBD) isolates a single object and shows all.",
+      "equation": "Laws of Motion"
+    },
+    {
+      "title": "Friction and circular motion",
+      "text": "Friction and circular motion Subject: Physics Chapter: Laws of Motion Core Concept: Friction opposes relative motion between surfaces ($fs.",
+      "equation": "Friction and circular motion"
+    },
+    {
+      "title": "Newton’s laws of motion",
+      "text": "Newton’s laws of motion Subject: Physics Chapter: Laws of Motion Core Concept: Newton's three laws relate force and motion: inertia (1st),.",
+      "equation": "Newton’s laws of motion"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Laws of Motion problems.",
+  "practice": {
+    "question": "Explain the core relationship between Free-body diagrams and Friction and circular motion in Laws of Motion.",
+    "answer": "Free-body diagrams establishes the foundational rules, while Friction and circular motion applies them to concrete structures and problem-solving."
+  }
+}

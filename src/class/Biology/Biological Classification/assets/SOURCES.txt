@@ -1,0 +1,20 @@
+# Sources for Biological Classification
+
+- five_kingdom_classification.svg (Five-kingdom classification)
+  Source: Generated locally (Qrie-class Field Researcher)
+  License: CC0 1.0
+  Description: Diagram of R.H. Whittaker (1969) Five-Kingdom Classification comparing Monera, Protista, Fungi, Plantae, and Animalia by cell type, organization, cell wall, and nutrition.
+  Lesson Moment: Core Concept & Classification Criteria
+
+- monera_protista_fungi.svg (Monera, Protista, and Fungi)
+  Source: Generated locally (Qrie-class Field Researcher)
+  License: CC0 1.0
+  Description: Side-by-side comparison of Kingdom Monera (prokaryotic bacteria), Kingdom Protista (unicellular eukaryotes), and Kingdom Fungi (chitinous hyphae).
+  Lesson Moment: Kingdom Comparison & Key Groups
+
+- bacteriophage_structure.png (Viruses, viroids, and lichens)
+  Source: https://upload.wikimedia.org/wikipedia/commons/5/5c/Bacteriophage_structure.png
+  License: CC BY-SA 3.0
+  Description: Labeled diagram of a bacteriophage virus showing head (capsid + nucleic acid), collar, sheath, base plate, and tail fibers.
+  Lesson Moment: Structure of Viruses (Bacteriophage)
+

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff" rx="12"/>
+  <rect x="12" y="12" width="776" height="476" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+
+  <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Conservation of Mechanical Energy (E = K + U)</text>
+  <rect x="40" y="80" width="720" height="380" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <!-- Track -->
+  <path d="M 100,150 Q 220,150 320,360 Q 420,400 540,250 Q 620,200 700,200" fill="none" stroke="#475569" stroke-width="5"/>
+  <line x1="80" y1="380" x2="720" y2="380" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- Point A -->
+  <circle cx="130" cy="150" r="10" fill="#dc2626"/>
+  <text x="130" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">A: v = 0, h = max</text>
+  <text x="130" y="185" text-anchor="middle" font-size="13" fill="#334155">K = 0, U = mgh</text>
+  <!-- Point B -->
+  <circle cx="380" cy="378" r="10" fill="#16a34a"/>
+  <text x="380" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">B: h = 0, v = max</text>
+  <text x="380" y="410" text-anchor="middle" font-size="13" fill="#334155">K = ½mv², U = 0</text>
+  <!-- Point C -->
+  <circle cx="630" cy="208" r="10" fill="#2563eb"/>
+  <text x="630" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">C: mid-height</text>
+  <text x="630" y="240" text-anchor="middle" font-size="13" fill="#334155">E = K + U = const</text>
+
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="500" fill="#ffffff" rx="8"/>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Derivative as Slope of Tangent (h → 0)</text>
+  
+  <line x1="100" y1="400" x2="700" y2="400" stroke="#334155" stroke-width="2"/>
+  <line x1="120" y1="80" x2="120" y2="430" stroke="#334155" stroke-width="2"/>
+  <path d="M 150 370 Q 380 330 620 110" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <!-- P(280, 325), Q(520, 190) -->
+  <!-- Secant -->
+  <line x1="200" y1="370" x2="600" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- Tangent at P -->
+  <line x1="170" y1="375" x2="470" y2="240" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="280" cy="325" r="6" fill="#0f172a"/><text x="265" y="310" font-size="14" font-weight="700" fill="#0f172a">P(x, f(x))</text>
+  <circle cx="520" cy="190" r="6" fill="#dc2626"/><text x="530" y="185" font-size="14" font-weight="700" fill="#dc2626">Q(x+h, f(x+h))</text>
+  <text x="540" y="135" font-size="14" font-weight="700" fill="#dc2626">Secant</text>
+  <text x="475" y="250" font-size="14" font-weight="700" fill="#16a34a">Tangent (h → 0)</text>
+  <text x="400" y="455" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">f′(x) = lim(h → 0) [f(x+h) − f(x)] / h</text>
+
+</svg>

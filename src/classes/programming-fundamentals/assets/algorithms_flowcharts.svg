@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Standard Flowchart Symbols</text>
+
+  <!-- Oval: Start / Stop -->
+  <rect x="70" y="80" width="200" height="60" rx="30" ry="30" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="170" y="115" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#14532d" text-anchor="middle">Start / Stop</text>
+  <text x="170" y="162" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Oval (Terminator)</text>
+
+  <!-- Parallelogram: Input / Output -->
+  <polygon points="480,80 680,80 650,140 450,140" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="565" y="115" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Input / Output</text>
+  <text x="565" y="162" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Parallelogram (e.g., input a, print max)</text>
+
+  <!-- Rectangle: Process -->
+  <rect x="70" y="210" width="200" height="65" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="170" y="248" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350f" text-anchor="middle">Process / Calc</text>
+  <text x="170" y="298" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Rectangle (e.g., max = a)</text>
+
+  <!-- Diamond: Decision -->
+  <polygon points="565,195 665,245 565,295 465,245" fill="#fae8ff" stroke="#a21caf" stroke-width="2.5"/>
+  <text x="565" y="250" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#701a75" text-anchor="middle">Decision?</text>
+  <text x="565" y="318" font-family="Arial, sans-serif" font-size="13" fill="#334155" text-anchor="middle">Diamond (Yes / No branches)</text>
+
+  <!-- Footer -->
+  <rect x="50" y="345" width="700" height="50" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" rx="8"/>
+  <text x="400" y="375" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Good Algorithm Properties: Input &#x2022; Output &#x2022; Definiteness &#x2022; Finiteness &#x2022; Effectiveness</text>
+</svg>

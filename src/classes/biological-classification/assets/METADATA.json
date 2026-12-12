@@ -1,0 +1,26 @@
+[
+  {
+    "file": "five_kingdom_classification.svg",
+    "topic": "Five-kingdom classification",
+    "source_url": "Generated locally (Qrie-class Field Researcher)",
+    "license": "CC0 1.0",
+    "description": "Diagram of R.H. Whittaker (1969) Five-Kingdom Classification comparing Monera, Protista, Fungi, Plantae, and Animalia by cell type, organization, cell wall, and nutrition.",
+    "lesson_moment": "Core Concept & Classification Criteria"
+  },
+  {
+    "file": "monera_protista_fungi.svg",
+    "topic": "Monera, Protista, and Fungi",
+    "source_url": "Generated locally (Qrie-class Field Researcher)",
+    "license": "CC0 1.0",
+    "description": "Side-by-side comparison of Kingdom Monera (prokaryotic bacteria), Kingdom Protista (unicellular eukaryotes), and Kingdom Fungi (chitinous hyphae).",
+    "lesson_moment": "Kingdom Comparison & Key Groups"
+  },
+  {
+    "file": "bacteriophage_structure.png",
+    "topic": "Viruses, viroids, and lichens",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Bacteriophage_structure.png",
+    "license": "CC BY-SA 3.0",
+    "description": "Labeled diagram of a bacteriophage virus showing head (capsid + nucleic acid), collar, sheath, base plate, and tail fibers.",
+    "lesson_moment": "Structure of Viruses (Bacteriophage)"
+  }
+]

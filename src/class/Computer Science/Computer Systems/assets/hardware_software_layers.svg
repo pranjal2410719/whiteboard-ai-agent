@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Hardware and Software Layers</text>
+
+  <!-- Layer 1: Application Software -->
+  <rect x="100" y="70" width="600" height="85" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" rx="10"/>
+  <text x="400" y="102" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Application Software</text>
+  <text x="400" y="130" font-family="Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle">User-facing tools: Web Browsers, Word Processors, Python IDEs</text>
+
+  <!-- Arrow 1 -->
+  <text x="400" y="177" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#475569" text-anchor="middle">&#x2195;</text>
+
+  <!-- Layer 2: System Software -->
+  <rect x="100" y="190" width="600" height="85" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" rx="10"/>
+  <text x="400" y="222" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#14532d" text-anchor="middle">System Software</text>
+  <text x="400" y="250" font-family="Arial, sans-serif" font-size="13" fill="#166534" text-anchor="middle">Platform &amp; control: Operating System (Linux/Windows), Device Drivers, Compilers</text>
+
+  <!-- Arrow 2 -->
+  <text x="400" y="297" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#475569" text-anchor="middle">&#x2195;</text>
+
+  <!-- Layer 3: Hardware -->
+  <rect x="100" y="310" width="600" height="85" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" rx="10"/>
+  <text x="400" y="342" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#78350f" text-anchor="middle">Hardware (Physical Components)</text>
+  <text x="400" y="370" font-family="Arial, sans-serif" font-size="13" fill="#92400e" text-anchor="middle">CPU, RAM, Input (Keyboard/Mouse), Output (Monitor/Printer), Storage (SSD/HDD)</text>
+</svg>

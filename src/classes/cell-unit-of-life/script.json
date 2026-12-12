@@ -1,0 +1,76 @@
+{
+  "title": "Cell: The Unit of Life",
+  "summary": "Compare prokaryotic and eukaryotic cells, explore the fluid mosaic membrane model, and tour key organelles.",
+  "focus": "Prokaryotic vs eukaryotic cells, fluid mosaic model, active vs passive transport, and organelles.",
+  "chapters": [
+    {
+      "title": "Prokaryotic vs Eukaryotic Cells",
+      "cues": [
+        {
+          "seconds": 12.5,
+          "text": "Welcome to Cell Biology! Every living organism is built from cells, which fall into two main architectures: prokaryotic and eukaryotic."
+        },
+        {
+          "seconds": 13.75,
+          "text": "Prokaryotes like bacteria have a nucleoid without a nuclear membrane and 70S ribosomes, while eukaryotes have a true nucleus and 80S ribosomes."
+        }
+      ]
+    },
+    {
+      "title": "Fluid Mosaic Membrane",
+      "cues": [
+        {
+          "seconds": 11.25,
+          "text": "Singer and Nicolson's Fluid Mosaic Model describes the plasma membrane as a flexible phospholipid bilayer with embedded proteins."
+        },
+        {
+          "seconds": 10,
+          "text": "Hydrophilic heads face outward and hydrophobic tails face inward, allowing selective transport across the cell boundary."
+        }
+      ]
+    },
+    {
+      "title": "Membrane Transport",
+      "cues": [
+        {
+          "seconds": 8.12,
+          "text": "Passive transport—like diffusion and osmosis—moves molecules down their concentration gradient without spending ATP."
+        },
+        {
+          "seconds": 10,
+          "text": "Active transport uses ATP energy to pump ions against their gradient, such as the sodium-potassium pump."
+        }
+      ]
+    },
+    {
+      "title": "Eukaryotic Organelles",
+      "cues": [
+        {
+          "seconds": 8.75,
+          "text": "Inside eukaryotes, the endomembrane system—ER, Golgi apparatus, lysosomes, and vacuoles—coordinates protein synthesis and packaging."
+        },
+        {
+          "seconds": 9.36,
+          "text": "Mitochondria generate ATP via aerobic respiration, and plastids like chloroplasts power photosynthesis in plant cells."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Prokaryotes vs Eukaryotes",
+      "text": "Prokaryotes: no nuclear envelope, 70S ribosomes, plasmids. Eukaryotes: membrane-bound nucleus, 80S ribosomes, compartmentalized organelles.",
+      "equation": "Ribosomes: Prokaryote = 70S (50S+30S) | Eukaryote = 80S (60S+40S)"
+    },
+    {
+      "title": "Fluid Mosaic & Transport",
+      "text": "Phospholipid bilayer + integral/peripheral proteins. Passive = no ATP (down gradient); Active = requires ATP (against gradient).",
+      "equation": "Fluid Mosaic Model (Singer & Nicolson, 1972)"
+    }
+  ],
+  "mistake": "Remember that prokaryotes still have ribosomes (70S) even though they lack membrane-bound organelles.",
+  "practice": {
+    "question": "Which model describes the plasma membrane as a phospholipid bilayer with embedded proteins?",
+    "answer": "fluid mosaic model"
+  }
+}

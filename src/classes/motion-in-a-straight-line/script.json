@@ -1,0 +1,81 @@
+{
+  "title": "Motion in a Straight Line",
+  "summary": "Explore Motion in a Straight Line in Physics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Acceleration and motion graphs, Position, displacement, and distance, and Speed and velocity.",
+  "chapters": [
+    {
+      "title": "Acceleration and motion graphs",
+      "cues": [
+        {
+          "seconds": 17.49,
+          "text": "Welcome to Physics! Today we explore Motion in a Straight Line. Acceleration and motion graphs Subject: Physics Chapter: Motion in a Straight Line Core Concept: Acceleration is the rate of change of velo."
+        },
+        {
+          "seconds": 13.25,
+          "text": "ity ($a = \\frac{dv}{dt}$). For constant acceleration, kinematic equations and $v$-$t$ graphs connect $u, v, a, t,$ and $s$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Position, displacement, and distance",
+      "cues": [
+        {
+          "seconds": 12.19,
+          "text": "Position, displacement, and distance Subject: Physics Chapter: Motion in a Straight Line Core Concept: Distance is the total path length (scalar), whereas disp."
+        },
+        {
+          "seconds": 13.25,
+          "text": "acement is the shortest directed change in position from start to finish (vector): $\\Delta x = xf - xi$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Speed and velocity",
+      "cues": [
+        {
+          "seconds": 13.25,
+          "text": "Speed and velocity Subject: Physics Chapter: Motion in a Straight Line Core Concept: Average speed is total distance divided by time, while average velocity is."
+        },
+        {
+          "seconds": 10.07,
+          "text": "net displacement divided by time. Instantaneous velocity is the derivative $v = \\frac{dx}{dt}$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10.6,
+          "text": "To summarize Motion in a Straight Line: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 9.55,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Acceleration and motion graphs",
+      "text": "Acceleration and motion graphs Subject: Physics Chapter: Motion in a Straight Line Core Concept: Acceleration is the rate of change of velo.",
+      "equation": "Motion in a Straight Line"
+    },
+    {
+      "title": "Position, displacement, and distance",
+      "text": "Position, displacement, and distance Subject: Physics Chapter: Motion in a Straight Line Core Concept: Distance is the total path length (s.",
+      "equation": "Position, displacement, and distance"
+    },
+    {
+      "title": "Speed and velocity",
+      "text": "Speed and velocity Subject: Physics Chapter: Motion in a Straight Line Core Concept: Average speed is total distance divided by time, while.",
+      "equation": "Speed and velocity"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Motion in a Straight Line problems.",
+  "practice": {
+    "question": "Explain the core relationship between Acceleration and motion graphs and Position, displacement, and distance in Motion in a Straight Line.",
+    "answer": "Acceleration and motion graphs establishes the foundational rules, while Position, displacement, and distance applies them to concrete structures and problem-solving."
+  }
+}

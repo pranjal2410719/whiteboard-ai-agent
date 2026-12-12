@@ -1,0 +1,26 @@
+[
+  {
+    "file": "subatomic-particles-atomic-models.svg",
+    "topic": "Subatomic particles and atomic models",
+    "source_url": "self-authored://qrie-class/chemistry/subatomic-particles-atomic-models.svg",
+    "license": "CC0-1.0",
+    "description": "Rutherford's nuclear atom model, subatomic particle properties table, and A/Z nuclide notation.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "bohr-model-hydrogen-spectrum.svg",
+    "topic": "Bohr model and hydrogen spectrum",
+    "source_url": "self-authored://qrie-class/chemistry/bohr-model-hydrogen-spectrum.svg",
+    "license": "CC0-1.0",
+    "description": "Hydrogen atom energy level diagram showing Lyman (UV), Balmer (Visible), and Paschen (IR) transitions.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "quantum-numbers-orbitals.svg",
+    "topic": "Quantum numbers and orbitals",
+    "source_url": "self-authored://qrie-class/chemistry/quantum-numbers-orbitals.svg",
+    "license": "CC0-1.0",
+    "description": "Four quantum numbers (n, l, m_l, m_s), s and p orbital shapes, and electron filling rules.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  }
+]

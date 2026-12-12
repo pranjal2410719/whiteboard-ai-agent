@@ -1,0 +1,3 @@
+cpu_memory_storage.svg | Topic: CPU, memory, and storage | Source: Generated SVG diagram (local) | License: CC0 1.0 (Public Domain)
+hardware_software_layers.svg | Topic: Hardware and software | Source: Generated SVG diagram (local) | License: CC0 1.0 (Public Domain)
+number_systems_representation.svg | Topic: Number systems and data representation | Source: Generated SVG diagram (local) | License: CC0 1.0 (Public Domain)

@@ -1,0 +1,19 @@
+# Sources for Some Basic Concepts of Chemistry Assets
+
+1. laws-of-chemical-combination.svg
+   - Topic: Laws of chemical combination
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Three-panel diagram illustrating Conservation of Mass (C + O2 -> CO2), Definite Proportions (H2O 1:8 mass ratio), and Multiple Proportions (CO vs CO2).
+
+2. the-mole-concept.svg
+   - Topic: The mole concept
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Central mole conversion hub linking Mass (m), Moles (n), Particles (N), and Gas Volume at STP (22.4 L), with the 36 g H2O worked example.
+
+3. stoichiometry-limiting-reagent.svg
+   - Topic: Stoichiometry and limiting reagent
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Molecular reaction diagram for 2H2 + O2 -> 2H2O illustrating mole ratios and the mole-to-coefficient rule for identifying the limiting reagent.

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "intuitive-idea-of-limit.svg",
+    "topic": "Intuitive idea of a limit",
+    "source_url": "local-svg-generated",
+    "license": "CC0-1.0 (Generated for Qrie Class)",
+    "description": "Graph with removable discontinuity (hole) showing LHL = RHL = L",
+    "lesson_moment": "When explaining that limit depends on nearby values, not f(a)"
+  },
+  {
+    "file": "evaluating-standard-limits.svg",
+    "topic": "Evaluating standard limits",
+    "source_url": "local-svg-generated",
+    "license": "CC0-1.0 (Generated for Qrie Class)",
+    "description": "Graph of sin(x)/x approaching 1 as x \u2192 0",
+    "lesson_moment": "When illustrating the standard trigonometric limit lim(x\u21920) sin(x)/x = 1"
+  },
+  {
+    "file": "derivative-as-rate-of-change.svg",
+    "topic": "Derivative as rate of change",
+    "source_url": "local-svg-generated",
+    "license": "CC0-1.0 (Generated for Qrie Class)",
+    "description": "Secant line PQ approaching tangent line at P as h \u2192 0",
+    "lesson_moment": "When connecting average rate of change to instantaneous rate of change"
+  }
+]

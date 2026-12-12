@@ -1,0 +1,19 @@
+# Sources for Chemical Bonding and Molecular Structure Assets
+
+1. ionic-vs-covalent-bonding.svg
+   - Topic: Ionic and covalent bonding
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Side-by-side comparison of electron transfer in ionic bonding (NaCl) and electron sharing in covalent bonding (Cl2).
+
+2. lewis-structures-formal-charge.svg
+   - Topic: Lewis structures and formal charge
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: Formal charge formula (FC = V - L - 1/2 B) with worked resonance example for ozone (O3).
+
+3. molecular-shapes-hybridisation.svg
+   - Topic: Molecular shapes and hybridisation
+   - Source: Self-authored OER diagram (Qrie-class Chemistry)
+   - License: CC0 1.0 Universal (Public Domain)
+   - Description: VSEPR geometries and hybridisation for sp (CO2, 180 deg), sp2 (BF3, 120 deg), sp3 (CH4, 109.5 deg), and bent H2O (104.5 deg).

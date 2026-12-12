@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="500" fill="#ffffff" rx="8"/>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Cartesian Product A × B &amp; Relation R ⊆ A × B</text>
+  
+  <text x="400" y="65" text-anchor="middle" font-size="15" fill="#475569">A = {1, 2, 3},  B = {a, b}  ⇒  n(A × B) = 3 × 2 = 6 ordered pairs</text>
+  <!-- Grid -->
+  <line x1="160" y1="380" x2="640" y2="380" stroke="#334155" stroke-width="2"/>
+  <line x1="160" y1="380" x2="160" y2="110" stroke="#334155" stroke-width="2"/>
+  <text x="660" y="385" font-size="15" font-weight="700" fill="#334155">A</text>
+  <text x="155" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">B</text>
+
+  <!-- Grid lines & labels -->
+  <line x1="280" y1="130" x2="280" y2="380" stroke="#cbd5e1" stroke-dasharray="4"/>
+  <line x1="420" y1="130" x2="420" y2="380" stroke="#cbd5e1" stroke-dasharray="4"/>
+  <line x1="560" y1="130" x2="560" y2="380" stroke="#cbd5e1" stroke-dasharray="4"/>
+  <line x1="160" y1="280" x2="600" y2="280" stroke="#cbd5e1" stroke-dasharray="4"/>
+  <line x1="160" y1="170" x2="600" y2="170" stroke="#cbd5e1" stroke-dasharray="4"/>
+
+  <text x="280" y="405" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1</text>
+  <text x="420" y="405" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2</text>
+  <text x="560" y="405" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">3</text>
+  <text x="135" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">a</text>
+  <text x="135" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">b</text>
+
+  <!-- Points: R = {(1,a), (2,b), (3,a)} in blue, others in gray -->
+  <circle cx="280" cy="280" r="10" fill="#2563eb"/><text x="280" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">(1, a) ∈ R</text>
+  <circle cx="280" cy="170" r="8" fill="#94a3b8"/><text x="280" y="152" text-anchor="middle" font-size="13" fill="#64748b">(1, b)</text>
+  <circle cx="420" cy="280" r="8" fill="#94a3b8"/><text x="420" y="262" text-anchor="middle" font-size="13" fill="#64748b">(2, a)</text>
+  <circle cx="420" cy="170" r="10" fill="#2563eb"/><text x="420" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">(2, b) ∈ R</text>
+  <circle cx="560" cy="280" r="10" fill="#2563eb"/><text x="560" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">(3, a) ∈ R</text>
+  <circle cx="560" cy="170" r="8" fill="#94a3b8"/><text x="560" y="152" text-anchor="middle" font-size="13" fill="#64748b">(3, b)</text>
+
+  <rect x="140" y="430" width="520" height="45" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="400" y="458" text-anchor="middle" font-size="15" font-weight="600" fill="#1e3a8a">Relation R = {(1, a), (2, b), (3, a)} is a subset of A × B</text>
+
+</svg>

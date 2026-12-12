@@ -1,0 +1,81 @@
+{
+  "title": "Relations and Functions",
+  "summary": "Explore Relations and Functions in Mathematics through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Cartesian products and relations, Domain, codomain, and range, and Types and graphs of functions.",
+  "chapters": [
+    {
+      "title": "Cartesian products and relations",
+      "cues": [
+        {
+          "seconds": 14.88,
+          "text": "Welcome to Mathematics! Today we explore Relations and Functions. Cartesian products and relations Subject: Mathematics Chapter: Relations and Functions Core Concept: The Cartesian product $A \\times B$ is."
+        },
+        {
+          "seconds": 18.6,
+          "text": "he set of all ordered pairs $(a, b)$ with $a \\in A, b \\in B$. A relation $R$ from $A$ to $B$ is any subset of $A \\times B$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Domain, codomain, and range",
+      "cues": [
+        {
+          "seconds": 13.28,
+          "text": "Domain, codomain, and range Subject: Mathematics Chapter: Relations and Functions Core Concept: A function $f: A \\to B$ assigns every element of $A$ (domain) t."
+        },
+        {
+          "seconds": 12.22,
+          "text": "a unique element of $B$ (codomain). The range is the set of actual outputs $f(A) \\subseteq B$. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Types and graphs of functions",
+      "cues": [
+        {
+          "seconds": 10.1,
+          "text": "Types and graphs of functions Subject: Mathematics Chapter: Relations and Functions Core Concept: Standard real functions—identity, constant, polynomial, modul."
+        },
+        {
+          "seconds": 11.69,
+          "text": "s ($|x|$), signum, and greatest integer ($\\lfloor x \\rfloor$)—each have distinct algebraic rules and characteristic graphs. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 9.56,
+          "text": "To summarize Relations and Functions: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 9.56,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Cartesian products and relations",
+      "text": "Cartesian products and relations Subject: Mathematics Chapter: Relations and Functions Core Concept: The Cartesian product $A \\times B$ is.",
+      "equation": "Relations and Functions"
+    },
+    {
+      "title": "Domain, codomain, and range",
+      "text": "Domain, codomain, and range Subject: Mathematics Chapter: Relations and Functions Core Concept: A function $f: A \\to B$ assigns every eleme.",
+      "equation": "Domain, codomain, and range"
+    },
+    {
+      "title": "Types and graphs of functions",
+      "text": "Types and graphs of functions Subject: Mathematics Chapter: Relations and Functions Core Concept: Standard real functions—identity, constan.",
+      "equation": "Types and graphs of functions"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Relations and Functions problems.",
+  "practice": {
+    "question": "Explain the core relationship between Cartesian products and relations and Domain, codomain, and range in Relations and Functions.",
+    "answer": "Cartesian products and relations establishes the foundational rules, while Domain, codomain, and range applies them to concrete structures and problem-solving."
+  }
+}

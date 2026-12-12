@@ -1,0 +1,26 @@
+[
+  {
+    "file": "biodiversity_taxonomy.svg",
+    "topic": "Biodiversity and taxonomy",
+    "source_url": "Generated locally (Qrie-class Field Researcher)",
+    "license": "CC0 1.0",
+    "description": "Diagram of the four pillars of taxonomy (Characterization, Identification, Classification, Nomenclature) and Systematics.",
+    "lesson_moment": "Processes of Taxonomy & Systematics"
+  },
+  {
+    "file": "characteristics_of_life.svg",
+    "topic": "Characteristics of living organisms",
+    "source_url": "Generated locally (Qrie-class Field Researcher)",
+    "license": "CC0 1.0",
+    "description": "Comparison of defining features of life (cellular organization, metabolism, consciousness) vs non-defining features (growth, reproduction).",
+    "lesson_moment": "Defining vs Non-Defining Characteristics"
+  },
+  {
+    "file": "taxonomic_hierarchy.svg",
+    "topic": "Taxonomic hierarchy and naming",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Taxonomic_Rank_Graph.svg",
+    "license": "CC BY-SA 4.0",
+    "description": "Diagram of the taxonomic hierarchy from Domain and Kingdom down to Genus and Species.",
+    "lesson_moment": "Taxonomic Categories & Hierarchy"
+  }
+]

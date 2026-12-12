@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="440" fill="#f8fafc" rx="12"/>
+  <text x="400" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Modern Periodic Table — s, p, d, f Blocks</text>
+  <text x="400" y="58" text-anchor="middle" font-size="13" fill="#475569">7 Periods (rows = valence shell n)  |  18 Groups (columns = valence e⁻)</text>
+
+  <!-- s-block (Groups 1-2) -->
+  <rect x="44" y="88" width="76" height="220" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="82" y="192" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e40af">s-block</text>
+  <text x="82" y="212" text-anchor="middle" font-size="11" fill="#1e3a8a">Groups 1–2</text>
+  <text x="82" y="228" text-anchor="middle" font-size="10" fill="#334155">ns¹⁻²</text>
+
+  <!-- d-block (Groups 3-12) -->
+  <rect x="128" y="168" width="380" height="140" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="318" y="232" text-anchor="middle" font-size="18" font-weight="bold" fill="#b45309">d-block (Transition Metals)</text>
+  <text x="318" y="254" text-anchor="middle" font-size="12" fill="#92400e">Groups 3–12  |  (n−1)d¹⁻¹⁰ ns⁰⁻²</text>
+
+  <!-- p-block (Groups 13-18) -->
+  <rect x="516" y="88" width="240" height="220" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="636" y="192" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">p-block</text>
+  <text x="636" y="212" text-anchor="middle" font-size="12" fill="#166534">Groups 13–18</text>
+  <text x="636" y="230" text-anchor="middle" font-size="11" fill="#334155">ns² np¹⁻⁶</text>
+  <text x="636" y="248" text-anchor="middle" font-size="10" fill="#475569">(Non-metals, Metalloids, Noble Gases)</text>
+
+  <!-- f-block (Lanthanoids & Actinoids) -->
+  <rect x="128" y="330" width="520" height="80" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="388" y="364" text-anchor="middle" font-size="16" font-weight="bold" fill="#6d28d9">f-block (Inner Transition Elements)</text>
+  <text x="388" y="386" text-anchor="middle" font-size="12" fill="#5b21b6">Lanthanoids (4f) &amp; Actinoids (5f)  |  (n−2)f¹⁻¹⁴ (n−1)d⁰⁻¹ ns²</text>
+</svg>

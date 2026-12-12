@@ -50,7 +50,7 @@ export type SessionData = {
   recordingDoubtMarks?: Record<string, BoardMark[]>;
   classroomContext?: ClassroomContext;
 };
-export const MAX_LECTURE_SECONDS = 120;
+export const DEFAULT_LECTURE_SECONDS = 120;
 export type StudySession = {
   id: string; data: SessionData; createdAt: string; updatedAt: string;
 };

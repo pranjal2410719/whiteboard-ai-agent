@@ -1,0 +1,81 @@
+{
+  "title": "Programming Fundamentals",
+  "summary": "Explore Programming Fundamentals in Computer Science through structured concepts, visual diagrams, and worked examples.",
+  "focus": "Algorithms and flowcharts, Input, output, and debugging, and Variables, data types, and expressions.",
+  "chapters": [
+    {
+      "title": "Algorithms and flowcharts",
+      "cues": [
+        {
+          "seconds": 16.63,
+          "text": "Welcome to Computer Science! Today we explore Programming Fundamentals. Algorithms and flowcharts Subject: Computer Science Chapter: Programming Fundamentals Core Concept: An algorithm is a finite, unambiguous s."
+        },
+        {
+          "seconds": 11.08,
+          "text": "ep-by-step procedure to solve a problem. A flowchart visualizes that logic using standard symbols (oval, parallelogram, rectangle, diamond)."
+        }
+      ]
+    },
+    {
+      "title": "Input, output, and debugging",
+      "cues": [
+        {
+          "seconds": 13.55,
+          "text": "Input, output, and debugging Subject: Computer Science Chapter: Programming Fundamentals Core Concept: input() reads user input as a str, print() displays outp."
+        },
+        {
+          "seconds": 9.85,
+          "text": "t, and debugging systematically eliminates Syntax, Runtime, and Logical errors. --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Variables, data types, and expressions",
+      "cues": [
+        {
+          "seconds": 12.93,
+          "text": "Variables, data types, and expressions Subject: Computer Science Chapter: Programming Fundamentals Core Concept: Variables are named references to values in me."
+        },
+        {
+          "seconds": 12.93,
+          "text": "Python supports core types (int, float, str, bool) and evaluates expressions using operator precedence (PEMDAS). --- AI Tutor Teaching Script 1."
+        }
+      ]
+    },
+    {
+      "title": "Summary & Common Mistake",
+      "cues": [
+        {
+          "seconds": 10.47,
+          "text": "To summarize Programming Fundamentals: review the key definitions, diagrams, and relationships we covered across all three subtopics."
+        },
+        {
+          "seconds": 11.09,
+          "text": "A common mistake is mixing up units, signs, or definitions under exam pressure—always double-check your assumptions before concluding."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Algorithms and flowcharts",
+      "text": "Algorithms and flowcharts Subject: Computer Science Chapter: Programming Fundamentals Core Concept: An algorithm is a finite, unambiguous s.",
+      "equation": "Programming Fundamentals"
+    },
+    {
+      "title": "Input, output, and debugging",
+      "text": "Input, output, and debugging Subject: Computer Science Chapter: Programming Fundamentals Core Concept: input() reads user input as a str, p.",
+      "equation": "Input, output, and debugging"
+    },
+    {
+      "title": "Variables, data types, and expressions",
+      "text": "Variables, data types, and expressions Subject: Computer Science Chapter: Programming Fundamentals Core Concept: Variables are named refere.",
+      "equation": "Variables, data types, and expressions"
+    }
+  ],
+  "mistake": "Confusing key definitions or skipping step-by-step verification in Programming Fundamentals problems.",
+  "practice": {
+    "question": "Explain the core relationship between Algorithms and flowcharts and Input, output, and debugging in Programming Fundamentals.",
+    "answer": "Algorithms and flowcharts establishes the foundational rules, while Input, output, and debugging applies them to concrete structures and problem-solving."
+  }
+}

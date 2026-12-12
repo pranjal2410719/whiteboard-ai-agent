@@ -1,0 +1,76 @@
+{
+  "title": "Plant Physiology",
+  "summary": "Understand how plants capture light energy in photosynthesis, release ATP in respiration, and transport water and sugars.",
+  "focus": "Photosynthesis (light & Calvin cycle), cellular respiration (glycolysis, Krebs, ETS), and xylem/phloem transport.",
+  "chapters": [
+    {
+      "title": "Photosynthesis Overview",
+      "cues": [
+        {
+          "seconds": 10.35,
+          "text": "Welcome to Plant Physiology! In photosynthesis, chloroplasts capture sunlight to convert carbon dioxide and water into glucose and oxygen."
+        },
+        {
+          "seconds": 11.98,
+          "text": "Light reactions in the thylakoid membranes produce ATP and NADPH, which then power the Calvin cycle in the stroma to fix carbon."
+        }
+      ]
+    },
+    {
+      "title": "Respiration in Plants",
+      "cues": [
+        {
+          "seconds": 10.35,
+          "text": "Plants also respire continuously! Glycolysis in the cytoplasm breaks glucose into pyruvate, yielding a net gain of 2 ATP."
+        },
+        {
+          "seconds": 10.89,
+          "text": "In the mitochondria, the Krebs cycle and electron transport chain oxidize pyruvate completely, generating up to 38 ATP per glucose."
+        }
+      ]
+    },
+    {
+      "title": "Xylem Water Transport",
+      "cues": [
+        {
+          "seconds": 10.89,
+          "text": "How does water reach the top of tall trees? Xylem vessels carry water and minerals upward from roots to leaves."
+        },
+        {
+          "seconds": 8.71,
+          "text": "The Cohesion-Tension-Transpiration Pull model explains how water evaporation from stomata pulls a continuous water column upward."
+        }
+      ]
+    },
+    {
+      "title": "Phloem Sugar Translocation",
+      "cues": [
+        {
+          "seconds": 9.26,
+          "text": "Unlike unidirectional xylem, phloem transports sucrose bidirectionally from source leaves to sink tissues like roots and fruits."
+        },
+        {
+          "seconds": 10.9,
+          "text": "Munch's Pressure Flow hypothesis shows that active sugar loading draws water in by osmosis, driving bulk flow through sieve tubes."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Photosynthesis vs Respiration",
+      "text": "Photosynthesis (Chloroplast): 6CO2 + 6H2O -> C6H12O6 + 6O2. Respiration (Mitochondria): C6H12O6 + 6O2 -> 6CO2 + 6H2O + 38 ATP.",
+      "equation": "Light Reactions (Thylakoid) -> ATP + NADPH -> Calvin Cycle (Stroma)"
+    },
+    {
+      "title": "Xylem & Phloem Transport",
+      "text": "Xylem: unidirectional water/mineral transport via transpiration pull. Phloem: bidirectional sucrose translocation via pressure flow.",
+      "equation": "Xylem = Roots -> Leaves | Phloem = Source <-> Sink"
+    }
+  ],
+  "mistake": "Do not think plants only photosynthesize—plant cells carry out cellular respiration 24/7, both day and night.",
+  "practice": {
+    "question": "Which vascular tissue transports sucrose bidirectionally from source to sink in plants?",
+    "answer": "phloem"
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#f8fafc" rx="12"/>
+  <text x="400" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Data Types &amp; Operator Precedence</text>
+
+  <!-- Core Data Types -->
+  <rect x="50" y="68" width="160" height="90" fill="#dbeafe" stroke="#2563eb" stroke-width="2" rx="8"/>
+  <text x="130" y="100" font-family="Courier New, monospace" font-size="18" font-weight="bold" fill="#1e3a8a" text-anchor="middle">int</text>
+  <text x="130" y="132" font-family="Courier New, monospace" font-size="15" fill="#1e40af" text-anchor="middle">42, -7</text>
+
+  <rect x="230" y="68" width="160" height="90" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/>
+  <text x="310" y="100" font-family="Courier New, monospace" font-size="18" font-weight="bold" fill="#14532d" text-anchor="middle">float</text>
+  <text x="310" y="132" font-family="Courier New, monospace" font-size="15" fill="#166534" text-anchor="middle">3.14, 2.5</text>
+
+  <rect x="410" y="68" width="160" height="90" fill="#fef3c7" stroke="#d97706" stroke-width="2" rx="8"/>
+  <text x="490" y="100" font-family="Courier New, monospace" font-size="18" font-weight="bold" fill="#78350f" text-anchor="middle">str</text>
+  <text x="490" y="132" font-family="Courier New, monospace" font-size="15" fill="#92400e" text-anchor="middle">"hello"</text>
+
+  <rect x="590" y="68" width="160" height="90" fill="#fae8ff" stroke="#a21caf" stroke-width="2" rx="8"/>
+  <text x="670" y="100" font-family="Courier New, monospace" font-size="18" font-weight="bold" fill="#701a75" text-anchor="middle">bool</text>
+  <text x="670" y="132" font-family="Courier New, monospace" font-size="15" fill="#4a044e" text-anchor="middle">True / False</text>
+
+  <!-- Operator Precedence -->
+  <rect x="50" y="188" width="700" height="195" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" rx="8"/>
+  <text x="400" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle">Operator Precedence (Highest &#x2192; Lowest)</text>
+
+  <text x="400" y="255" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#1e40af" text-anchor="middle">1. ()   &#x2192;   2. **   &#x2192;   3. *, /, //, %   &#x2192;   4. +, -</text>
+
+  <text x="400" y="300" font-family="Courier New, monospace" font-size="14" fill="#334155" text-anchor="middle">5 / 2 = 2.5 (float division)   |   5 // 2 = 2 (floor division)</text>
+  <text x="400" y="330" font-family="Courier New, monospace" font-size="14" fill="#334155" text-anchor="middle">10 % 3 = 1 (remainder)   |   2 ** 3 = 8 (exponent)</text>
+  <text x="400" y="362" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Example: 10 // 3 + 10 % 3 * 2 = 3 + 1 * 2 = 5</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff" rx="12"/>
+  <rect x="12" y="12" width="776" height="476" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+
+  <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Newton’s Three Laws of Motion</text>
+  <!-- Law 1 -->
+  <rect x="35" y="80" width="230" height="370" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="150" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">1st Law: Inertia</text>
+  <text x="150" y="136" text-anchor="middle" font-size="14" fill="#475569">F_net = 0 ⇒ a = 0</text>
+  <line x1="60" y1="280" x2="240" y2="280" stroke="#64748b" stroke-width="3"/>
+  <rect x="120" y="230" width="60" height="50" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5" rx="4"/>
+  <text x="150" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">m</text>
+  <text x="150" y="330" text-anchor="middle" font-size="13" fill="#334155">At rest stays at rest,</text>
+  <text x="150" y="350" text-anchor="middle" font-size="13" fill="#334155">or constant velocity v.</text>
+
+  <!-- Law 2 -->
+  <rect x="285" y="80" width="230" height="370" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="400" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#16a34a">2nd Law: F_net = ma</text>
+  <text x="400" y="136" text-anchor="middle" font-size="14" fill="#475569">Acceleration ∝ Net Force</text>
+  <line x1="310" y1="280" x2="490" y2="280" stroke="#64748b" stroke-width="3"/>
+  <rect x="350" y="230" width="60" height="50" fill="#86efac" stroke="#16a34a" stroke-width="2.5" rx="4"/>
+  <text x="380" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">m</text>
+  <line x1="410" y1="255" x2="475" y2="255" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <text x="445" y="242" font-size="14" font-weight="700" fill="#dc2626">F_net</text>
+  <line x1="355" y1="205" x2="415" y2="205" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="385" y="195" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">a</text>
+  <text x="400" y="330" text-anchor="middle" font-size="13" fill="#334155">Net force produces</text>
+  <text x="400" y="350" text-anchor="middle" font-size="13" fill="#334155">acceleration a = F_net / m.</text>
+
+  <!-- Law 3 -->
+  <rect x="535" y="80" width="230" height="370" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="650" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#ea580c">3rd Law: Action-Reaction</text>
+  <text x="650" y="136" text-anchor="middle" font-size="14" fill="#475569">F_AB = -F_BA</text>
+  <rect x="565" y="230" width="55" height="50" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5" rx="4"/>
+  <text x="592" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">A</text>
+  <rect x="680" y="230" width="55" height="50" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5" rx="4"/>
+  <text x="707" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">B</text>
+  <line x1="620" y1="245" x2="675" y2="245" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrow-red)"/>
+  <line x1="680" y1="268" x2="625" y2="268" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <text x="650" y="330" text-anchor="middle" font-size="13" fill="#334155">Equal &amp; opposite forces</text>
+  <text x="650" y="350" text-anchor="middle" font-size="13" fill="#334155">act on different bodies.</text>
+
+</svg>

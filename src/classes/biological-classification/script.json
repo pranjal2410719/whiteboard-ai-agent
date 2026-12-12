@@ -1,0 +1,76 @@
+{
+  "title": "Biological Classification",
+  "summary": "Explore Whittaker's Five-Kingdom classification, Monera, Protista, Fungi, and acellular entities like viruses, viroids, and lichens.",
+  "focus": "Five Kingdoms, prokaryotic vs eukaryotic traits, cell wall composition, and viral structure.",
+  "chapters": [
+    {
+      "title": "Five-Kingdom Classification",
+      "cues": [
+        {
+          "seconds": 11.16,
+          "text": "Welcome to Biology! R.H. Whittaker proposed the Five-Kingdom classification in 1969: Monera, Protista, Fungi, Plantae, and Animalia."
+        },
+        {
+          "seconds": 10.5,
+          "text": "This system groups organisms by cell structure, body organization, mode of nutrition, reproduction, and evolutionary relationships."
+        }
+      ]
+    },
+    {
+      "title": "Monera & Protista",
+      "cues": [
+        {
+          "seconds": 8.53,
+          "text": "Kingdom Monera includes all prokaryotes—bacteria, cyanobacteria, and mycoplasma—which lack a true membrane-bound nucleus."
+        },
+        {
+          "seconds": 9.85,
+          "text": "Kingdom Protista bridges prokaryotes and higher eukaryotes, containing unicellular eukaryotes like Amoeba, Euglena, and diatoms."
+        }
+      ]
+    },
+    {
+      "title": "Kingdom Fungi",
+      "cues": [
+        {
+          "seconds": 11.81,
+          "text": "Fungi are heterotrophic eukaryotes with chitinous cell walls. Most are saprophytic decomposers, while others form mycorrhizae or lichens."
+        },
+        {
+          "seconds": 12.47,
+          "text": "Their filamentous body is made of hyphae forming a mycelium, reproducing via spores across Phycomycetes, Ascomycetes, Basidiomycetes, and Deuteromycetes."
+        }
+      ]
+    },
+    {
+      "title": "Viruses, Viroids & Lichens",
+      "cues": [
+        {
+          "seconds": 12.47,
+          "text": "Viruses are acellular obligate parasites with a protein capsid enclosing DNA or RNA—like the bacteriophage shown on the board."
+        },
+        {
+          "seconds": 11.82,
+          "text": "Viroids are infectious free RNA without a protein coat, and lichens are symbiotic partnerships between algae and fungi."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Whittaker's 5 Kingdoms",
+      "text": "Monera (prokaryotes), Protista (unicellular eukaryotes), Fungi (chitin wall, heterotrophic), Plantae (cellulose wall, autotrophic), Animalia (no cell wall, holozoic).",
+      "equation": "5 Criteria: Cell -> Body -> Nutrition -> Reproduction -> Phylogeny"
+    },
+    {
+      "title": "Acellular Entities",
+      "text": "Viruses (protein + DNA/RNA), Viroids (free RNA, no capsid), Prions (misfolded proteins), Lichens (phycobiont + mycobiont).",
+      "equation": "Lichen = Algae (Autotroph) + Fungi (Shelter & Minerals)"
+    }
+  ],
+  "mistake": "Do not place viruses in any of Whittaker's five kingdoms—they are acellular and non-living outside a host cell.",
+  "practice": {
+    "question": "Which kingdom contains unicellular eukaryotic organisms with a well-defined nucleus?",
+    "answer": "protista"
+  }
+}

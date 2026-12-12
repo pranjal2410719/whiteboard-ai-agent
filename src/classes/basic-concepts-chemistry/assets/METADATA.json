@@ -1,0 +1,26 @@
+[
+  {
+    "file": "laws-of-chemical-combination.svg",
+    "topic": "Laws of chemical combination",
+    "source_url": "self-authored://qrie-class/chemistry/laws-of-chemical-combination.svg",
+    "license": "CC0-1.0",
+    "description": "Three-panel diagram illustrating Conservation of Mass, Definite Proportions (H2O 1:8), and Multiple Proportions (CO vs CO2).",
+    "lesson_moment": "Core Concept Breakdown & Worked Example (0:45 - 4:15)"
+  },
+  {
+    "file": "the-mole-concept.svg",
+    "topic": "The mole concept",
+    "source_url": "self-authored://qrie-class/chemistry/the-mole-concept.svg",
+    "license": "CC0-1.0",
+    "description": "Mole conversion hub linking mass, moles, particles (Avogadro's number), and STP gas volume with the 36 g H2O example.",
+    "lesson_moment": "Core Concept Breakdown (0:45 - 2:30)"
+  },
+  {
+    "file": "stoichiometry-limiting-reagent.svg",
+    "topic": "Stoichiometry and limiting reagent",
+    "source_url": "self-authored://qrie-class/chemistry/stoichiometry-limiting-reagent.svg",
+    "license": "CC0-1.0",
+    "description": "Molecular stoichiometry diagram for 2H2 + O2 -> 2H2O showing mole/coefficient comparison for limiting reagent.",
+    "lesson_moment": "Step-by-Step Walkthrough & Example (2:30 - 4:15)"
+  }
+]

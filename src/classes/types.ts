@@ -1,6 +1,27 @@
 import type { BoardMark, BoardPage, DiagramRegion, LessonCue } from "@/lib/types";
 
-export type ClassKey = "human-cell" | "trigonometry";
+export type ClassKey =
+  | "human-cell"
+  | "trigonometry"
+  | "biological-classification"
+  | "cell-unit-of-life"
+  | "plant-physiology"
+  | "the-living-world"
+  | "chemical-bonding"
+  | "periodic-classification"
+  | "basic-concepts-chemistry"
+  | "structure-of-atom"
+  | "computer-systems"
+  | "programming-fundamentals"
+  | "python-programming"
+  | "limits-and-derivatives"
+  | "relations-and-functions"
+  | "sets"
+  | "trigonometric-functions"
+  | "laws-of-motion"
+  | "motion-in-a-straight-line"
+  | "units-and-measurements"
+  | "work-energy-and-power";
 
 export type ClassMetadata = {
   key: ClassKey;

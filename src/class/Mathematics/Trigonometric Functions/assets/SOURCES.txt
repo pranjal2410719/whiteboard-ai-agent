@@ -1,0 +1,4 @@
+# Sources for Trigonometric Functions assets
+- angles-degree-radian.svg | topic: Angles and degree-radian measure | source: local-svg-generated | license: CC0-1.0 | Unit circle showing 1 radian arc s = r and degree-radian conversions
+- trig-graphs-transformations.svg | topic: Graphs and transformations | source: local-svg-generated | license: CC0-1.0 | Comparison of y = sin(x) and transformed wave y = 1.6 sin(2x) + 0.7
+- trigonometric-identities.svg | topic: Trigonometric identities | source: local-svg-generated | license: CC0-1.0 | Unit circle right triangle for sin²x + cos²x = 1 and ASTC quadrant rule

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="440" fill="#f8fafc" rx="12"/>
+  <text x="400" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Molecular Shapes &amp; Hybridisation (VSEPR)</text>
+  <text x="400" y="58" text-anchor="middle" font-size="13" fill="#475569">Lone-pair repulsion: lp–lp &gt; lp–bp &gt; bp–bp</text>
+
+  <!-- Card 1: Linear (sp) -->
+  <rect x="24" y="80" width="176" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="112" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">sp (SN = 2)</text>
+  <text x="112" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Linear (180°)</text>
+  <circle cx="62" cy="215" r="14" fill="#ef4444"/>
+  <line x1="76" y1="215" x2="100" y2="215" stroke="#0f172a" stroke-width="3"/>
+  <circle cx="112" cy="215" r="16" fill="#334155"/>
+  <line x1="128" y1="215" x2="152" y2="215" stroke="#0f172a" stroke-width="3"/>
+  <circle cx="162" cy="215" r="14" fill="#ef4444"/>
+  <text x="112" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">CO₂, BeCl₂</text>
+  <text x="112" y="302" text-anchor="middle" font-size="11" fill="#64748b">0 lone pairs</text>
+
+  <!-- Card 2: Trigonal Planar (sp2) -->
+  <rect x="216" y="80" width="176" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="304" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">sp² (SN = 3)</text>
+  <text x="304" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Trigonal Planar (120°)</text>
+  <line x1="304" y1="215" x2="304" y2="168" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="304" y1="215" x2="262" y2="245" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="304" y1="215" x2="346" y2="245" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="304" cy="215" r="15" fill="#d97706"/>
+  <circle cx="304" cy="165" r="12" fill="#16a34a"/>
+  <circle cx="260" cy="248" r="12" fill="#16a34a"/>
+  <circle cx="348" cy="248" r="12" fill="#16a34a"/>
+  <text x="304" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">BF₃</text>
+  <text x="304" y="315" text-anchor="middle" font-size="11" fill="#64748b">0 lone pairs</text>
+
+  <!-- Card 3: Tetrahedral (sp3) -->
+  <rect x="408" y="80" width="176" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="496" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c3aed">sp³ (SN = 4)</text>
+  <text x="496" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Tetrahedral (109.5°)</text>
+  <line x1="496" y1="215" x2="496" y2="165" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="496" y1="215" x2="454" y2="245" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="496" y1="215" x2="538" y2="245" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="496" y1="215" x2="516" y2="255" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/>
+  <circle cx="496" cy="215" r="15" fill="#334155"/>
+  <circle cx="496" cy="162" r="11" fill="#3b82f6"/>
+  <circle cx="452" cy="248" r="11" fill="#3b82f6"/>
+  <circle cx="540" cy="248" r="11" fill="#3b82f6"/>
+  <circle cx="518" cy="258" r="10" fill="#60a5fa"/>
+  <text x="496" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">CH₄</text>
+  <text x="496" y="315" text-anchor="middle" font-size="11" fill="#64748b">0 lone pairs</text>
+
+  <!-- Card 4: Bent (sp3 + 2 lp) -->
+  <rect x="600" y="80" width="176" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="688" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">sp³ (2 lp)</text>
+  <text x="688" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Bent (104.5°)</text>
+  <line x1="688" y1="215" x2="650" y2="250" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="688" y1="215" x2="726" y2="250" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="688" cy="215" r="16" fill="#ef4444"/>
+  <circle cx="648" cy="252" r="11" fill="#3b82f6"/>
+  <circle cx="728" cy="252" r="11" fill="#3b82f6"/>
+  <text x="676" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">..</text>
+  <text x="700" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">..</text>
+  <text x="688" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">H₂O</text>
+  <text x="688" y="315" text-anchor="middle" font-size="11" fill="#dc2626">2 lone pairs compress angle</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff" rx="12"/>
+  <rect x="12" y="12" width="776" height="476" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+
+  <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Velocity–Time Graph (Constant Acceleration)</text>
+  <rect x="60" y="80" width="680" height="380" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <!-- Shaded area -->
+  <polygon points="150,390 150,310 590,150 590,390" fill="#dbeafe" opacity="0.8"/>
+  <!-- Axes -->
+  <line x1="150" y1="390" x2="660" y2="390" stroke="#1e293b" stroke-width="3" marker-end="url(#arrow-dark)"/>
+  <line x1="150" y1="390" x2="150" y2="115" stroke="#1e293b" stroke-width="3" marker-end="url(#arrow-dark)"/>
+  <text x="405" y="435" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Time (t)</text>
+  <text x="105" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b" transform="rotate(-90,105,250)">Velocity (v)</text>
+  <!-- Line v(t) -->
+  <line x1="150" y1="310" x2="590" y2="150" stroke="#2563eb" stroke-width="4"/>
+  <circle cx="150" cy="310" r="5" fill="#1d4ed8"/>
+  <text x="135" y="315" text-anchor="end" font-size="15" font-weight="700" fill="#1d4ed8">u</text>
+  <circle cx="590" cy="150" r="5" fill="#1d4ed8"/>
+  <text x="602" y="155" font-size="15" font-weight="700" fill="#1d4ed8">v</text>
+  <!-- Slope triangle -->
+  <line x1="300" y1="255" x2="480" y2="255" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <line x1="480" y1="255" x2="480" y2="190" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="390" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">Δt</text>
+  <text x="492" y="228" font-size="14" font-weight="700" fill="#dc2626">Δv</text>
+  <text x="350" y="165" font-size="16" font-weight="700" fill="#dc2626">Slope = Δv / Δt = a</text>
+  <text x="370" y="350" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">Shaded Area = Displacement (Δx)</text>
+
+</svg>

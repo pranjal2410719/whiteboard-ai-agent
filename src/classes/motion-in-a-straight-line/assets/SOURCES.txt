@@ -1,0 +1,4 @@
+# Sources for Motion in a Straight Line assets
+- acceleration_and_motion_graphs.svg | Topic: Acceleration and motion graphs | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)
+- position_displacement_distance.svg | Topic: Position, displacement, and distance | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)
+- speed_and_velocity.svg | Topic: Speed and velocity | Source: Generated original educational SVG (CC0 1.0 Public Domain) | License: CC0 1.0 Universal (Public Domain)

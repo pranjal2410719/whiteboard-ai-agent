@@ -1,0 +1,4 @@
+# Sources for Relations and Functions assets
+- cartesian-products-relations.svg | topic: Cartesian products and relations | source: local-svg-generated | license: CC0-1.0 | A × B coordinate grid with highlighted relation R ⊆ A × B
+- domain-codomain-range.svg | topic: Domain, codomain, and range | source: local-svg-generated | license: CC0-1.0 | Arrow mapping diagram showing Domain A, Codomain B, and Range f(A) ⊆ B
+- types-and-graphs-functions.svg | topic: Types and graphs of functions | source: local-svg-generated | license: CC0-1.0 | 4-panel graphs: Identity, Modulus, Signum, and Greatest Integer functions

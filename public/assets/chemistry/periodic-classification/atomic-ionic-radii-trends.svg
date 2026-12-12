@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="440" fill="#f8fafc" rx="12"/>
+  <text x="400" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Atomic &amp; Ionic Radii Trends</text>
+
+  <!-- Left: Periodic Trend -->
+  <rect x="28" y="60" width="420" height="350" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="238" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e40af">Atomic Radius in Periodic Table</text>
+
+  <!-- Across Period (L -> R: shrinks) -->
+  <text x="238" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Across a Period (L → R): Decreases (Z_eff ↑)</text>
+  <circle cx="90" cy="155" r="24" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="90" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Li</text>
+  <circle cx="165" cy="155" r="20" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="165" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Be</text>
+  <circle cx="235" cy="155" r="17" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="235" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">B</text>
+  <circle cx="300" cy="155" r="14" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="300" y="159" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">C</text>
+  <circle cx="360" cy="155" r="12" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="360" y="159" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">N</text>
+
+  <!-- Down a Group (T -> B: grows) -->
+  <text x="238" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Down a Group (T → B): Increases (more shells n)</text>
+  <circle cx="120" cy="255" r="16" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="120" y="260" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Li</text>
+  <circle cx="200" cy="280" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="200" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Na</text>
+  <circle cx="295" cy="315" r="32" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="295" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">K</text>
+
+  <!-- Right: Ionic Radii -->
+  <rect x="468" y="60" width="304" height="350" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="620" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Ionic Radii vs Parent Atom</text>
+
+  <!-- Cation -->
+  <circle cx="550" cy="160" r="28" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <text x="550" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Na</text>
+  <text x="610" y="165" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e40af">→</text>
+  <circle cx="670" cy="160" r="18" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+  <text x="670" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Na⁺</text>
+  <text x="620" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">Cation (M⁺) &lt; Parent Atom (M)</text>
+  <text x="620" y="228" text-anchor="middle" font-size="11" fill="#475569">Fewer e⁻, higher Z_eff per e⁻</text>
+
+  <!-- Anion -->
+  <circle cx="550" cy="295" r="20" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <text x="550" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Cl</text>
+  <text x="610" y="300" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">→</text>
+  <circle cx="675" cy="295" r="32" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+  <text x="675" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">Cl⁻</text>
+  <text x="620" y="352" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">Anion (X⁻) &gt; Parent Atom (X)</text>
+  <text x="620" y="368" text-anchor="middle" font-size="11" fill="#475569">More e⁻, greater e⁻–e⁻ repulsion</text>
+</svg>
